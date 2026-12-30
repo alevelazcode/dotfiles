@@ -27,6 +27,8 @@ Documents
 .config/lazygit
 .config/topgrade.toml
 .local
+.claude
+.codex
 {{- end }}
 
 {{ if not .isWSL -}}

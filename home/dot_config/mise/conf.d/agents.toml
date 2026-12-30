@@ -1,0 +1,9 @@
+# AI coding agents and the CLIs that make them cheaper and more precise.
+# Claude Code installs and updates itself (native installer, ~/.local/bin/claude).
+# Agent instructions: ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md (one shared source).
+
+[tools]
+codex = "latest"                       # OpenAI Codex CLI
+"aqua:rtk-ai/rtk" = "latest"           # compresses command output before it reaches the agent
+                                       # (hooks for Claude Code + Codex: run_onchange_after_60-agents)
+"aqua:ast-grep/ast-grep" = "latest"    # `ast-grep` (not `sg`: Linux has /usr/bin/sg): structural search/rewrite

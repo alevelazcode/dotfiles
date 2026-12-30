@@ -12,10 +12,12 @@ wanted=(
 
 # Third-party repositories: keyring + deb822 source, written only when absent/different
 refresh=0
-add_repo() { # name key-url uri
-  local name=$1 key=$2 uri=$3 keyring="/etc/apt/keyrings/$1.gpg" src
+add_repo() { # name key-url uri [suite]
+  local name=$1 key=$2 arch keyring="/etc/apt/keyrings/$1.gpg" src
+  arch=$(dpkg --print-architecture)
+  local uri=${3//\{arch\}/$arch} suite=${4:-$(. /etc/os-release && echo "$VERSION_CODENAME")}
   src=$(printf 'Types: deb\nURIs: %s\nSuites: %s\nComponents: main\nArchitectures: %s\nSigned-By: %s\n' \
-    "$uri" "$(. /etc/os-release && echo "$VERSION_CODENAME")" "$(dpkg --print-architecture)" "$keyring")
+    "$uri" "$suite" "$arch" "$keyring")
   if [ ! -s "$keyring" ]; then
     command -v gpg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq gnupg; }
     sudo install -d -m 0755 /etc/apt/keyrings
@@ -29,7 +31,7 @@ add_repo() { # name key-url uri
   fi
 }
 {{ range .packages.linux.apt_repos -}}
-add_repo {{ .name | quote }} {{ .key | quote }} {{ .uri | quote }}
+add_repo {{ .name | quote }} {{ .key | quote }} {{ .uri | quote }}{{ if hasKey . "suite" }} {{ .suite | quote }}{{ end }}
 {{ end -}}
 
 missing=()

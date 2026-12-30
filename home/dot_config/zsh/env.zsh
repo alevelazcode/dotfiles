@@ -43,5 +43,9 @@ export PNPM_HOME="$XDG_DATA_HOME/pnpm"     # pnpm 11+: `pnpm add -g` binaries in
 path+=("$PNPM_HOME/bin")
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0   # Yarn Berry via corepack never blocks a script
 export NODE_OPTIONS='--max-old-space-size=4096'
+
+# CLIs used by scripts and AI agents: no pager to block on, no analytics
+export AWS_PAGER=''                        # AWS CLI v2 pipes output through less by default
+export MAESTRO_CLI_NO_ANALYTICS=1
 export PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1

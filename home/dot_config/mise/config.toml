@@ -3,7 +3,8 @@
 #   mise up            upgrade everything here      mise ls --outdated   what is behind
 #   dev-update         OS packages + mise + plugins + dotfiles (topgrade)
 # Python is managed per project by uv; Rust by rustup (see .chezmoiscripts).
-# Neovim language servers/formatters/linters/debug adapters: conf.d/editor.toml.
+# More in conf.d/: editor.toml (Neovim servers/formatters), platforms.toml (gh, glab, aws,
+# doctl, stripe, maestro...), agents.toml (codex, rtk, ast-grep).
 
 [tools]
 # Runtimes
@@ -22,10 +23,7 @@ terraform = "latest"
 tflint = "latest"
 lazydocker = "latest"
 
-# Git hosting and work trackers (each needs a one-time login, see README)
-gh = "latest"
-glab = "latest"                  # GitLab (babio); also git credential helper for https://gitlab.com
-"aqua:atlassian.com/acli" = "latest"   # Atlassian CLI: Jira work items, boards, sprints
+# Git
 lazygit = "latest"
 delta = "latest"
 
@@ -55,9 +53,6 @@ fastfetch = "latest"
 chezmoi = "latest"
 topgrade = "latest"
 usage = "latest"                 # mise's own CLI completions
-
-# AI
-codex = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]   # honour .nvmrc / .node-version

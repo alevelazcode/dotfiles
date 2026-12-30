@@ -1,0 +1,12 @@
+{{ if ne .chezmoi.os "windows" -}}
+#!/bin/bash
+# rtk hooks for Claude Code and Codex: shell output is compressed before the agent reads it.
+# Writes RTK.md + settings.json/hooks.json (not versioned); CLAUDE.md/AGENTS.md already carry
+# the @RTK.md reference (.chezmoitemplates/agents.md). Telemetry stays off (rtk default).
+# rtk {{ output "sh" "-c" "command -v rtk >/dev/null && rtk --version || true" | trim }}
+set -euo pipefail
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+command -v rtk >/dev/null || exit 0
+rtk init -g --agent claude --auto-patch
+rtk init -g --codex           # Codex has no settings prompt to auto-accept
+{{ end -}}

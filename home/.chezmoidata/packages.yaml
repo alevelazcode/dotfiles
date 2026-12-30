@@ -34,6 +34,7 @@ packages:
       - slack
       - spotify
       - discord
+      - 1password-cli            # `op` (the app itself is the 1password cask)
       - github
 
   linux:
@@ -57,12 +58,18 @@ packages:
       - composer
       - openjdk-17-jdk-headless
       - gnupg                    # dearmors the keys of apt_repos
-    # Third-party apt repositories (deb822 + keyring per repo, suite = distro codename)
+    # Third-party apt repositories: deb822 source + keyring per repo. suite defaults to the
+    # distro codename; {arch} in uri becomes the dpkg architecture.
     apt_repos:
       - name: azure-cli          # Microsoft: the supported way to install `az` on Ubuntu
         key: https://packages.microsoft.com/keys/microsoft.asc
         uri: https://packages.microsoft.com/repos/azure-cli/
         packages: [azure-cli]
+      - name: 1password          # `op` CLI (secrets in scripts: op run / op read)
+        key: https://downloads.1password.com/linux/keys/1password.asc
+        uri: https://downloads.1password.com/linux/debian/{arch}
+        suite: stable
+        packages: [1password-cli]
     wsl:
       - avahi-daemon             # *.local names (the Mac) over mirrored networking
       - libnss-mdns
@@ -82,6 +89,7 @@ packages:
       - AmN.yasb
       - OpenRGB.OpenRGB
       - Docker.DockerDesktop
+      - Google.AndroidStudio     # SDK + emulator live on Windows; WSL wraps adb/emulator (React Native, Maestro)
       - Zen-Team.Zen-Browser
       - Anthropic.ClaudeCode
       - astral-sh.uv              # rgb (OpenRGB script) and its logon task run through uv

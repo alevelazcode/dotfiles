@@ -11,7 +11,9 @@ copies on Windows.
 | System packages | Homebrew (macOS), apt (WSL), winget (Windows). One list: `home/.chezmoidata/packages.yaml` |
 | Shell | zsh + [antidote](https://antidote.sh) (fzf-tab, autosuggestions, fast-syntax-highlighting, deferred), [pure](https://github.com/sindresorhus/pure) prompt (async git) |
 | Editor | Neovim. See [`home/dot_config/nvim/README.md`](home/dot_config/nvim/README.md) |
-| Platform CLIs | gh, glab (GitLab), acli (Atlassian/Jira) via mise; Azure CLI + azure-devops extension via Homebrew (macOS) and Microsoft's apt repo (WSL) |
+| Platform CLIs | `mise/conf.d/platforms.toml`: gh, glab, acli (Jira), AWS CLI v2, doctl, stripe, sentry-cli, mongosh, maestro, eas-cli, gitleaks, trivy. Vendor channels (packages.yaml): Azure CLI + azure-devops and 1Password CLI (Homebrew on macOS, vendor apt repos on WSL) |
+| AI agents | `mise/conf.d/agents.toml`: codex, rtk (compresses shell output for Claude Code and Codex via hooks), ast-grep. One instruction file, `.chezmoitemplates/agents.md`, becomes `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` |
+| Android | Android Studio + SDK + emulator on Windows (winget) or macOS (cask); WSL wraps `adb`/`emulator` |
 | Terminal | Ghostty (macOS), Windows Terminal (Windows/WSL) |
 | macOS window management | yabai + skhd.zig + borders |
 | Windows desktop | yasb, OpenRGB, PowerShell 7 + Oh My Posh |
@@ -89,6 +91,11 @@ gh auth login                     # GitHub
 glab auth login                   # GitLab (babio); also answers git over https://gitlab.com
 az login && az devops configure --defaults organization=https://dev.azure.com/<org>
 acli jira auth login --web        # Jira
+aws configure sso                 # AWS (IHSA); then `aws sso login --profile <p>`
+doctl auth init                   # DigitalOcean (API token)
+op signin                         # 1Password CLI (or enable the desktop app integration)
+stripe login                      # Stripe
+codex login                       # Codex; Claude Code: `claude` then /login
 ```
 
 ## Secrets
