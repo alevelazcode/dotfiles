@@ -1,5 +1,4 @@
--- blink.cmp (Rust fuzzy matcher). <Tab> walks: next menu item -> snippet jump ->
--- Copilot next-edit suggestion (sidekick) -> Copilot inline completion (built-in) -> tab.
+-- blink.cmp (Rust fuzzy matcher). <Tab> walks: next menu item -> snippet jump -> tab.
 return {
   {
     "saghen/blink.cmp",
@@ -11,13 +10,7 @@ return {
         ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
         ["<C-j>"] = { "select_next", "fallback" },
         ["<C-k>"] = { "select_prev", "fallback" },
-        ["<Tab>"] = {
-          "select_next",
-          "snippet_forward",
-          function() return require("sidekick").nes_jump_or_apply() end,
-          function() return vim.lsp.inline_completion.get() end,
-          "fallback",
-        },
+        ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
         ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
       },
       appearance = { nerd_font_variant = "mono" },
@@ -25,7 +18,7 @@ return {
         list = { selection = { preselect = false, auto_insert = false } },
         menu = { border = "rounded", draw = { treesitter = { "lsp" } } },
         documentation = { auto_show = true, auto_show_delay_ms = 200, window = { border = "rounded" } },
-        ghost_text = { enabled = false }, -- Copilot owns ghost text
+        ghost_text = { enabled = true },  -- preview of the selected item
       },
       signature = { enabled = true, window = { border = "rounded" } },
       sources = {

@@ -116,11 +116,6 @@ return {
         get = function() return vim.g.autoformat end,
         set = function(state) vim.g.autoformat = state end,
       }):map("<leader>uf")
-      Snacks.toggle({
-        name = "Copilot inline",
-        get = function() return vim.lsp.inline_completion.is_enabled() end,
-        set = function(state) vim.lsp.inline_completion.enable(state) end,
-      }):map("<leader>uc")
     end,
   },
 }

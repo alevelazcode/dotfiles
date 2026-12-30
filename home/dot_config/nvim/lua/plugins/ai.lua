@@ -1,18 +1,15 @@
 -- AI:
---  * Copilot inline completion: built-in vim.lsp.inline_completion (config/lsp.lua)
---  * Copilot next-edit suggestions + Codex CLI: sidekick.nvim
+--  * Codex CLI: sidekick.nvim (terminal + prompt library; its Copilot NES is off)
 --  * Claude Code: claudecode.nvim (official IDE protocol: sees selection/open files,
 --    proposes edits as native diffs -> accept :w / <leader>aa, reject :q / <leader>ad)
 return {
   {
     "folke/sidekick.nvim",
     event = "VeryLazy",
-    opts = { nes = { enabled = true } },
+    opts = { nes = { enabled = false } },   -- NES needs a Copilot subscription
     keys = {
       { "<leader>ax", function() require("sidekick.cli").toggle({ name = "codex", focus = true }) end, desc = "Codex" },
       { "<leader>ap", function() require("sidekick.cli").prompt() end, mode = { "n", "x" }, desc = "Prompt library" },
-      { "<leader>an", function() require("sidekick.nes").update() end, desc = "Next edit suggestion" },
-      { "<leader>uN", function() require("sidekick.nes").toggle() end, desc = "Toggle next edit suggestions" },
     },
   },
 

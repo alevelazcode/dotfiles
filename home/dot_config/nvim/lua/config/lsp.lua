@@ -56,7 +56,4 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- Copilot ghost text through Neovim's own inline completion (accepted with <Tab>, see plugins/completion.lua)
-vim.lsp.inline_completion.enable()
-
 vim.lsp.enable(require("util.langs").list("servers"))

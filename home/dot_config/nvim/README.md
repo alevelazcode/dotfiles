@@ -34,8 +34,7 @@ merged registry, so they never change.
   * Formatting: conform. Linting: nvim-lint.
   * Tools come from Mason and install themselves.
 * **AI**
-  * Copilot inline completion through the built-in `vim.lsp.inline_completion`.
-  * Copilot next-edit suggestions and the Codex CLI through sidekick.nvim.
+  * Codex CLI through sidekick.nvim.
   * Claude Code through claudecode.nvim, with diffs you accept or reject.
   * Commit messages from `claude -p`.
 * **Git:** gitsigns, with inline blame that shows the commit summary. codediff for diffs, history and 3-way merges. lazygit for the full UI.
@@ -66,9 +65,9 @@ merged registry, so they never change.
 | `]h` `[h`, `<leader>h*` | Git hunks: move, stage, reset, preview, blame |
 | `<leader>os` / `um` | Outline / minimap |
 | `<leader>ac` `ax` `as` `aa` `ad` | Claude Code, Codex, send selection, accept/deny diff |
-| `<Tab>` (insert) | Next menu item → snippet jump → Copilot next edit → Copilot inline → tab |
+| `<Tab>` (insert) | Next menu item → snippet jump → tab |
 | `<leader>d*` / `<leader>T*` | Debug / tests |
-| `<leader>u*` | Toggles: format on save, Copilot, inlay hints, wrap, blame… |
+| `<leader>u*` | Toggles: format on save, inlay hints, wrap, blame… |
 | `jk` / `kj` | Leave insert mode |
 
 ## Maintenance
@@ -76,4 +75,3 @@ merged registry, so they never change.
 * **Plugins.** Lazy checks for updates daily; update with `:Lazy update`. `lazy-lock.json` is committed, and `chezmoi apply` restores it on other machines.
 * **Tools.** Run `:ToolsInstall` or `:ToolsUpdate`, or open `:Mason`. Parsers update with `:TSUpdate`.
 * **Health.** Run `:checkhealth`. Startup time: `nvim --startuptime /tmp/t +q`.
-* **Copilot.** Sign in once with `:LspCopilotSignIn`.

@@ -1,4 +1,4 @@
--- Cross-language: Copilot (inline completion + NES via sidekick), typo checking, common parsers.
+-- Cross-language: typo checking, common parsers.
 ---@type LangSpec
 return {
   parsers = {
@@ -6,6 +6,6 @@ return {
     "ssh_config", "csv", "xml", "http", "powershell", "kotlin", "swift",
     "gitcommit", "git_config", "git_rebase", "gitattributes", "gitignore",
   },
-  servers = { "copilot", "typos_lsp" },
-  tools = { "copilot-language-server", "typos-lsp" },
+  servers = { "typos_lsp" },
+  tools = { "typos-lsp" },
 }
