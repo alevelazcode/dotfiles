@@ -1,10 +1,6 @@
 watch_stylesheet: true
 watch_config: true
 debug: false
-komorebi:
-  start_command: "komorebic start --whkd"
-  stop_command: "komorebic stop --whkd"
-  reload_command: "komorebic stop --whkd && komorebic start --whkd"
 bars:
   primary-bar:
     enabled: true
@@ -31,9 +27,9 @@ bars:
       bottom: 0
       right: 6
     widgets:
-      left: ["komorebi_workspaces","active_window"]
+      left: ["active_window"]
       center: ["clock","apps"]
-      right: ["update","ai","wallpapers","github","taskbar","weather","whkd","volume","power_menu"]
+      right: ["update","ai","wallpapers","github","taskbar","weather","volume","power_menu"]
 widgets:
   update:
     type: "yasb.update_check.UpdateCheckWidget"
@@ -68,57 +64,12 @@ widgets:
       calendar: 
         alignment: "center"
         offset_top: 6
-  komorebi_workspaces:
-    type: "komorebi.workspaces.WorkspaceWidget"
-    options:
-      label_offline: "\u23fc Offline"
-      label_workspace_btn: "\udb81\udc3d"
-      label_workspace_active_btn: ""
-      label_workspace_populated_btn: "\udb81\udc3e"
-      label_default_name: "{index}"
-      label_zero_index: false
-      hide_empty_workspaces: false
-      hide_if_offline: true
-      animation: true
-  komorebi_active_layout:
-    type: "komorebi.active_layout.ActiveLayoutWidget"
-    options:
-      hide_if_offline: true
-      label: "{icon}"
-      layouts:
-        [
-          "bsp",
-          "columns",
-          "rows",
-          "grid",
-          "vertical_stack",
-          "horizontal_stack",
-          "ultrawide_vertical_stack",
-          "right_main_vertical_stack",
-        ]
-      layout_icons:
-        bsp: "BSP"
-        columns: "COLS"
-        rows: "ROWS"
-        grid: "GRID"
-        vertical_stack: "V-STACK"
-        horizontal_stack: "H-STACK"
-        ultrawide_vertical_stack: "W-STACK"
-        right_main_vertical_stack: "RMV-STACK"
-        monocle: "MONOCLE"
-        maximised: "MAX"
-        floating: "FLOATING"
-        paused: "PAUSED"
-      callbacks:
-        on_left: "next_layout"
-        on_middle: "toggle_monocle"
-        on_right: "prev_layout"
   weather:
     type: "yasb.weather.WeatherWidget"
     options:
       label: "<span>{icon}</span> {temp}"
       label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
-      api_key: "__YASB_WEATHER_API_KEY__"
+      api_key: "{{ env "YASB_WEATHER_API_KEY" }}"
       update_interval: 600
       hide_decimal: true
       location: "USA Los Angeles 90006"
@@ -173,12 +124,17 @@ widgets:
         - { icon: "\uf422", launch: "launcher" }
         - { icon: "\ueb03", launch: "cmd /c Taskmgr" }
         - { icon: "\uf489", launch: "wt" }
-        - { icon: "\udb84\udec7", launch: "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE" }
-        - { icon: "\uf1ff",launch: "C:\\Users\\amn\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe" }
-        - { icon: "\ue217",launch: "C:\\Users\\amn\\AppData\\Roaming\\Telegram Desktop\\Telegram.exe" }
-        - { icon: "\ued38",launch: "C:\\Users\\amn\\AppData\\Local\\Viber\\Viber.exe" }
-        - { icon: "\uf17e",launch: "C:\\Program Files (x86)\\Microsoft\\Skype for Desktop\\Skype.exe" }
-        - { icon: "\udb80\ude39",launch: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" }
+{{- /* Launchers only for apps installed on this machine */}}
+{{- $apps := list
+      (list "\\udb84\\udec7" "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE" "")
+      (list "\\uf1ff" (joinPath .chezmoi.homeDir "AppData\\Local\\Discord\\Update.exe") " --processStart Discord.exe")
+      (list "\\ue217" (joinPath .chezmoi.homeDir "AppData\\Roaming\\Telegram Desktop\\Telegram.exe") "")
+      (list "\\uf268" "C:\\Program Files\\Zen Browser\\zen.exe" "") }}
+{{- range $apps }}
+{{-   if stat (index . 1) }}
+        - { icon: "{{ index . 0 }}", launch: "{{ index . 1 | replace "\\" "\\\\" }}{{ index . 2 }}" }
+{{-   end }}
+{{- end }}
   github:
     type: "yasb.github.GithubWidget"
     options:
@@ -206,16 +162,12 @@ widgets:
       label_alt: "\udb81\ude74"
       class_name: "ai-widget"
       callbacks:
-        on_left: "exec cmd.exe /c start \"C:\\Program Files\\Mozilla Firefox\\firefox.exe\" https://platform.openai.com/playground/chat?models=gpt-4o"
-  whkd:
-    type: "yasb.whkd.WhkdWidget"
-    options:
-      label: "<span>\uf11c</span>"
+        on_left: "exec cmd.exe /c start https://claude.ai"
   wallpapers:
     type: "yasb.wallpapers.WallpapersWidget"
     options:
       label: "<span>\udb83\ude09</span>"
-      image_path: "C:\\Users\\amn\\Pictures\\Wallpapers"
+      image_path: "{{ joinPath .chezmoi.homeDir "Pictures" "Wallpapers" | replace "\\" "\\\\" }}"
       change_automatically: false
       update_interval: 60
       gallery:
