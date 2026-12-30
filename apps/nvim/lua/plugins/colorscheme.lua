@@ -5,7 +5,7 @@ return {
     lazy = false,
     priority = 1000,
     config = function()
-      require("monokai-pro").setup({
+      require("monokai-pro").setup {
         transparent_background = true,
         terminal_colors = true,
         devicons = true,
@@ -71,7 +71,7 @@ return {
             ["@lsp.mod.deprecated"] = { strikethrough = true },
           }
         end,
-      })
+      }
     end,
   },
 }

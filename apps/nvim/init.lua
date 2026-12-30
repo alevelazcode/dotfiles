@@ -33,9 +33,10 @@ if vim.uv.fs_stat(base46_cache .. "defaults") then
 end
 
 -- Apply monokai-pro colorscheme (overrides base46 syntax defaults)
-vim.cmd.colorscheme("monokai-pro")
+vim.cmd.colorscheme "monokai-pro"
 
 require "options"
+require "filetypes"
 require "autocmds"
 
 vim.schedule(function()
