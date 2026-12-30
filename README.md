@@ -15,7 +15,7 @@ copies on Windows.
 | AI agents | `mise/conf.d/agents.toml`: codex, rtk (compresses shell output for Claude Code and Codex via hooks), ast-grep. One instruction file, `.chezmoitemplates/agents.md`, becomes `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` |
 | Android | Android Studio + SDK + emulator on Windows (winget) or macOS (cask); WSL wraps `adb`/`emulator` |
 | Terminal | Ghostty (macOS), Windows Terminal (Windows/WSL) |
-| macOS window management | yabai + skhd.zig + borders |
+| macOS window management | yabai + skhd.zig + borders. Global hotkeys live in skhd (`skhd/bindings/`), not Raycast, so they are versioned: `cmd+return` opens Ghostty |
 | Windows desktop | yasb, OpenRGB, PowerShell 7 + Oh My Posh |
 
 Theme: **Mako** (FFVII green) everywhere: Windows Terminal, Ghostty, prompts, lazygit, fastfetch,

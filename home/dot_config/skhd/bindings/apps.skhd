@@ -1,0 +1,6 @@
+# apps.skhd — launch or focus applications.
+# Global hotkeys live here (versioned) rather than in Raycast, whose settings are an
+# encrypted local database and can't be kept in git.
+
+# Ghostty: launch, or bring it to the front if it is already running
+cmd - return : open -a Ghostty

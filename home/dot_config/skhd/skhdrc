@@ -6,3 +6,4 @@
 .load "bindings/layout.skhd"    # reshape space
 .load "bindings/move.skhd"      # move windows across space / display
 .load "bindings/service.skhd"   # start / stop / restart yabai
+.load "bindings/apps.skhd"      # launch / focus apps (cmd+return: Ghostty)
