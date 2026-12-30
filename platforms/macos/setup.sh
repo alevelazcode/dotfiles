@@ -181,7 +181,7 @@ main() {
     echo "  - Rust toolchain"
     echo "  - skhd + yabai (window management)"
     echo "  - Neovim (custom NvChad config)"
-    echo "  - Zed, Zen browser, Wezterm"
+    echo "  - Zen browser, Wezterm"
     print_warning "Restart your terminal or run 'source ~/.zshrc'"
 }
 

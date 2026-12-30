@@ -107,7 +107,6 @@ Arch installs all of them in under 2 minutes via pacman!
 - ✓ Telegram Desktop
 
 **AUR (paru):**
-- ✓ Visual Studio Code (binary)
 - ✓ Android Studio (matching Ubuntu snap)
 - ✓ Teams for Linux (matching Ubuntu snap)
 - ✓ Postman (matching Ubuntu snap)

@@ -4,7 +4,6 @@
 
 path_append "/snap/bin"
 
-alias vscode="code ."
 alias meminfo="free -h"
 alias diskusage="df -h"
 

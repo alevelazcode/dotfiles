@@ -469,7 +469,6 @@ install_gui_applications() {
     if command -v paru &> /dev/null; then
         print_status "Installing GUI apps from AUR..."
         local aur_gui_apps=(
-            visual-studio-code-bin      # VSCode binary
             android-studio              # Android development (matching Ubuntu snap)
             teams-for-linux-bin         # Microsoft Teams wrapper (matching Ubuntu snap)
             postman-bin                 # API testing tool (matching Ubuntu snap)
@@ -616,7 +615,7 @@ main() {
     echo "  ✓ Starship prompt + Fastfetch"
     echo "  ✓ Java 17 JDK + Docker"
     echo "  ✓ Python tools + Node.js packages"
-    echo "  ✓ GUI applications (Telegram, VSCode, Android Studio, etc.)"
+    echo "  ✓ GUI applications (Telegram, Android Studio, etc.)"
     echo ""
     print_warning "Restart your terminal or run 'source ~/.zshrc' to apply changes"
 

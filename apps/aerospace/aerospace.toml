@@ -230,11 +230,6 @@ run = "move-node-to-workspace B"
 if.app-id = 'com.tinyspeck.slackmacgap'
 run = "move-node-to-workspace S"
 
-#Zed Editor
-[[on-window-detected]]
-if.app-id = 'dev.zed.Zed'
-run = "move-node-to-workspace E"
-
 #Telegram
 [[on-window-detected]]
 if.app-id = 'ru.keepcoder.Telegram'

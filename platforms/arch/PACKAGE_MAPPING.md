@@ -136,7 +136,6 @@ sudo pacman -S cargo-watch cargo-edit cargo-update cargo-binstall
 | **Teams for Linux** | snap install | **AUR** | teams-for-linux-bin |
 | **Postman** | snap install | **AUR** | postman-bin |
 | **MongoDB Compass** | snap install | **AUR** | mongodb-compass-bin |
-| **VSCode** | apt/snap | **AUR** | visual-studio-code-bin |
 
 **Installation:**
 ```bash
@@ -165,7 +164,7 @@ sudo pacman -S package-name
 - **Good** integration with pacman
 - Access to **thousands** of packages
 - Community maintained
-- **Examples**: android-studio, postman-bin, vscode-bin
+- **Examples**: android-studio, postman-bin
 
 ```bash
 paru -S package-name

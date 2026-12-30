@@ -59,8 +59,7 @@ dotfiles/
 │   └── wsl/            # WSL2 Ubuntu-specific setup
 ├── apps/               # Application-specific configurations
 │   ├── fastfetch/      # Fastfetch configuration
-│   ├── starship/       # Starship prompt configuration
-│   └── vscode/         # VSCode settings and keybindings
+│   └── starship/       # Starship prompt configuration
 ├── shell/              # Shell configurations (shared)
 │   ├── zsh/            # ZSH configuration modules
 │   └── common/         # Common shell utilities
@@ -139,7 +138,6 @@ dotfiles/
 - `~/.zshrc` - Main ZSH configuration
 - `~/.config/starship.toml` - Starship prompt configuration
 - `~/.config/fastfetch/config.jsonc` - Fastfetch configuration
-- `~/.config/Code/User/settings.json` - VSCode settings
 - Platform-specific configurations as needed
 - `~/.config/neofetch/config.conf` - NeoFetch configuration
 
