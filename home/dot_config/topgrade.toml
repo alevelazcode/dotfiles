@@ -1,0 +1,23 @@
+#:schema https://raw.githubusercontent.com/topgrade-rs/topgrade/main/config.schema.json
+# topgrade 18 — run through `dev-update`. Only non-default values.
+# Tools come from mise, so steps that would self-update a mise-managed binary are off.
+
+[misc]
+pre_sudo = true            # ask for the sudo password once, at the start
+assume_yes = true
+cleanup = true             # brew cleanup, mise prune, ...
+notify_end = "on_failure"
+first = ["chezmoi"]        # pull + apply dotfiles before upgrading what they configure
+disable = [
+  "self_update",           # topgrade is a mise tool
+  "uv",                    # `uv self update` fights mise; tools upgraded below
+  "git_repos",             # ~/dotfiles is pulled by the chezmoi step
+  "containers",            # would pull images (hello-world) for nothing
+  "snap",                  # no snaps in use
+  "cargo",                 # no cargo-installed binaries (CLIs come from mise)
+  "node",                  # no npm globals; pnpm globals have their own step
+]
+
+[commands]
+"uv tools" = "uv tool upgrade --all && uv cache prune"
+"Mason tools" = "nvim --headless -c \"lua require('util.mason').update_all({ wait = true })\" -c qa"
