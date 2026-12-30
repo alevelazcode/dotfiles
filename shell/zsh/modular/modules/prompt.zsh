@@ -1,11 +1,15 @@
 # =============================================================================
-# Prompt Configuration (cached starship init)
+# Prompt Configuration
 # =============================================================================
+# Oh My Posh (same theme as Windows PowerShell) when installed, else starship.
+# Theme: OMP_THEME=mako|icecrown|pure (files in apps/oh-my-posh, linked to ~/.config/oh-my-posh)
 
+local _omp_config="$HOME/.config/oh-my-posh/${OMP_THEME:-mako}.omp.json"
 local _starship_cache="$ZSH_CACHE_DIR/starship.zsh"
 
-# Priority: cached file > generate cache > fallback prompt
-if [[ -f "$_starship_cache" ]]; then
+if (( $+commands[oh-my-posh] )) && [[ -f "$_omp_config" ]]; then
+    eval "$(oh-my-posh init zsh --config "$_omp_config")"
+elif [[ -f "$_starship_cache" ]]; then
     source "$_starship_cache"
 elif (( $+commands[starship] )); then
     # Generate cache for next time

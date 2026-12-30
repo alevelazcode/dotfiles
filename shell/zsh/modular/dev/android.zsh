@@ -2,32 +2,8 @@
 # Android Development Configuration
 # =============================================================================
 
-# Java (JDK 17 required by React Native / Expo)
-if [[ "$OSTYPE" == darwin* ]]; then
-    local _java_dir="${HOMEBREW_PREFIX:-/opt/homebrew}/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
-    export ANDROID_HOME="$HOME/Library/Android/sdk"
-else
-    # Linux / WSL2 — check common JDK 17 paths across distros
-    local _java_dir=""
-    local -a _jdk_candidates=(
-        /usr/lib/jvm/java-17-openjdk-amd64   # Debian/Ubuntu
-        /usr/lib/jvm/java-17-openjdk          # Arch/Fedora
-        /usr/lib/jvm/java-17                  # Generic
-    )
-    for _d in $_jdk_candidates; do
-        [[ -d "$_d" ]] && { _java_dir="$_d"; break; }
-    done
-    export ANDROID_HOME="$HOME/Android/Sdk"
-fi
-
-if [[ -d "$_java_dir" ]]; then
-    export JAVA_HOME="$_java_dir"
-    path_prepend "$JAVA_HOME/bin"
-fi
-
-path_append "$ANDROID_HOME/emulator"
-path_append "$ANDROID_HOME/platform-tools"
-path_append "$ANDROID_HOME/cmdline-tools/latest/bin"
+# JAVA_HOME / ANDROID_HOME / PATH live in ~/.zshenv (shell/zsh/modular/.zshenv)
+# so non-interactive shells (Gradle, Expo, AI agents) get them too.
 
 # -----------------------------------------------------------------------------
 # WSL2: use Windows-side adb.exe so it talks to the same ADB server as the

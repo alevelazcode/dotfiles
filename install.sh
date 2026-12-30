@@ -139,6 +139,7 @@ create_symlinks() {
     if [[ -d "shell/zsh/modular" ]]; then
         ensure_link "$(pwd)/shell/zsh/modular" ~/.config/zsh
         ensure_link "$(pwd)/shell/zsh/modular/.zshrc" ~/.zshrc
+        ensure_link "$(pwd)/shell/zsh/modular/.zshenv" ~/.zshenv
         print_success "ZSH configuration linked"
     fi
 
@@ -148,8 +149,23 @@ create_symlinks() {
         print_success "Starship configuration linked"
     fi
 
-    # Fastfetch
-    if [[ -f "apps/fastfetch/config.jsonc" ]]; then
+    # Oh My Posh themes (shared with Windows PowerShell — see platforms/windows/sync.ps1)
+    if [[ -d "apps/oh-my-posh" ]]; then
+        ensure_link "$(pwd)/apps/oh-my-posh" ~/.config/oh-my-posh
+        print_success "Oh My Posh themes linked"
+    fi
+
+    # eza theme
+    if [[ -f "apps/eza/theme.yml" ]]; then
+        ensure_link "$(pwd)/apps/eza" ~/.config/eza
+        print_success "eza theme linked"
+    fi
+
+    # Fastfetch (WSL uses the Mako theme shared with Windows; others keep config.jsonc)
+    if [[ "$platform" == "wsl" ]] && [[ -d "apps/fastfetch/mako" ]]; then
+        ensure_link "$(pwd)/apps/fastfetch/mako" ~/.config/fastfetch
+        print_success "Fastfetch (Mako) configuration linked"
+    elif [[ -f "apps/fastfetch/config.jsonc" ]]; then
         ensure_link "$(pwd)/apps/fastfetch/config.jsonc" ~/.config/fastfetch/config.jsonc
         print_success "Fastfetch configuration linked"
     fi
@@ -173,41 +189,6 @@ create_symlinks() {
                 ensure_link "$(pwd)/apps/wezterm" "$flatpak_wezterm"
             fi
             print_success "Wezterm configuration linked"
-        fi
-    fi
-
-    # VSCode
-    if [[ -d "apps/vscode" ]]; then
-        if [[ "$platform" == "macos" ]]; then
-            local vscode_dir="$HOME/Library/Application Support/Code/User"
-        else
-            local vscode_dir="$HOME/.config/Code/User"
-        fi
-        ensure_link "$(pwd)/apps/vscode/settings.json" "$vscode_dir/settings.json"
-        ensure_link "$(pwd)/apps/vscode/keybindings.json" "$vscode_dir/keybindings.json"
-        print_success "VSCode configuration linked"
-
-        # WSL: also link to Windows-side VS Code config
-        if [[ "$platform" == "wsl" ]] && [[ -n "$win_home" ]]; then
-            local win_vscode_dir="$win_home/AppData/Roaming/Code/User"
-            ensure_win_copy "$(pwd)/apps/vscode/settings.json" "$win_vscode_dir/settings.json"
-            ensure_win_copy "$(pwd)/apps/vscode/keybindings.json" "$win_vscode_dir/keybindings.json"
-            print_success "VSCode configuration linked (Windows-side)"
-        fi
-    fi
-
-    # Zed
-    if [[ -d "apps/zed" ]]; then
-        if [[ "$platform" == "wsl" ]] && [[ -n "$win_home" ]]; then
-            # Zed on Windows reads from %APPDATA%\Zed\
-            local win_zed_dir="$win_home/AppData/Roaming/Zed"
-            ensure_win_copy "$(pwd)/apps/zed/settings.json" "$win_zed_dir/settings.json"
-            ensure_win_copy "$(pwd)/apps/zed/keymap.json" "$win_zed_dir/keymap.json"
-            print_success "Zed configuration linked (Windows-side)"
-        elif [[ "$platform" != "wsl" ]]; then
-            ensure_link "$(pwd)/apps/zed/settings.json" ~/.config/zed/settings.json
-            ensure_link "$(pwd)/apps/zed/keymap.json" ~/.config/zed/keymap.json
-            print_success "Zed configuration linked"
         fi
     fi
 

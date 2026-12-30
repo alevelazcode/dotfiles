@@ -1,0 +1,72 @@
+// fastfetch "Mako" (Final Fantasy VII): same palette as Windows Terminal "Mako", Oh My Posh
+// (~/.config/oh-my-posh/mako.omp.json), eza (~/.config/eza/theme.yml) and the RGB (~/.config/openrgb/rgb.py).
+// Logo: materia.ans = the Materia orb from ~/Pictures/iCUE/mako-materia.gif, rendered by mklogo.py
+// (truecolor half blocks). Regenerate: uv run --no-project --with pillow --with numpy python -I mklogo.py <gif> materia.ans
+// Colors are raw SGR codes: mako 61;255;143  glow 140;255;190  lifestream 61;245;216
+// moss 127;165;149  materia 197;155;255  gold 242;210;122  mist 212;247;226
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "file-raw",
+        "source": "~/.config/fastfetch/materia.ans",
+        "width": 30,
+        "height": 15,
+        "padding": { "top": 1, "left": 2, "right": 3 }
+    },
+    "display": {
+        "separator": "  ",
+        "color": {
+            "keys": "38;2;61;255;143",
+            "title": "38;2;140;255;190",
+            "output": "38;2;212;247;226",
+            "separator": "38;2;127;165;149"
+        },
+        "key": { "width": 12 },
+        "constants": [
+            "──────────────────────────────────────"
+        ],
+        "percent": {
+            "type": ["num", "bar"],
+            "color": {
+                "green": "38;2;61;255;143",
+                "yellow": "38;2;242;210;122",
+                "red": "38;2;255;122;133"
+            }
+        },
+        "bar": {
+            "width": 14,
+            "char": { "elapsed": "■", "total": "·" },
+            "border": null
+        }
+    },
+    "modules": [
+        {
+            "type": "title",
+            "format": "{#1;38;2;61;255;143}{user-name}{#0;38;2;127;165;149}@{#1;38;2;140;255;190}{host-name}"
+        },
+        {
+            "type": "custom",
+            "format": "{#38;2;127;165;149}{$1}"
+        },
+        { "type": "os",       "key": "󰍲 OS" },
+        { "type": "host",     "key": "󰇅 Host" },
+        { "type": "uptime",   "key": "󱐋 ATB" },
+        { "type": "shell",    "key": " Shell" },
+        { "type": "terminal", "key": " Terminal" },
+        { "type": "terminalfont", "key": " Font" },
+        { "type": "cpu",      "key": "󰬯 Materia", "temp": false },
+        { "type": "gpu",      "key": "󰢮 Summon", "hideType": "integrated" },
+        { "type": "memory",   "key": "󰓥 HP" },
+        { "type": "disk",     "key": "󰋊 MP", "folders": "C:\\" },
+        { "type": "display",  "key": "󰍹 Display" },
+        {
+            "type": "custom",
+            "format": "{#38;2;127;165;149}{$1}"
+        },
+        {
+            "type": "colors",
+            "symbol": "circle",
+            "paddingLeft": 2
+        }
+    ]
+}

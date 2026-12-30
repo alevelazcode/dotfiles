@@ -1,5 +1,5 @@
 [core]
-	excludesfile = /Users/alejandrovelazco/.gitignore_global
+	excludesfile = ~/.gitignore_global
 	editor = nvim
 	ignorecase = false
   pager = delta
@@ -107,4 +107,7 @@
 	cmd = /Users/alejandrovelazco/Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
 	trustExitCode = true
 [commit]
-	template = /Users/alejandrovelazco/.stCommitMsg
+	template = ~/.stCommitMsg
+# Machine-specific overrides (not versioned)
+[include]
+	path = ~/.gitconfig.local

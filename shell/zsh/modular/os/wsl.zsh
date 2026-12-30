@@ -4,13 +4,18 @@
 
 export DONT_PROMPT_WSL_INSTALL=1
 
+# Fastfetch (Mako theme) once per Windows Terminal tab, like the PowerShell profile
+if [[ -o interactive && -n "$WT_SESSION" && -z "$FASTFETCH_SHOWN" ]] && (( $+commands[fastfetch] )); then
+    export FASTFETCH_SHOWN=1
+    fastfetch
+fi
+
 # -----------------------------------------------------------------------------
 # Aliases
 # -----------------------------------------------------------------------------
 alias explorer="explorer.exe"
 alias clip="clip.exe"
 alias notepad="notepad.exe"
-alias code="code.exe"
 
 if (( $+commands[wslview] )); then
     export BROWSER="wslview"

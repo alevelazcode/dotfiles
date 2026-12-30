@@ -1,0 +1,142 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "palette": {
+    "mako": "#3DFF8F",
+    "glow": "#8CFFBE",
+    "stream": "#3DF5D8",
+    "moss": "#7FA595",
+    "materia": "#C59BFF",
+    "gold": "#F2D27A",
+    "ifrit": "#FF7A85",
+    "mist": "#D4F7E2"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:moss",
+          "template": "╭─"
+        },
+        {
+          "type": "root",
+          "style": "plain",
+          "foreground": "p:materia",
+          "template": " 󰬯"
+        },
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "p:moss",
+          "template": "{{ if .SSHSession }} {{ .UserName }}@{{ .HostName }}{{ end }}"
+        },
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "p:glow",
+          "options": {
+            "style": "full"
+          },
+          "template": " <p:mako>󰓥</> {{ .Path }}"
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "p:moss",
+          "options": {
+            "branch_icon": "",
+            "branch_ahead_icon": "<p:stream>⇡</>",
+            "branch_behind_icon": "<p:stream>⇣</>",
+            "branch_gone_icon": "",
+            "github_icon": "",
+            "fetch_status": true
+          },
+          "template": " <p:mako></> {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <p:materia>*{{ .Working.String }}</>{{ end }}{{ if .Staging.Changed }} <p:mako>󰬯 {{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }} <p:gold>≡{{ .StashCount }}</>{{ end }}"
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "p:gold",
+          "options": {
+            "display_mode": "environment",
+            "fetch_virtual_env": true,
+            "fetch_version": false
+          },
+          "template": " 󰌠 {{ .Venv }}"
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:ifrit",
+          "template": "{{ if gt .Code 0 }} 󰈸 {{ .Code }}{{ end }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "p:materia",
+          "options": {
+            "style": "austin",
+            "threshold": 500
+          },
+          "template": "󱐋 ATB {{ .FormattedMs }}  "
+        },
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "p:moss",
+          "options": {
+            "time_format": "15:04"
+          },
+          "template": "󰅐 Time {{ .CurrentDate | date .Format }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:moss",
+          "template": "╰─"
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:mist",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:ifrit{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "template": " "
+        }
+      ]
+    }
+  ],
+  "transient_prompt": {
+    "foreground": "p:mako",
+    "foreground_templates": [
+      "{{ if gt .Code 0 }}p:ifrit{{ end }}"
+    ],
+    "template": " "
+  },
+  "secondary_prompt": {
+    "foreground": "p:moss",
+    "template": "  ⋯ "
+  },
+  "console_title_template": "{{ if .Root }}(Admin) {{ end }}{{ .PWD }}"
+}

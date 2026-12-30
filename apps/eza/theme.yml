@@ -1,0 +1,99 @@
+# eza theme "Mako" (Final Fantasy VII). Same palette as Windows Terminal "Mako", Oh My Posh,
+# fastfetch and Terminal-Icons. EZA_CONFIG_DIR points here from $PROFILE.
+# Each kind of entry gets its own hue so folders stand out from files:
+#   folders = bold mako green, code = lifestream cyan, executables = gold,
+#   media = materia violet, archives = ifrit red, build/config = glow, temp/compiled = dim moss.
+colourful: true
+
+filekinds:
+  normal: {foreground: "#D4F7E2"}
+  directory: {foreground: "#3DFF8F", is_bold: true}
+  symlink: {foreground: "#3DF5D8", is_italic: true}
+  pipe: {foreground: "#7FA595"}
+  block_device: {foreground: "#F2D27A"}
+  char_device: {foreground: "#F2D27A"}
+  socket: {foreground: "#C59BFF"}
+  special: {foreground: "#C59BFF"}
+  executable: {foreground: "#F2D27A", is_bold: true}
+  mount_point: {foreground: "#3DFF8F", is_bold: true, is_underline: true}
+
+file_type:
+  image: {foreground: "#C59BFF"}
+  video: {foreground: "#C59BFF"}
+  music: {foreground: "#DCC2FF"}
+  lossless: {foreground: "#DCC2FF"}
+  crypto: {foreground: "#FF7A85"}
+  document: {foreground: "#B5D3C3"}
+  compressed: {foreground: "#FF7A85"}
+  temp: {foreground: "#6F8F7F"}
+  compiled: {foreground: "#6F8F7F"}
+  build: {foreground: "#8CFFBE", is_underline: true}
+  source: {foreground: "#3DF5D8"}
+
+perms:
+  user_read: {foreground: "#3DFF8F"}
+  user_write: {foreground: "#F2D27A"}
+  user_execute_file: {foreground: "#FF7A85", is_bold: true}
+  user_execute_other: {foreground: "#FF7A85"}
+  group_read: {foreground: "#8CFFBE"}
+  group_write: {foreground: "#F2D27A"}
+  group_execute: {foreground: "#FF7A85"}
+  other_read: {foreground: "#B5D3C3"}
+  other_write: {foreground: "#F2D27A"}
+  other_execute: {foreground: "#FF7A85"}
+  special_user_file: {foreground: "#C59BFF"}
+  special_other: {foreground: "#C59BFF"}
+  attribute: {foreground: "#7FA595"}
+
+size:
+  major: {foreground: "#8CFFBE"}
+  minor: {foreground: "#7FA595"}
+  number_byte: {foreground: "#B5D3C3"}
+  number_kilo: {foreground: "#8CFFBE"}
+  number_mega: {foreground: "#3DFF8F"}
+  number_giga: {foreground: "#F2D27A"}
+  number_huge: {foreground: "#FF7A85"}
+  unit_byte: {foreground: "#7FA595"}
+  unit_kilo: {foreground: "#7FA595"}
+  unit_mega: {foreground: "#7FA595"}
+  unit_giga: {foreground: "#7FA595"}
+  unit_huge: {foreground: "#7FA595"}
+
+users:
+  user_you: {foreground: "#8CFFBE"}
+  user_root: {foreground: "#FF7A85"}
+  user_other: {foreground: "#C59BFF"}
+  group_yours: {foreground: "#7FA595"}
+  group_other: {foreground: "#6F8F7F"}
+  group_root: {foreground: "#FF7A85"}
+
+links:
+  normal: {foreground: "#3DF5D8"}
+  multi_link_file: {foreground: "#F2D27A"}
+
+git:
+  new: {foreground: "#3DFF8F"}
+  modified: {foreground: "#F2D27A"}
+  deleted: {foreground: "#FF7A85"}
+  renamed: {foreground: "#3DF5D8"}
+  typechange: {foreground: "#C59BFF"}
+  ignored: {foreground: "#6F8F7F"}
+  conflicted: {foreground: "#FF7A85", is_bold: true}
+
+git_repo:
+  branch_main: {foreground: "#3DFF8F"}
+  branch_other: {foreground: "#C59BFF"}
+  git_clean: {foreground: "#3DFF8F"}
+  git_dirty: {foreground: "#F2D27A"}
+
+punctuation: {foreground: "#6F8F7F"}
+date: {foreground: "#7FA595"}
+inode: {foreground: "#6F8F7F"}
+blocks: {foreground: "#6F8F7F"}
+header: {foreground: "#8CFFBE", is_underline: true}
+octal: {foreground: "#7FA595"}
+flags: {foreground: "#C59BFF"}
+symlink_path: {foreground: "#3DF5D8"}
+control_char: {foreground: "#FF7A85"}
+broken_symlink: {foreground: "#FF7A85"}
+broken_path_overlay: {is_underline: true}

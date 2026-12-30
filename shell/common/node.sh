@@ -10,7 +10,9 @@ fi
 # like autoload/add-zsh-hook that fail when sourced from install.sh)
 eval "$(fnm env --shell bash)"
 
-# Install Yarn and PNPM
-npm install -g yarn pnpm
+# pnpm: skip if a standalone pnpm is already installed (WSL setup does that)
+command -v pnpm &> /dev/null || npm install -g pnpm
+# yarn: corepack where bundled (Node < 25), else global npm package
+if command -v corepack &> /dev/null; then corepack enable; else command -v yarn &> /dev/null || npm install -g yarn; fi
 
 echo "Node.js packages installation complete"
