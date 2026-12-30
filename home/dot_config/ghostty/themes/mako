@@ -1,0 +1,22 @@
+# Mako (FFVII green) — same scheme as Windows Terminal's "Mako"
+background = #06120D
+foreground = #D4F7E2
+cursor-color = #3DFF8F
+selection-background = #134A30
+selection-foreground = #D4F7E2
+palette = 0=#22392E
+palette = 1=#FF7A85
+palette = 2=#3DFF8F
+palette = 3=#F2D27A
+palette = 4=#5AB8FF
+palette = 5=#C59BFF
+palette = 6=#3DF5D8
+palette = 7=#B5D3C3
+palette = 8=#6F8F7F
+palette = 9=#FFA3AA
+palette = 10=#8CFFBE
+palette = 11=#F8E3A8
+palette = 12=#92D2FF
+palette = 13=#DCC2FF
+palette = 14=#8CFAE8
+palette = 15=#EEFFF5
