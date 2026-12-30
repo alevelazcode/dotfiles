@@ -11,7 +11,13 @@ if [ ! -x /opt/homebrew/bin/brew ]; then
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-brew bundle --file=/dev/stdin <<'EOF'
+# Homebrew 7 refuses formulae from third-party taps until they are trusted
+{{ range .packages.darwin.taps -}}
+brew trust --quiet --tap {{ . | quote }}
+{{ end -}}
+# Presence only: upgrades belong to dev-update (topgrade), in a terminal that can answer the
+# sudo prompts some casks need (Docker Desktop); a non-interactive apply never blocks on them.
+brew bundle --no-upgrade --file=/dev/stdin <<'EOF'
 {{ range .packages.darwin.taps -}}
 tap {{ . | quote }}
 {{ end -}}
