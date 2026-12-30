@@ -1,0 +1,8 @@
+# android-emu [avd]: start the Windows emulator from WSL and wait for adb (first AVD by default).
+local emu="$WIN_HOME/AppData/Local/Android/Sdk/emulator/emulator.exe"
+local avd=${1:-$(cd /mnt/c && "$emu" -list-avds 2>/dev/null | tr -d '\r' | head -1)}
+[[ -n $avd ]] || { print -u2 "No AVDs found"; return 1 }
+rm -f "$WIN_HOME"/.android/avd/*.avd/*.lock(N) 2>/dev/null
+print "Starting emulator: $avd"
+cmd.exe /c "cd /d C:\ && start \"\" \"$(wslpath -w "$emu")\" -avd $avd" 2>/dev/null
+adb wait-for-device && adb devices -l

@@ -1,0 +1,2 @@
+# gcp <branch>: switch to a branch and pull it.
+git switch "$1" && git pull

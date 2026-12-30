@@ -1,0 +1,3 @@
+# Drop cached tool init scripts and the completion dump; they regenerate on the next shell.
+rm -rf "$XDG_CACHE_HOME/zsh/init" "$XDG_CACHE_HOME/zsh/zcompdump"* "$ZDOTDIR/.zsh_plugins.zsh"
+print "zsh caches cleared — open a new shell"

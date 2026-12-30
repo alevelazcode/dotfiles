@@ -1,0 +1,20 @@
+# cached-init <cmd> [args...]
+# Caches a tool's shell-init output and sets REPLY to the file; callers `source "$REPLY"`
+# in global scope. Only for STATIC output (zoxide, fzf): never for inits that embed
+# PATH or session ids (mise activate, oh-my-posh init) — those are eval'd live.
+# Regenerated when the tool is newer than the cache. Returns 1 if the tool is missing.
+# The binary is found by walking $path in order instead of $commands, which would hash
+# every PATH dir (slow on WSL: Windows dirs are on /mnt/c over 9P).
+local dir bin stamp
+for dir in $path; do
+  [[ -x $dir/$1 ]] && { bin=$dir/$1; break }
+done
+[[ -n $bin ]] || return 1
+stamp=${bin:A}
+# mise shims all resolve to the mise binary; the tool's install dir changes on upgrade
+[[ ${stamp:t} == mise && -d $XDG_DATA_HOME/mise/installs/$1 ]] && stamp=$XDG_DATA_HOME/mise/installs/$1
+REPLY="$XDG_CACHE_HOME/zsh/init/${${(j:_:)@}//[^A-Za-z0-9._-]/}.zsh"
+if [[ ! -s $REPLY || $stamp -nt $REPLY ]]; then
+  mkdir -p "${REPLY:h}"
+  "$@" >| "$REPLY" 2>/dev/null || { rm -f "$REPLY"; return 1 }
+fi

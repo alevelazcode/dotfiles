@@ -1,0 +1,32 @@
+# Interactive zsh. Orchestration only:
+#   .zsh_plugins.txt   plugins (antidote, static bundle)
+#   functions/         one autoloaded function per file
+#   conf.d/*.zsh       one concern per file, sourced in name order
+#   local.zsh          this machine only (not versioned)
+
+# Plugins: fpath entries now, the rest deferred until after the first prompt
+source "$XDG_DATA_HOME/antidote/antidote.zsh"
+antidote load "$ZDOTDIR/.zsh_plugins.txt"
+
+fpath=("$ZDOTDIR/functions" $fpath)
+autoload -Uz -- "$ZDOTDIR"/functions/*(N-.:t)   # `-`: follow chezmoi's symlinks
+
+# Completion system: full rebuild once a day, cached start otherwise
+autoload -Uz compinit
+_zcompdump="$XDG_CACHE_HOME/zsh/zcompdump"
+_stale=("$_zcompdump"(N.mh+24))
+if [[ ! -f $_zcompdump ]] || (( $#_stale )); then
+  mkdir -p "${_zcompdump:h}" && compinit -d "$_zcompdump"
+else
+  compinit -C -d "$_zcompdump"
+fi
+unset _zcompdump _stale
+
+for _conf in "$ZDOTDIR"/conf.d/*.zsh(N); do
+  source "$_conf"
+done
+unset _conf
+
+if [[ -r $ZDOTDIR/local.zsh ]]; then
+  source "$ZDOTDIR/local.zsh"
+fi

@@ -1,0 +1,4 @@
+# Angular CLI: load its completion on first use, then run it.
+unfunction ng
+source <(command ng completion script 2>/dev/null)
+command ng "$@"

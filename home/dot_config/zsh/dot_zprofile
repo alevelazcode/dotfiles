@@ -1,0 +1,2 @@
+# Login shells: restore PATH order after macOS' path_helper (no-op elsewhere).
+source "$ZDOTDIR/env.zsh"

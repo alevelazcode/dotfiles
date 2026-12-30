@@ -1,0 +1,3 @@
+# Update everything: OS packages, mise tools, rustup, zsh plugins, Neovim plugins, dotfiles.
+antidote update
+topgrade "$@"

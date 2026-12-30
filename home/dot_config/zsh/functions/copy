@@ -1,0 +1,12 @@
+# copy <text> | <cmd> | copy — to the system clipboard (macOS, WSL, Wayland, X11).
+local -a clip
+if [[ $OSTYPE == darwin* ]]; then clip=(pbcopy)
+elif (( $+commands[win32yank.exe] )); then clip=(win32yank.exe -i --crlf)   # UTF-8 safe, unlike clip.exe
+elif (( $+commands[wl-copy] )); then clip=(wl-copy)
+elif (( $+commands[xclip] )); then clip=(xclip -selection clipboard)
+else print -u2 "copy: no clipboard tool"; return 1
+fi
+if (( $# )); then printf '%s' "$*" | $clip
+elif [[ ! -t 0 ]]; then $clip
+else print -u2 "usage: copy <text>  |  <command> | copy"; return 1
+fi

@@ -1,0 +1,11 @@
+# antidote plugin list -> .zsh_plugins.zsh (regenerated when this file changes)
+
+# Completion definitions (fpath only, picked up by compinit in .zshrc)
+zsh-users/zsh-completions path:src kind:fpath
+
+# Deferred until the prompt is drawn. Order matters: fzf-tab wraps completion
+# widgets, autosuggestions and highlighting must come after it.
+romkatv/zsh-defer
+Aloxaf/fzf-tab kind:defer
+zsh-users/zsh-autosuggestions kind:defer
+zdharma-continuum/fast-syntax-highlighting kind:defer

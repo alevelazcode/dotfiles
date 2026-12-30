@@ -1,0 +1,2 @@
+# Interactive startup time (hyperfine, 3 warmup runs).
+hyperfine --warmup 3 --shell=none 'zsh -i -c exit'

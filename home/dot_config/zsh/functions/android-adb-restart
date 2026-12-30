@@ -1,0 +1,2 @@
+# Restart the (Windows-side) adb server and list devices.
+adb kill-server 2>/dev/null; adb start-server && adb devices -l
