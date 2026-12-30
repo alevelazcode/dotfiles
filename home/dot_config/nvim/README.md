@@ -1,0 +1,78 @@
+# Neovim
+
+Own config for Neovim ≥ 0.13 on lazy.nvim, with Zed's keymap and features. The theme is
+Monokai Pro with italic keywords, operators, functions and comments.
+
+## Layout
+
+| Path | Responsibility |
+|---|---|
+| `init.lua` | Load order only |
+| `lua/config/` | Core: `options`, `lazy` (bootstrap), `filetypes`, `keymaps`, `autocmds`, `lsp` |
+| `lua/plugins/` | One file per domain: `colorscheme`, `snacks`, `ui`, `editor`, `completion`, `lsp`, `treesitter`, `format`, `lint`, `git`, `ai`, `debug`, `test`, `langs` |
+| `lua/langs/` | **Language registry.** Each file declares parsers, servers, Mason tools, formatters, linters, filetypes, plugins and DAP config for one stack |
+| `lua/util/` | Helpers: registry merge (`langs`), project detection (`root`), formatter choice (`format`), Mason installer, buffers, AI commit message |
+| `after/lsp/<server>.lua` | Per-server settings, merged over nvim-lspconfig's defaults |
+
+**Adding a language means adding one file under `lua/langs/`.** The core modules read the
+merged registry, so they never change.
+
+## Stack
+
+* **UI**
+  * snacks.nvim: picker, explorer, dashboard, terminal, lazygit, notifier, indent, statuscolumn and toggles.
+  * Built-in `ui2` replaces the cmdline and messages UI.
+  * lualine and mini.tabline; aerial for the outline; neominimap for the minimap; vimade to dim inactive windows.
+* **Editing**
+  * Completion: blink.cmp; pairs and rainbow brackets: blink.pairs.
+  * Motions and text: flash, mini.ai, mini.surround, yanky.
+  * Search and files: grug-far, oil, todo-comments, trouble.
+  * Sessions: persistence. Autosave: auto-save, after 1 s.
+* **LSP:** native `vim.lsp.config` / `vim.lsp.enable`.
+  * Per-project server choice: `ts_ls` for TypeScript ≤ 6 and `tsc --lsp` for TypeScript ≥ 7; `ty` where it is configured, otherwise basedpyright.
+  * Formatting: conform. Linting: nvim-lint.
+  * Tools come from Mason and install themselves.
+* **AI**
+  * Copilot inline completion through the built-in `vim.lsp.inline_completion`.
+  * Copilot next-edit suggestions and the Codex CLI through sidekick.nvim.
+  * Claude Code through claudecode.nvim, with diffs you accept or reject.
+  * Commit messages from `claude -p`.
+* **Git:** gitsigns, with inline blame that shows the commit summary. codediff for diffs, history and 3-way merges. lazygit for the full UI.
+* **Debug and tests:** nvim-dap with nvim-dap-view; neotest with Vitest, Jest, pytest and .NET.
+
+## Keys (leader = Space)
+
+| Keys | Action |
+|---|---|
+| `<leader>f` / `e` / `r` / `t` | Find file / explorer (right) / command palette / terminal |
+| `<C-/>` | Toggle the terminal (also from inside it) |
+| `<leader>w` / `W` / `c` / `qq` | Save / save all / close buffer / quit all |
+| `<leader>qs` / `ql` | Restore session / last session |
+| `<S-h>` `<S-l>`, `<leader>1..8` | Previous/next tab, go to tab N |
+| `<leader>bh` / `bl` / `bo` / `ba` | Close tabs left / right / others, reopen closed |
+| `<leader>ss` / `vs` / `st` | Split down / split right / search project |
+| `<C-hjkl>`, `<C-arrows>` | Move between / resize windows (normal mode; in a terminal `<C-\><C-n>` first) |
+| `gd` `gD` `gi` `gr` `gt` `K` | Definition (split with `gD`), implementation, references, type, hover |
+| `<leader>la` / `lr` / `ls` / `li` / `ld` | Code action / rename / symbols / implementation split / diagnostics |
+| `<leader>lj` / `lk`, `]d` `[d` | Next/previous diagnostic |
+| `<C-a>` / `<C-s>` (visual) | Expand / shrink selection by syntax node |
+| `+` / `<C-x>` | Increment / decrement number (`<C-a>` is taken by selection) |
+| `{` `}`, `[x` | Previous/next symbol (LSP buffers), jump to enclosing context |
+| `<A-j>` `<A-k>` | Move line or selection |
+| `<leader>/` | Toggle comment |
+| `s` / `S` | Flash jump / treesitter jump |
+| `<leader>gg` `gb` `gm` `gd` `gh` | lazygit, branches, AI commit message, diff, file history |
+| `]h` `[h`, `<leader>h*` | Git hunks: move, stage, reset, preview, blame |
+| `<leader>os` / `um` | Outline / minimap |
+| `<leader>ac` `ax` `as` `aa` `ad` | Claude Code, Codex, send selection, accept/deny diff |
+| `<Tab>` (insert) | Next menu item → snippet jump → Copilot next edit → Copilot inline → tab |
+| `<leader>d*` / `<leader>T*` | Debug / tests |
+| `<leader>u*` | Toggles: format on save, Copilot, inlay hints, wrap, blame… |
+| `jk` / `kj` | Leave insert mode |
+
+## Maintenance
+
+* **Plugins.** Lazy checks for updates daily; update with `:Lazy update`. `lazy-lock.json` is committed, and `chezmoi apply` restores it on other machines.
+* **Tools.** Run `:ToolsInstall` or `:ToolsUpdate`, or open `:Mason`. Parsers update with `:TSUpdate`.
+* **Health.** Run `:checkhealth`. Startup time: `nvim --startuptime /tmp/t +q`.
+* **Copilot.** Sign in once with `:LspCopilotSignIn`.
