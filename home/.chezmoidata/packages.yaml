@@ -19,10 +19,10 @@ packages:
       - pgcli
       - imagemagick              # snacks.image: non-PNG images in Ghostty
       - asmvik/formulae/yabai
-      - jackielii/tap/skhd-zig
       - FelixKratz/formulae/borders
     casks:
       - ghostty
+      - jackielii/tap/skhd-zig   # skhd.zig ships as a cask since 0.2 (skhd.app + `skhd` CLI)
       - font-jetbrains-mono-nerd-font
       - font-symbols-only-nerd-font
       - docker-desktop
