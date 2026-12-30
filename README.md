@@ -7,12 +7,12 @@ copies on Windows.
 | Layer | Tool |
 |---|---|
 | Dotfiles | chezmoi (`home/` is the source; templates for per-machine values) |
-| Toolchain | [mise](https://mise.jdx.dev): Node, pnpm, Go, .NET, Terraform, Neovim and the modern CLI set, all prebuilt via aqua. Python per project: uv. Rust: rustup |
+| Toolchain | [mise](https://mise.jdx.dev) on both systems: Node, pnpm, Go, .NET, Terraform and the Neovim servers/formatters (`mise/conf.d/editor.toml`). Python per project: uv. Rust: rustup |
+| CLIs | One list, `home/.chezmoidata/clis.yaml` (Neovim, ripgrep, fd, bat, eza, lazygit, gh, glab, AWS CLI, doctl, mongosh, eas-cli, gitleaks, trivy, codex, rtk, ast-grep...): **Homebrew on macOS** (the platform standard), mise on Linux/WSL (prebuilt, current; apt lags). CLIs only in vendor taps stay in mise on both (`mise/conf.d/platforms.toml`: acli, stripe, sentry-cli, maestro) |
 | System packages | Homebrew (macOS), apt (WSL), winget (Windows). One list: `home/.chezmoidata/packages.yaml` |
 | Shell | zsh + [antidote](https://antidote.sh) (fzf-tab, autosuggestions, fast-syntax-highlighting, deferred), [pure](https://github.com/sindresorhus/pure) prompt (async git) |
 | Editor | Neovim. See [`home/dot_config/nvim/README.md`](home/dot_config/nvim/README.md) |
-| Platform CLIs | `mise/conf.d/platforms.toml`: gh, glab, acli (Jira), AWS CLI v2, doctl, stripe, sentry-cli, mongosh, maestro, eas-cli, gitleaks, trivy. Vendor channels (packages.yaml): Azure CLI + azure-devops and 1Password CLI (Homebrew on macOS, vendor apt repos on WSL) |
-| AI agents | `mise/conf.d/agents.toml`: codex, rtk (compresses shell output for Claude Code and Codex via hooks), ast-grep. One instruction file, `.chezmoitemplates/agents.md`, becomes `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` |
+| AI agents | codex, rtk (compresses shell output for Claude Code and Codex via hooks), ast-grep, from the CLI list. One instruction file, `.chezmoitemplates/agents.md`, becomes `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. Vendor channels (packages.yaml): Azure CLI + azure-devops, 1Password CLI |
 | Android | Android Studio + SDK + emulator on Windows (winget) or macOS (cask); WSL wraps `adb`/`emulator` |
 | Terminal | Ghostty (macOS), Windows Terminal (Windows/WSL) |
 | macOS window management | yabai + skhd.zig + borders. Global hotkeys live in skhd (`skhd/bindings/`), not Raycast, so they are versioned: `cmd+return` opens Ghostty |
@@ -49,7 +49,7 @@ irm https://raw.githubusercontent.com/alevelazcode/dotfiles/main/bootstrap.ps1 |
 
 * **What bootstrap does.** It installs mise and chezmoi, clones this repo to `~/dotfiles` (`%USERPROFILE%\dotfiles` on Windows) and runs `chezmoi init --apply`.
 * **First-run questions.** chezmoi asks for the git emails (personal / babio / emergencias) and whether to install the Android toolchain. The answers stay in `~/.config/chezmoi/chezmoi.toml` and never reach git.
-* **Packages.** apt, brew and winget packages are installed, plus every mise tool. Neovim plugins are restored from `lazy-lock.json`.
+* **Packages.** apt, brew and winget packages are installed, plus the CLI list (brew on macOS, mise on Linux) and every mise tool. Neovim plugins are restored from `lazy-lock.json`.
 
 ## Daily use
 

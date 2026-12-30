@@ -3,7 +3,7 @@
 # Neovim plugins pinned by lazy-lock.json — hash: {{ include "dot_config/nvim/lazy-lock.json" | sha256sum }}
 # Parsers install themselves on first start; servers/formatters are mise tools (conf.d/editor.toml).
 set -euo pipefail
-export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"   # nvim: mise (Linux), Homebrew (macOS)
 command -v nvim >/dev/null || exit 0
 nvim --headless "+Lazy! restore" +qa
 {{ end -}}

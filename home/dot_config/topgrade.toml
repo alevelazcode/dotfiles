@@ -1,6 +1,6 @@
 #:schema https://raw.githubusercontent.com/topgrade-rs/topgrade/main/config.schema.json
 # topgrade 18 — run through `dev-update`. Only non-default values.
-# Tools come from mise, so steps that would self-update a mise-managed binary are off.
+# CLIs come from mise (Linux) or Homebrew (macOS); steps that would self-update them are off.
 
 [misc]
 pre_sudo = true            # ask for the sudo password once, at the start
@@ -9,12 +9,12 @@ cleanup = true             # brew cleanup, mise prune, ...
 notify_end = "on_failure"
 first = ["chezmoi"]        # pull + apply dotfiles before upgrading what they configure
 disable = [
-  "self_update",           # topgrade is a mise tool
+  "self_update",           # topgrade comes from mise (Linux) / Homebrew (macOS)
   "uv",                    # `uv self update` fights mise; tools upgraded below
   "git_repos",             # ~/dotfiles is pulled by the chezmoi step
   "containers",            # would pull images (hello-world) for nothing
   "snap",                  # no snaps in use
-  "cargo",                 # no cargo-installed binaries (CLIs come from mise)
+  "cargo",                 # no cargo-installed binaries (CLIs come from mise / Homebrew)
   "node",                  # no npm globals; pnpm globals have their own step
 ]
 

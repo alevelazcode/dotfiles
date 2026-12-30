@@ -1,6 +1,7 @@
 {{ if ne .chezmoi.os "windows" -}}
 #!/bin/bash
-# Toolchain from ~/.config/mise/config.toml — hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# mise toolchain: re-runs when any of its files (or the clis.yaml list) changes.
+# hash: {{ list (include "dot_config/mise/config.toml") (include "dot_config/mise/conf.d/editor.toml") (include "dot_config/mise/conf.d/platforms.toml") (.clis | toJson) | join "" | sha256sum }}
 set -euo pipefail
 
 export PATH="$HOME/.local/bin:$PATH"

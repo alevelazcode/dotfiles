@@ -80,5 +80,5 @@
 "aqua:artempyanykh/marksman" = "latest"
 "aqua:vale-cli/vale" = "latest"
 
-# --- Terraform (tflint is in config.toml)
+# --- Terraform (terraform and tflint are in config.toml)
 "aqua:hashicorp/terraform-ls" = "latest"

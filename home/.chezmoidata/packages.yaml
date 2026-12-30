@@ -1,5 +1,5 @@
-# System packages per platform. Developer CLIs and runtimes are NOT here: they are
-# cross-platform and live in ~/.config/mise/config.toml (one source for macOS + WSL).
+# System packages and apps per platform. Developer CLIs are in clis.yaml (Homebrew on macOS,
+# mise on Linux); runtimes and editor tooling in ~/.config/mise (both systems).
 # Adding a package = adding a line; the matching run_onchange script re-runs on change.
 packages:
   darwin:

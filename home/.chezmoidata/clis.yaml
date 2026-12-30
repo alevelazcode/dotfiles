@@ -1,0 +1,61 @@
+# Standalone CLIs, one list for both systems:
+#   macOS      Homebrew (homebrew/core formulae and casks): the platform standard, widest support
+#   Linux/WSL  mise (conf.d/cli.toml is rendered from this list); apt ships stale versions
+# Add a CLI here only if homebrew/core (or a cask) has it. Tools that need a third-party tap
+# stay in mise on both systems (conf.d/platforms.toml), and so do language runtimes
+# (config.toml) and the editor toolchain (conf.d/editor.toml).
+#   mise: tool name in mise      brew: formula      cask: cask (instead of brew)
+clis:
+  # Editor and its build helpers
+  - { mise: "aqua:neovim/neovim", brew: neovim }
+  - { mise: tree-sitter, brew: tree-sitter-cli, note: "nvim-treesitter `main` compiles parsers with it" }
+
+  # Git and containers
+  - { mise: lazygit, brew: lazygit }
+  - { mise: delta, brew: git-delta }
+  - { mise: lazydocker, brew: lazydocker }
+
+  # Modern CLI
+  - { mise: bat, brew: bat }
+  - { mise: eza, brew: eza }
+  - { mise: fd, brew: fd }
+  - { mise: fzf, brew: fzf }
+  - { mise: ripgrep, brew: ripgrep }
+  - { mise: zoxide, brew: zoxide }
+  - { mise: sd, brew: sd }
+  - { mise: dust, brew: dust }
+  - { mise: bottom, brew: bottom }
+  - { mise: tealdeer, brew: tealdeer }
+  - { mise: "aqua:boyter/scc", brew: scc, note: "code stats (tokei ships no prebuilt binaries)" }
+  - { mise: hyperfine, brew: hyperfine }
+  - { mise: jq, brew: jq }
+  - { mise: yq, brew: yq }
+  - { mise: xh, brew: xh }
+  - { mise: just, brew: just }
+  - { mise: watchexec, brew: watchexec }
+  - { mise: yazi, brew: yazi }
+  - { mise: glow, brew: glow }
+
+  # Python tooling (projects pin their Python through uv)
+  - { mise: uv, brew: uv }
+
+  # Shell and dotfiles
+  - { mise: fastfetch, brew: fastfetch }
+  - { mise: chezmoi, brew: chezmoi }
+  - { mise: topgrade, brew: topgrade }
+  - { mise: usage, brew: usage, note: "mise's own CLI completions" }
+
+  # Platform CLIs the projects run (logins: README "Accounts")
+  - { mise: gh, brew: gh, note: "GitHub" }
+  - { mise: glab, brew: glab, note: "GitLab (babio); also git's credential helper for https://gitlab.com" }
+  - { mise: "aqua:aws/aws-cli", brew: awscli, note: "AWS CLI v2 (IHSA: serverless, S3, Lambda, logs)" }
+  - { mise: "aqua:digitalocean/doctl", brew: doctl, note: "DigitalOcean: droplets, apps, k8s, registry" }
+  - { mise: "github:mongodb-js/mongosh", brew: mongosh, note: "MongoDB shell (apolo-core, helios)" }
+  - { mise: "npm:eas-cli", brew: eas-cli, note: "Expo Application Services: build/submit/update" }
+  - { mise: "aqua:gitleaks/gitleaks", brew: gitleaks, note: "secret scanner (projects' pre-commit / CI)" }
+  - { mise: "aqua:aquasecurity/trivy", brew: trivy, note: "vulnerability scanner (projects' CI)" }
+
+  # AI coding agents (Claude Code installs and updates itself: ~/.local/bin/claude)
+  - { mise: codex, cask: codex, note: "OpenAI Codex CLI" }
+  - { mise: "aqua:rtk-ai/rtk", brew: rtk, note: "compresses shell output for Claude Code/Codex (hooks: run_onchange_after_60-agents)" }
+  - { mise: "aqua:ast-grep/ast-grep", brew: ast-grep, note: "structural search/rewrite; run as `ast-grep` (Linux has /usr/bin/sg)" }

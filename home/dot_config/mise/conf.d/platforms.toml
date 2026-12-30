@@ -1,24 +1,11 @@
-# Platform CLIs the projects actually run (scripts, CI, runbooks). Logins: README "Accounts".
-# Exceptions, installed from the vendor's own channel (packages.yaml): Azure CLI and 1Password
-# CLI (Homebrew on macOS, the vendor apt repo on WSL).
+# Platform CLIs that homebrew/core doesn't carry (vendor taps only), so mise installs them on
+# macOS and Linux alike. The rest of the platform CLIs are in .chezmoidata/clis.yaml.
+# Logins: README "Accounts". Azure CLI and 1Password CLI come from their vendors' channels
+# (Homebrew on macOS, vendor apt repos on WSL; see packages.yaml).
 
 [tools]
-# --- Git hosting and work tracking
-gh = "latest"                          # GitHub
-glab = "latest"                        # GitLab (babio); also git's credential helper for https://gitlab.com
-"aqua:atlassian.com/acli" = "latest"   # Atlassian CLI: Jira work items, boards, sprints
-
-# --- Cloud and services
-"aqua:aws/aws-cli" = "latest"          # AWS CLI v2 (IHSA: serverless, S3, Lambda, logs)
-"aqua:digitalocean/doctl" = "latest"   # DigitalOcean: droplets, apps, k8s, registry
-"aqua:stripe/stripe-cli" = "latest"    # stripe listen/trigger (apolo-core, helios)
-"aqua:getsentry/sentry-cli" = "latest" # source maps (ai-calling-front, apolo-panel)
-"github:mongodb-js/mongosh" = "latest" # MongoDB shell (apolo-core, helios)
-
-# --- Mobile
+"aqua:atlassian.com/acli" = "latest"         # Atlassian CLI: Jira work items, boards, sprints
+"aqua:stripe/stripe-cli" = "latest"          # stripe listen/trigger (apolo-core, helios)
+"aqua:getsentry/sentry-cli" = "latest"       # source maps (ai-calling-front, apolo-panel)
 "github:mobile-dev-inc/maestro" = "latest"   # E2E flows (IHSA mobile app); needs Java 17 + adb
-"npm:eas-cli" = "latest"               # Expo Application Services: build/submit/update
-
-# --- Security scanners (also run by the projects' pre-commit / CI)
-"aqua:gitleaks/gitleaks" = "latest"
-"aqua:aquasecurity/trivy" = "latest"
+                                             # (Homebrew's `maestro` cask is a different app)

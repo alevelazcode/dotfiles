@@ -1,6 +1,6 @@
 {{ if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
-# Homebrew packages from .chezmoidata/packages.yaml (re-runs when that list changes).
+# Homebrew packages from .chezmoidata/packages.yaml + clis.yaml (re-runs when they change).
 set -euo pipefail
 
 # Check the path, not PATH (a plain `sh` re-run has no brew shellenv). NONINTERACTIVE makes
@@ -26,6 +26,9 @@ brew {{ . | quote }}
 {{ end -}}
 {{ range .packages.darwin.casks -}}
 cask {{ . | quote }}
+{{ end -}}
+{{ range .clis -}}
+{{ if hasKey . "brew" }}brew {{ .brew | quote }}{{ else }}cask {{ .cask | quote }}{{ end }}
 {{ end -}}
 EOF
 
