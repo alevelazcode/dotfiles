@@ -47,6 +47,11 @@ Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory
 
 # --- Iconos en listados y autocompletado de git ---
 Import-Module Terminal-Icons
+# El tema Mako vive en el repo; en una maquina nueva se registra una vez (Terminal-Icons lo persiste)
+if (-not (Get-TerminalIconsColorTheme).ContainsKey('mako')) {
+    Add-TerminalIconsColorTheme -Path (Join-Path $HOME '.config\terminal-icons\mako.psd1')
+}
+Set-TerminalIconsTheme -ColorTheme mako
 # Terminal-Icons 0.11 pinta las carpetas normales con el color base del terminal y su tema
 # no permite cambiarlo; se fija aqui el verde brillo #8CFFBE (paleta Mako).
 & (Get-Module Terminal-Icons) { $script:colorSequences['mako'].Types.Directories[''] = "`e[38;2;140;255;190m" }

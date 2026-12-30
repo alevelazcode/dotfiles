@@ -9,14 +9,28 @@ copies on Windows.
 | Dotfiles | chezmoi (`home/` is the source; templates for per-machine values) |
 | Toolchain | [mise](https://mise.jdx.dev): Node, pnpm, Go, .NET, Terraform, Neovim and the modern CLI set, all prebuilt via aqua. Python per project: uv. Rust: rustup |
 | System packages | Homebrew (macOS), apt (WSL), winget (Windows). One list: `home/.chezmoidata/packages.yaml` |
-| Shell | zsh + [antidote](https://antidote.sh) (fzf-tab, autosuggestions, fast-syntax-highlighting, deferred), Oh My Posh |
+| Shell | zsh + [antidote](https://antidote.sh) (fzf-tab, autosuggestions, fast-syntax-highlighting, deferred), [pure](https://github.com/sindresorhus/pure) prompt (async git) |
 | Editor | Neovim. See [`home/dot_config/nvim/README.md`](home/dot_config/nvim/README.md) |
 | Terminal | Ghostty (macOS), Windows Terminal (Windows/WSL) |
 | macOS window management | yabai + skhd.zig + borders |
 | Windows desktop | yasb, OpenRGB, PowerShell 7 + Oh My Posh |
 
-Theme: **Monokai Pro** in the editor and Ghostty. **Mako** (FFVII green) for the prompt,
-Windows Terminal, fastfetch and yasb.
+Theme: **Mako** (FFVII green) everywhere: Windows Terminal, Ghostty, prompts, lazygit, fastfetch,
+yasb; Neovim uses Nordic re-tinted to Mako, transparent over the terminal. Font: JetBrains Mono
+Nerd Font (grayscale antialiasing in Windows Terminal: ClearType needs an opaque background).
+
+**Prompt.** zsh (macOS/WSL) uses pure: git status runs in a background worker, so drawing a
+prompt costs ~3 ms over a static one. Oh My Posh and Starship run a process per prompt that
+waits for `git status`. zsh-bench on WSL (2026-12-30, same config, only the prompt changed):
+
+| Prompt | first prompt | command lag | input lag |
+|---|---|---|---|
+| static `%~ %#` (floor) | 29 ms | 10 ms | 4.0 ms |
+| **pure** | 40 ms | 13 ms | 4.4 ms |
+| Oh My Posh 33 | 87 ms | 33 ms | 4.5 ms |
+| Starship 1.28 | 116 ms | 74 ms | 4.4 ms |
+
+Oh My Posh stays on PowerShell, where it has no async equivalent and shares the Mako theme.
 
 ## Install
 
@@ -53,13 +67,14 @@ home/
 ├── .chezmoiignore            per-OS targets
 ├── .chezmoidata/packages.yaml
 ├── .chezmoiexternal.toml.tmpl   antidote
+├── .chezmoiremove            targets no longer managed (deleted on apply)
 ├── .chezmoiscripts/          packages → mise → nvim plugins → shell (re-run when their inputs change)
 ├── dot_zshenv                XDG + ZDOTDIR only
 ├── dot_config/
 │   ├── zsh/                  .zshrc (orchestrator), conf.d/ (one concern each), functions/ (autoloaded)
-│   ├── nvim/  mise/  git/  lazygit/  oh-my-posh/  eza/  fastfetch/
+│   ├── nvim/  mise/  git/  lazygit/  eza/  fastfetch/  topgrade.toml
 │   ├── ghostty/  yabai/  skhd/                 macOS
-│   └── yasb/  terminal-icons/  openrgb/        Windows
+│   └── yasb/  terminal-icons/  oh-my-posh/  openrgb/   Windows
 ├── AppData/…/WindowsTerminal/settings.json     Windows
 └── Documents/PowerShell/…profile.ps1           Windows
 ```
@@ -69,4 +84,4 @@ home/
 Nothing secret is committed:
 
 * Git emails come from chezmoi's local config.
-* The yasb weather key is read from the Windows user environment variable `YASB_WEATHER_API_KEY` when the template renders.
+* The yasb weather key is read by yasb at runtime from the Windows user environment variable `YASB_WEATHER_API_KEY` (`api_key: env`); it is never written to disk.

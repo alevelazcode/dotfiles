@@ -57,7 +57,7 @@
         { "type": "cpu",      "key": "󰬯 Materia", "temp": false },
         { "type": "gpu",      "key": "󰢮 Summon", "hideType": "integrated" },
         { "type": "memory",   "key": "󰓥 HP" },
-        { "type": "disk",     "key": "󰋊 MP", "folders": "C:\\" },
+        { "type": "disk",     "key": "󰋊 MP", "folders": "{{ if eq .chezmoi.os "windows" }}C:\\{{ else }}/{{ end }}" },
         { "type": "display",  "key": "󰍹 Display" },
         {
             "type": "custom",

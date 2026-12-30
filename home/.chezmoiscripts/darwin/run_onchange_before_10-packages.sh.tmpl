@@ -3,10 +3,13 @@
 # Homebrew packages from .chezmoidata/packages.yaml (re-runs when that list changes).
 set -euo pipefail
 
-if ! command -v brew >/dev/null; then
+# Check the path, not PATH (a plain `sh` re-run has no brew shellenv). NONINTERACTIVE makes
+# the installer use `sudo -n`, so prime the sudo timestamp first (fresh Macs need it for /opt).
+if [ ! -x /opt/homebrew/bin/brew ]; then
+  sudo -v
   NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 brew bundle --file=/dev/stdin <<'EOF'
 {{ range .packages.darwin.taps -}}
@@ -22,6 +25,7 @@ EOF
 
 # Window management services (yabai runs without the scripting addition: SIP stays on)
 yabai --start-service 2>/dev/null || true
+skhd --install-service 2>/dev/null || true
 skhd --start-service 2>/dev/null || true
 brew services start borders 2>/dev/null || true
 {{ end -}}

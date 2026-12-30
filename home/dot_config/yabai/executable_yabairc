@@ -9,4 +9,8 @@ source "${config_dir}/mouse.sh"        # pointer behavior
 source "${config_dir}/rules.sh"        # unmanaged apps
 source "${config_dir}/workspaces.sh"   # app -> space routing (needs yabai >= 7.1.25)
 
+# Rules only match windows created after they are added: re-apply them to open windows
+# (a service restart with ctrl+alt-r would otherwise leave existing windows unrouted)
+yabai -m rule --apply
+
 echo "yabai configuration loaded"

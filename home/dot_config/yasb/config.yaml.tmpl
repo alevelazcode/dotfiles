@@ -69,7 +69,7 @@ widgets:
     options:
       label: "<span>{icon}</span> {temp}"
       label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
-      api_key: "{{ env "YASB_WEATHER_API_KEY" }}"
+      api_key: env            # yasb reads YASB_WEATHER_API_KEY at runtime
       update_interval: 600
       hide_decimal: true
       location: "USA Los Angeles 90006"
