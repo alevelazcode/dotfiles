@@ -27,4 +27,12 @@ export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
   ndk/27.1.12297006 \
   cmake/3.22.1
 "$cli" sdk update --sdk="$sdk"   # every installed package; versioned ones (ndk/x) stay pinned
+{{- if .isWSL }}
+
+# Expo CLI, Gradle and React Native run $ANDROID_HOME/platform-tools/adb, not the one on PATH.
+# Point it at the Windows adb.exe wrapper: one adb server (Windows owns the emulator and USB
+# devices), no Linux/Windows client version mismatch, and no WSL<->Windows TCP involved.
+# After this, `android sdk update` may restore the Linux binary; this script re-links it.
+ln -sfn "$HOME/.local/bin/adb" "$sdk/platform-tools/adb"
+{{- end }}
 {{ end -}}

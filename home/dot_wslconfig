@@ -1,8 +1,9 @@
 # WSL2 VM settings (Windows side). Takes effect after `wsl --shutdown`.
+# Sized for React Native/Gradle builds (Gradle + Kotlin + NDK + Metro) on a 24-thread, 64 GB
+# host: the VM gets every CPU and 24 GB, leaving the rest to Windows, the emulator and Android Studio.
 [wsl2]
-memory=8GB
-processors=4
-swap=2GB
+memory=24GB
+swap=8GB
 networkingMode=mirrored
 dnsTunneling=true
 autoProxy=true
