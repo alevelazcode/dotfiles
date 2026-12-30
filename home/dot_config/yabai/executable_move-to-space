@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# move-to-space <space> — move the focused window to a desktop (index, label, prev, next)
+# and follow it. yabai can't focus a space with SIP enabled, but activating the moved
+# window makes macOS switch to its desktop.
+set -euo pipefail
+id=$(yabai -m query --windows id --window | tr -dc '0-9')
+[ -n "$id" ] || exit 0
+yabai -m window "$id" --space "$1"
+yabai -m window --focus "$id"

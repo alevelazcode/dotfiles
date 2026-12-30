@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # yabairc — entrypoint. Loads focused modules in order (SRP: orchestration only).
 # Each module owns one concern; edit the module, not this file.
+# Runs with SIP enabled (no scripting addition): see spaces.sh for what that rules out.
 
 config_dir="${HOME}/.config/yabai"
 
 source "${config_dir}/settings.sh"     # tiling layout, padding, gaps
 source "${config_dir}/mouse.sh"        # pointer behavior
-source "${config_dir}/rules.sh"        # unmanaged apps
-source "${config_dir}/workspaces.sh"   # app -> space routing (needs yabai >= 7.1.25)
+source "${config_dir}/spaces.sh"       # desktop names + per-space layout
+source "${config_dir}/rules.sh"        # floating / unmanaged apps
+source "${config_dir}/workspaces.sh"   # app -> desktop routing
+source "${config_dir}/signals.sh"      # focus recovery, relabel on space changes
 
 # Rules only match windows created after they are added: re-apply them to open windows
 # (a service restart with ctrl+alt-r would otherwise leave existing windows unrouted)

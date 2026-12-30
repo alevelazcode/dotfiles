@@ -1,29 +1,25 @@
 # move.skhd — relocate windows (SRP: window movement only)
-# Cross-space moves work again in yabai >= 7.1.25 (SIP enabled, Tahoe).
+# Cross-space moves work with SIP enabled since yabai 7.1.25; move-to-space follows the
+# window, since yabai can't focus a desktop itself without the scripting addition.
 
 # swap window within space (vim keys)
+hyper - h : yabai -m window --swap west
 hyper - j : yabai -m window --swap south
 hyper - k : yabai -m window --swap north
-hyper - h : yabai -m window --swap west
 hyper - l : yabai -m window --swap east
 
 # warp window (re-split) within space
+ctrl + alt - h : yabai -m window --warp west
 ctrl + alt - j : yabai -m window --warp south
 ctrl + alt - k : yabai -m window --warp north
-ctrl + alt - h : yabai -m window --warp west
 ctrl + alt - l : yabai -m window --warp east
 
-# move window to prev / next space
-hyper - p : yabai -m window --space prev
-hyper - n : yabai -m window --space next
-
-# move window to space N
-hyper - 1 : yabai -m window --space 1
-hyper - 2 : yabai -m window --space 2
-hyper - 3 : yabai -m window --space 3
-hyper - 4 : yabai -m window --space 4
-hyper - 5 : yabai -m window --space 5
-hyper - 6 : yabai -m window --space 6
-hyper - 7 : yabai -m window --space 7
-hyper - 8 : yabai -m window --space 8
-hyper - 9 : yabai -m window --space 9
+# move window to a desktop (labels from yabai/spaces.sh) and follow it
+hyper - 1 : ~/.config/yabai/move-to-space term
+hyper - 2 : ~/.config/yabai/move-to-space web
+hyper - 3 : ~/.config/yabai/move-to-space code
+hyper - 4 : ~/.config/yabai/move-to-space chat
+hyper - 5 : ~/.config/yabai/move-to-space media
+hyper - 6 : ~/.config/yabai/move-to-space office
+hyper - p : ~/.config/yabai/move-to-space prev
+hyper - n : ~/.config/yabai/move-to-space next

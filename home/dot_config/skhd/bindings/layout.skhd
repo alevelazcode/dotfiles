@@ -10,6 +10,9 @@ hyper - r : yabai -m space --rotate 270
 hyper - y : yabai -m space --mirror y-axis
 hyper - x : yabai -m space --mirror x-axis
 
+# toggle this space between tiling (bsp) and full-size stacked windows
+hyper - s : yabai -m query --spaces --space | grep -q '"type":"stack"' && yabai -m space --layout bsp || yabai -m space --layout stack
+
 # maximize focused window
 hyper - m : yabai -m window --toggle zoom-fullscreen
 

@@ -15,7 +15,7 @@ copies on Windows.
 | AI agents | codex, rtk (compresses shell output for Claude Code and Codex via hooks), ast-grep, from the CLI list. One instruction file, `.chezmoitemplates/agents.md`, becomes `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. Vendor channels (packages.yaml): Azure CLI + azure-devops, 1Password CLI |
 | Android | Android Studio + SDK + emulator on Windows (winget) or macOS (cask); WSL wraps `adb`/`emulator` |
 | Terminal | Ghostty (macOS), Windows Terminal (Windows/WSL) |
-| macOS window management | yabai + skhd.zig + borders. Global hotkeys live in skhd (`skhd/bindings/`), not Raycast, so they are versioned: `cmd+return` opens Ghostty |
+| macOS window management | yabai + skhd.zig + borders, SIP enabled. Six labelled desktops with apps routed to them: 1 term (Ghostty), 2 web (Zen, Safari...), 3 code (Zed, Xcode, Android Studio, Postman, Compass...), 4 chat (Slack, Teams, Discord, Telegram, WhatsApp; stack layout), 5 media (Spotify), 6 office (Word, Excel, ChatGPT, Claude). `ctrl+1..6` switches desktop (macOS shortcut, set by a defaults script), `hyper+1..6` moves the window there and follows. Global hotkeys live in skhd (versioned), not Raycast: `cmd+return` opens Ghostty. Cheat sheet: `skhd/skhdrc` |
 | Windows desktop | yasb, OpenRGB, PowerShell 7 + Oh My Posh |
 
 Theme: **Mako** (FFVII green) everywhere: Windows Terminal, Ghostty, prompts, lazygit, fastfetch,

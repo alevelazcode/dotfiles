@@ -1,0 +1,30 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# macOS settings the window-manager setup depends on (re-runs when this file changes).
+set -euo pipefail
+
+# Desktops keep their order (ctrl+N and yabai's labels map to fixed positions), each display
+# has its own desktops (required by yabai), and activating an app switches to its desktop
+# (cmd+return / Raycast / Dock land on the app's desktop instead of opening a new window).
+defaults write com.apple.dock mru-spaces -bool false
+defaults write com.apple.spaces spans-displays -bool false
+defaults write -g AppleSpacesSwitchOnActivate -bool true
+
+# Mission Control "Switch to Desktop N" = ctrl+N for desktops 1-6 (symbolic hotkeys 118-123).
+# yabai can't focus a desktop with SIP enabled; these native shortcuts are instant and robust.
+# parameters = (ASCII code, virtual key code, modifier mask: 262144 = ctrl)
+desktop_hotkey() { # id ascii keycode
+  defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$1" \
+    "<dict><key>enabled</key><true/><key>value</key><dict><key>type</key><string>standard</string><key>parameters</key><array><integer>$2</integer><integer>$3</integer><integer>262144</integer></array></dict></dict>"
+}
+desktop_hotkey 118 49 18   # 1
+desktop_hotkey 119 50 19   # 2
+desktop_hotkey 120 51 20   # 3
+desktop_hotkey 121 52 21   # 4
+desktop_hotkey 122 53 23   # 5
+desktop_hotkey 123 54 22   # 6
+
+# Apply without logging out
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
+killall Dock 2>/dev/null || true
+{{ end -}}

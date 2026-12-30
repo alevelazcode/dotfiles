@@ -1,9 +1,12 @@
-# focus.skhd — move focus within space (SRP: focus navigation only)
-# Works in basic mode. Cross-display / cross-space focus needs the scripting
-# addition (broken on Tahoe) so those binds are intentionally omitted.
+# focus.skhd — move focus (SRP: focus navigation only)
+# Desktops are switched with macOS' ctrl+1..6: yabai can't focus a space with SIP enabled.
 
 # focus window within space (vim keys)
+alt - h : yabai -m window --focus west
 alt - j : yabai -m window --focus south
 alt - k : yabai -m window --focus north
-alt - h : yabai -m window --focus west
 alt - l : yabai -m window --focus east
+
+# cycle a stack (the chat desktop, or any space toggled to stack with hyper+s); wraps around
+alt - n : yabai -m window --focus stack.next || yabai -m window --focus stack.first
+alt - p : yabai -m window --focus stack.prev || yabai -m window --focus stack.last
