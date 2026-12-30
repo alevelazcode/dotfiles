@@ -4,7 +4,7 @@
 # (restored in v7.1.25, 2026-05-08). On older builds these rules are no-ops.
 
 # 1  terminal
-yabai -m rule --add app="^WezTerm$"         space=^1
+yabai -m rule --add app="^Ghostty$"         space=^1
 # 2  Zen browser
 yabai -m rule --add app="^Zen$"             space=^2
 # 3  Safari

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # mouse.sh — mouse interaction config (SRP: pointer behavior only)
 
-# focus follows mouse pointer
+# move the pointer to the window that gets focus
 yabai -m config mouse_follows_focus on
 
 # hold ctrl to drag windows
