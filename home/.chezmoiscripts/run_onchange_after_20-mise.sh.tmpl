@@ -7,6 +7,7 @@ set -euo pipefail
 export PATH="$HOME/.local/bin:$PATH"
 command -v mise >/dev/null || curl -fsSL https://mise.run | MISE_QUIET=1 sh
 mise install --yes
+mise upgrade --yes              # "latest" entries move to the newest release when the lists change
 mise prune --yes >/dev/null 2>&1 || true
 
 # Rust toolchain stays with rustup (the official installer); components used by Neovim

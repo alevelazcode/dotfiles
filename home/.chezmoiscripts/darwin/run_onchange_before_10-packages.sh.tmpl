@@ -32,6 +32,11 @@ cask {{ . | quote }}
 {{ end -}}
 EOF
 
+# The CLI list tracks the latest release, as mise does on Linux: a formula that was already
+# installed would otherwise stay behind what the configs expect (Neovim, for one).
+# Formulae never prompt for sudo, so this stays non-interactive.
+brew upgrade --formula --quiet {{ range .clis }}{{ if hasKey . "brew" }}{{ .brew }} {{ end }}{{ end }}
+
 # Window management services (yabai runs without the scripting addition: SIP stays on)
 yabai --start-service 2>/dev/null || true
 skhd --install-service 2>/dev/null || true
