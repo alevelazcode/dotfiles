@@ -17,6 +17,7 @@ packages:
       - composer                 # Laravel projects (Pint runs from vendor/bin)
       - pgcli
       - imagemagick              # snacks.image: non-PNG images in Ghostty
+      - unar                     # rar/zip/7z/... extractor (replaces the deprecated rar cask)
       - asmvik/formulae/yabai
       - FelixKratz/formulae/borders
     casks:
@@ -49,6 +50,7 @@ packages:
       - curl
       - wget
       - unzip
+      - unar                     # rar/7z/... extractor (same as macOS)
       - zstd
       - tmux
       - openssh-client
