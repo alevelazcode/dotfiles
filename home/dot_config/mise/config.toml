@@ -1,0 +1,63 @@
+# Global toolchain for macOS + WSL (one list, prebuilt binaries via aqua/core backends).
+# Projects pin their own versions (mise.toml, .nvmrc, .node-version, .python-version...).
+#   mise up            upgrade everything here      mise ls --outdated   what is behind
+#   dev-update         OS packages + mise + plugins + dotfiles (topgrade)
+# Python is managed per project by uv; Rust by rustup (see .chezmoiscripts).
+
+[tools]
+# Runtimes
+node = ["lts", "24", "22"]       # first = default; older majors for legacy projects
+pnpm = "latest"
+go = "latest"                    # also builds gopls/gofumpt/delve for Neovim (Mason)
+dotnet = "10"                    # Roslyn LS needs the .NET 10 SDK; still builds net6.0 projects
+uv = "latest"
+
+# Editor and its build-time helpers
+"aqua:neovim/neovim" = "latest"
+tree-sitter = "latest"           # nvim-treesitter `main` compiles parsers with it
+
+# Infra
+terraform = "latest"
+tflint = "latest"
+lazydocker = "latest"
+
+# Git
+gh = "latest"
+lazygit = "latest"
+delta = "latest"
+
+# Modern CLI
+bat = "latest"
+eza = "latest"
+fd = "latest"
+fzf = "latest"
+ripgrep = "latest"
+zoxide = "latest"
+sd = "latest"
+dust = "latest"
+bottom = "latest"
+tealdeer = "latest"
+"aqua:boyter/scc" = "latest"     # code stats (tokei ships no prebuilt binaries)
+hyperfine = "latest"
+jq = "latest"
+yq = "latest"
+xh = "latest"
+just = "latest"
+watchexec = "latest"
+yazi = "latest"
+glow = "latest"
+
+# Shell and dotfiles
+oh-my-posh = "latest"
+fastfetch = "latest"
+chezmoi = "latest"
+topgrade = "latest"
+usage = "latest"                 # mise's own CLI completions
+
+# AI
+codex = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]   # honour .nvmrc / .node-version
+node.corepack = true             # `yarn` for Yarn Berry repos (Node <= 24 bundle corepack)
+jobs = 8

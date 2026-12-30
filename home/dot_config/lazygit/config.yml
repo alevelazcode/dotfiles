@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
+# lazygit 0.69+ — only non-default values. Colours: Monokai Pro (filter "pro").
+gui:
+  nerdFontsVersion: "3"
+  showRandomTip: false
+  showDivergenceFromBaseBranch: arrowAndNumber
+  theme:
+    activeBorderColor: ["#A9DC76", bold]
+    inactiveBorderColor: ["#727072"]
+    searchingActiveBorderColor: ["#78DCE8", bold]
+    optionsTextColor: ["#78DCE8"]
+    selectedLineBgColor: ["#403E41"]
+    inactiveViewSelectedLineBgColor: ["#2D2A2E"]
+    cherryPickedCommitFgColor: ["#AB9DF2"]
+    cherryPickedCommitBgColor: ["#403E41"]
+    markedBaseCommitFgColor: ["#FFD866"]
+    unstagedChangesColor: ["#FF6188"]
+    defaultFgColor: ["#FCFCFA"]
+
+git:
+  # Cycle with the diff-renderer key; delta reads its options from ~/.config/git/config
+  diffRenderers:
+    - name: delta
+      type: stdinFilter
+      command: delta --paging=never
+    - name: builtin
+      type: builtin
+
+os:
+  editPreset: nvim-remote   # open files in the Neovim instance lazygit runs inside

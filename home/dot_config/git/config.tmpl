@@ -1,0 +1,82 @@
+{{- /* ~/.config/git/config — emails come from chezmoi's local config, never from git */ -}}
+[user]
+	name = Alejandro Velazco
+	email = {{ .emailPersonal }}
+
+# Work identities by directory (also applies to worktrees under them)
+[includeIf "gitdir:~/work/babio/"]
+	path = identity-babio
+[includeIf "gitdir:~/work/emergencias/"]
+	path = identity-emergencias
+
+[core]
+	editor = nvim
+	pager = delta
+	autocrlf = input
+	untrackedCache = true
+[init]
+	defaultBranch = main
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[help]
+	autocorrect = prompt
+[commit]
+	verbose = true
+
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+	autoupdate = true
+
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+[pull]
+	rebase = true
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+	hyperlinks = true
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch
+	ci = commit
+	amend = commit --amend --no-edit
+	undo = reset --soft HEAD~1
+	lg = log --graph --date=relative --pretty=format:'%C(red)%h%C(reset) %C(green)(%cd)%C(reset) %C(blue)%an%C(reset) %s%C(yellow)%d%C(reset)'
+	unmerged = diff --name-only --diff-filter=U
+
+# This machine only (optional, not versioned)
+[include]
+	path = local
