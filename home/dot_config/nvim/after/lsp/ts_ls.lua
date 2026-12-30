@@ -2,17 +2,26 @@
 -- Also hosts @vue/typescript-plugin so vue_ls can forward TypeScript requests (hybrid mode).
 local root = require("util.root")
 
-local vue_plugin = vim.fn.stdpath("data")
-  .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
-
 ---@type vim.lsp.Config
 return {
-  init_options = {
-    hostInfo = "neovim",
-    plugins = {
-      { name = "@vue/typescript-plugin", location = vue_plugin, languages = { "vue" } },
-    },
-  },
+  init_options = { hostInfo = "neovim" },
+  -- Resolved when the server starts (not at startup), from mise tools:
+  --  * fallbackPath: tsserver for projects without node_modules/typescript (the project's
+  --    own TypeScript always wins); npm:typescript is pinned to 6 in mise/conf.d/editor.toml
+  --  * the Vue plugin that ships inside @vue/language-server
+  before_init = function(params)
+    local tools = require("util.tools")
+    local ts = tools.where("npm:typescript")
+    if ts then
+      params.initializationOptions.tsserver = { fallbackPath = ts .. "/node_modules/typescript/lib/tsserver.js" }
+    end
+    local vue = tools.where("npm:@vue/language-server")
+    if vue then
+      params.initializationOptions.plugins = {
+        { name = "@vue/typescript-plugin", location = vue .. "/node_modules/@vue/language-server", languages = { "vue" } },
+      }
+    end
+  end,
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
   settings = {
     typescript = {

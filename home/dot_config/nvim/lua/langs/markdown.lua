@@ -4,7 +4,6 @@
 return {
   parsers = { "markdown", "markdown_inline" },
   servers = { "marksman" },
-  tools = { "marksman", "vale" },
   formatters = { markdown = require("util.format").web },
   linters = { markdown = { "vale" } },
   lint_markers = { vale = { ".vale.ini", "_vale.ini" } },

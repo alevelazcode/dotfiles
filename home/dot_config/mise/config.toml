@@ -3,12 +3,13 @@
 #   mise up            upgrade everything here      mise ls --outdated   what is behind
 #   dev-update         OS packages + mise + plugins + dotfiles (topgrade)
 # Python is managed per project by uv; Rust by rustup (see .chezmoiscripts).
+# Neovim language servers/formatters/linters/debug adapters: conf.d/editor.toml.
 
 [tools]
 # Runtimes
 node = ["lts", "24", "22"]       # first = default; older majors for legacy projects
 pnpm = "latest"
-go = "latest"                    # also builds gopls/gofumpt/delve for Neovim (Mason)
+go = "latest"                    # also builds gopls/goimports/dlv (conf.d/editor.toml)
 dotnet = "10"                    # Roslyn LS needs the .NET 10 SDK; still builds net6.0 projects
 uv = "latest"
 

@@ -8,7 +8,6 @@ local web = require("util.format").web
 return {
   parsers = { "javascript", "typescript", "tsx", "jsdoc", "styled" },
   servers = { "ts_ls", "tsc", "eslint", "oxlint", "biome" },
-  tools = { "typescript-language-server", "eslint-lsp", "oxlint", "biome", "prettierd", "oxfmt", "js-debug-adapter" },
   formatters = {
     javascript = web,
     javascriptreact = web,
@@ -16,13 +15,20 @@ return {
     typescriptreact = web,
   },
   dap = function(dap)
-    for _, adapter in ipairs({ "pwa-node", "pwa-chrome" }) do
-      dap.adapters[adapter] = {
-        type = "server",
-        host = "localhost",
-        port = "${port}",
-        executable = { command = "js-debug-adapter", args = { "${port}" } },
-      }
+    -- vscode-js-debug's DAP server (mise github tool); resolved when a session starts
+    local function adapter(cb)
+      local dir = require("util.tools").where("github:microsoft/vscode-js-debug")
+      if dir then
+        cb({
+          type = "server",
+          host = "localhost",
+          port = "${port}",
+          executable = { command = "node", args = { dir .. "/src/dapDebugServer.js", "${port}" } },
+        })
+      end
+    end
+    for _, name in ipairs({ "pwa-node", "pwa-chrome" }) do
+      dap.adapters[name] = adapter
     end
     local configs = {
       { type = "pwa-node", request = "launch", name = "Launch file", program = "${file}", cwd = "${workspaceFolder}" },

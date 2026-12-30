@@ -3,7 +3,6 @@
 ---@type LangSpec
 return {
   parsers = { "c_sharp", "razor" },
-  tools = { "roslyn-language-server", "csharpier", "netcoredbg" },
   formatters = { cs = { "csharpier" } },
   plugins = {
     {

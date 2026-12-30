@@ -55,7 +55,6 @@ return {
             { icon = "\u{f07c} ", key = "p", desc = "Projects", action = ":lua Snacks.picker.projects()" },
             { icon = "\u{e35a} ", key = "s", desc = "Restore session", section = "session" },
             { icon = "󰒲 ", key = "l", desc = "Plugins", action = ":Lazy" },
-            { icon = "\u{f0ad} ", key = "m", desc = "Tools (Mason)", action = ":Mason" },
             { icon = "\u{f426} ", key = "q", desc = "Quit", action = ":qa" },
           },
         },

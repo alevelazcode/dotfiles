@@ -7,5 +7,4 @@ return {
     "gitcommit", "git_config", "git_rebase", "gitattributes", "gitignore",
   },
   servers = { "typos_lsp" },
-  tools = { "typos-lsp" },
 }

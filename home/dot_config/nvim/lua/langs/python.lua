@@ -3,7 +3,6 @@
 return {
   parsers = { "python", "requirements" },
   servers = { "ty", "basedpyright", "ruff" },
-  tools = { "ty", "basedpyright", "ruff", "debugpy" },
   formatters = { python = { "ruff_organize_imports", "ruff_format" } },
   dap = function(dap)
     local function python()

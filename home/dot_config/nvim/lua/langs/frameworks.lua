@@ -5,7 +5,6 @@ local web = require("util.format").web
 return {
   parsers = { "vue", "angular", "svelte" },
   servers = { "vue_ls", "angularls", "svelte" },
-  tools = { "vue-language-server", "angular-language-server", "svelte-language-server" },
   formatters = {
     vue = web,
     svelte = web,

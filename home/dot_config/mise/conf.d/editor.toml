@@ -1,0 +1,84 @@
+# Editor tooling for Neovim: language servers, formatters, linters, debug adapters.
+# Same grouping as nvim/lua/langs/*.lua. Neovim only looks them up on PATH (mise shims),
+# so they upgrade with everything else (`mise up` / dev-update) and work from any editor.
+# Laravel Pint and project-pinned tools (eslint, prettier, biome...) come from the project.
+
+[tools]
+# --- General
+"github:tekumara/typos-lsp" = "latest"
+
+# --- TypeScript / JavaScript
+"npm:typescript" = "6"                          # fallback tsserver (TS 7 is native, ships no tsserver)
+"npm:typescript-language-server" = "latest"
+"npm:vscode-langservers-extracted" = "latest"   # eslint, html, css, json servers
+"npm:@fsouza/prettierd" = "latest"
+"aqua:oxc-project/oxc/oxlint" = "latest"
+"npm:oxfmt" = "latest"
+"aqua:biomejs/biome" = "latest"
+"github:microsoft/vscode-js-debug" = { version = "latest", asset_pattern = "js-debug-dap-*.tar.gz" }
+
+# --- Frameworks / web
+"npm:@angular/language-server" = "latest"
+"npm:svelte-language-server" = "latest"
+"npm:@vue/language-server" = "latest"
+"npm:@tailwindcss/language-server" = "latest"
+"npm:css-variables-language-server" = "latest"
+"npm:@olrtg/emmet-language-server" = "latest"
+
+# --- Python
+"aqua:astral-sh/ty" = "latest"
+"aqua:astral-sh/ruff" = "latest"
+"pipx:basedpyright" = "latest"
+"pipx:debugpy" = "latest"
+
+# --- PHP / Laravel (Pint: the project's vendor/bin/pint)
+"npm:intelephense" = "latest"
+"github:laravel/lsp" = { version = "latest", bin = "laravel-lsp" }   # single binary per platform
+"npm:blade-formatter" = "latest"
+
+# --- Go
+"go:golang.org/x/tools/gopls" = "latest"
+"go:golang.org/x/tools/cmd/goimports" = "latest"
+"aqua:mvdan/gofumpt" = "latest"
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"
+
+# --- Rust (rust-analyzer/rustfmt come from rustup)
+"github:vadimcn/vscode-lldb" = { version = "latest", bin_path = "extension/adapter" }   # codelldb (VSIX)
+
+# --- C# / .NET
+"dotnet:roslyn-language-server" = { version = "latest", prerelease = true }
+"dotnet:csharpier" = "latest"
+"github:Samsung/netcoredbg" = "latest"
+
+# --- Lua
+"aqua:LuaLS/lua-language-server" = "latest"
+"aqua:JohnnyMorganz/StyLua" = "latest"
+
+# --- Shell / just
+"npm:bash-language-server" = "latest"
+"aqua:koalaman/shellcheck" = "latest"
+"aqua:mvdan/sh" = "latest"                       # shfmt
+"github:terror/just-lsp" = "latest"
+
+# --- Data: TOML, SQL, Prisma, GraphQL
+"aqua:tombi-toml/tombi" = "latest"
+"npm:sql-formatter" = "latest"
+"npm:@prisma/language-server" = "latest"
+"npm:graphql-language-service-cli" = "latest"
+
+# --- YAML / CI
+"npm:yaml-language-server" = "latest"
+"cargo:gitlab-ci-ls" = "latest"
+"npm:azure-pipelines-language-server" = "latest"
+"pipx:yamllint" = "latest"
+
+# --- Docker
+"github:docker/docker-language-server" = "latest"
+"aqua:hadolint/hadolint" = "latest"
+
+# --- Markdown
+"aqua:artempyanykh/marksman" = "latest"
+"aqua:vale-cli/vale" = "latest"
+
+# --- Terraform (tflint is in config.toml)
+"aqua:hashicorp/terraform-ls" = "latest"

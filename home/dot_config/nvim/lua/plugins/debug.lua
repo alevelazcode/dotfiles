@@ -1,5 +1,5 @@
 -- Debugging: nvim-dap + nvim-dap-view. Adapters/configurations come from lua/langs/*
--- (`dap` field); adapter binaries are Mason tools.
+-- (`dap` field); adapter binaries are mise tools (mise/conf.d/editor.toml).
 local function dap(method, ...)
   local args = { ... }
   return function() require("dap")[method](unpack(args)) end

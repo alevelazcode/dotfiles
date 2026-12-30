@@ -5,6 +5,5 @@ local web = require("util.format").web
 return {
   parsers = { "css", "scss" },
   servers = { "cssls", "css_variables", "tailwindcss" },
-  tools = { "css-lsp", "css-variables-language-server", "tailwindcss-language-server" },
   formatters = { css = web, scss = web, less = web },
 }

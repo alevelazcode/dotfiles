@@ -11,8 +11,8 @@ background (and its acrylic/blur) shows through.
 | `init.lua` | Load order only |
 | `lua/config/` | Core: `options`, `lazy` (bootstrap), `filetypes`, `keymaps`, `autocmds`, `lsp` |
 | `lua/plugins/` | One file per domain: `colorscheme`, `snacks`, `ui`, `editor`, `completion`, `lsp`, `treesitter`, `format`, `lint`, `git`, `ai`, `debug`, `test`, `langs` |
-| `lua/langs/` | **Language registry.** Each file declares parsers, servers, Mason tools, formatters, linters, filetypes, plugins and DAP config for one stack |
-| `lua/util/` | Helpers: registry merge (`langs`), project detection (`root`), formatter choice (`format`), Mason installer, buffers, AI commit message |
+| `lua/langs/` | **Language registry.** Each file declares parsers, servers, formatters, linters, filetypes, plugins and DAP config for one stack |
+| `lua/util/` | Helpers: registry merge (`langs`), project detection (`root`), formatter choice (`format`), mise tool paths (`tools`), buffers, AI commit message |
 | `after/lsp/<server>.lua` | Per-server settings, merged over nvim-lspconfig's defaults |
 
 **Adding a language means adding one file under `lua/langs/`.** The core modules read the
@@ -32,7 +32,7 @@ merged registry, so they never change.
 * **LSP:** native `vim.lsp.config` / `vim.lsp.enable`.
   * Per-project server choice: `ts_ls` for TypeScript ≤ 6 and `tsc --lsp` for TypeScript ≥ 7; `ty` where it is configured, otherwise basedpyright.
   * Formatting: conform. Linting: nvim-lint.
-  * Tools come from Mason and install themselves.
+  * Servers, formatters, linters and debug adapters are mise tools (`~/.config/mise/conf.d/editor.toml`), found on PATH; Neovim installs nothing.
 * **AI**
   * Codex CLI through sidekick.nvim.
   * Claude Code through claudecode.nvim, with diffs you accept or reject.
@@ -73,5 +73,5 @@ merged registry, so they never change.
 ## Maintenance
 
 * **Plugins.** Lazy checks for updates daily; update with `:Lazy update`. `lazy-lock.json` is committed, and `chezmoi apply` restores it on other machines.
-* **Tools.** Run `:ToolsInstall` or `:ToolsUpdate`, or open `:Mason`. Parsers update with `:TSUpdate`.
+* **Tools.** `mise up` (or `dev-update`) upgrades them; add one to `mise/conf.d/editor.toml` and enable it in `lua/langs/`. Parsers update with `:TSUpdate`.
 * **Health.** Run `:checkhealth`. Startup time: `nvim --startuptime /tmp/t +q`.

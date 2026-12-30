@@ -2,7 +2,6 @@
 return {
   parsers = { "go", "gomod", "gosum", "gowork", "gotmpl" },
   servers = { "gopls" },
-  tools = { "gopls", "goimports", "gofumpt", "delve" },
   formatters = { go = { "goimports", "gofumpt" } },
   dap = function(dap)
     dap.adapters.delve = {

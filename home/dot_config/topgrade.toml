@@ -20,4 +20,3 @@ disable = [
 
 [commands]
 "uv tools" = "uv tool upgrade --all && uv cache prune"
-"Mason tools" = "nvim --headless -c \"lua require('util.mason').update_all({ wait = true })\" -c qa"

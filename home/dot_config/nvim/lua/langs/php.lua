@@ -4,7 +4,6 @@
 return {
   parsers = { "php", "php_only", "phpdoc", "blade" },
   servers = { "intelephense", "laravel_lsp" },
-  tools = { "intelephense", "laravel_lsp", "pint", "blade-formatter" },
   formatters = { php = { "pint" }, blade = { "blade-formatter" } },
   filetypes = { pattern = { [".*%.blade%.php"] = "blade" } },
 }

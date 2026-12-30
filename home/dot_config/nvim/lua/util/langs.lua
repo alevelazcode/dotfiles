@@ -4,7 +4,6 @@
 ---@class LangSpec
 ---@field parsers? string[]                      treesitter parsers (nvim-treesitter `main`)
 ---@field servers? string[]                      vim.lsp.enable() names; settings in after/lsp/<name>.lua
----@field tools? string[]                        Mason packages (servers, formatters, linters, adapters)
 ---@field formatters? table<string, conform.FiletypeFormatter>  conform formatters_by_ft
 ---@field linters? table<string, string[]>       nvim-lint linters_by_ft
 ---@field lint_markers? table<string, string[]>  linter -> project files that enable it (runs only there)
@@ -34,7 +33,7 @@ function M.all()
 end
 
 ---Concatenate a list field across all languages (deduplicated, order kept).
----@param field "parsers"|"servers"|"tools"|"plugins"
+---@param field "parsers"|"servers"|"plugins"
 function M.list(field)
   local out, seen = {}, {}
   for _, spec in ipairs(M.all()) do

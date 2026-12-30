@@ -3,7 +3,6 @@
 return {
   parsers = { "rust" },
   servers = { "rust_analyzer" },
-  tools = { "codelldb" },
   formatters = { rust = { "rustfmt" } },
   dap = function(dap)
     dap.adapters.codelldb = {

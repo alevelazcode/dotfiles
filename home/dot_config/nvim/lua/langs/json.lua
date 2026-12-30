@@ -5,7 +5,6 @@ local web = require("util.format").web
 return {
   parsers = { "json", "json5" },
   servers = { "jsonls" },
-  tools = { "json-lsp" },
   formatters = { json = web, jsonc = web },
   plugins = { { "b0o/SchemaStore.nvim", version = false } },
 }

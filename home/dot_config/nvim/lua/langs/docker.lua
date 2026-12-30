@@ -3,7 +3,6 @@
 return {
   parsers = { "dockerfile" },
   servers = { "docker_language_server" },
-  tools = { "docker-language-server", "hadolint" },
   linters = { dockerfile = { "hadolint" } },
   filetypes = {
     pattern = {

@@ -5,7 +5,6 @@ local web = require("util.format").web
 return {
   parsers = { "toml", "sql", "prisma", "graphql" },
   servers = { "tombi", "prismals", "graphql" },
-  tools = { "tombi", "sql-formatter", "prisma-language-server", "graphql-language-service-cli" },
   formatters = {
     toml = { "tombi" },
     sql = { "sql_formatter" },

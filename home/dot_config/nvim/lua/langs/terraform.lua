@@ -5,6 +5,5 @@ local fmt = { "terraform_fmt" }
 return {
   parsers = { "terraform", "hcl" },
   servers = { "terraformls", "tflint" },
-  tools = { "terraform-ls", "tflint" },
   formatters = { terraform = fmt, tf = fmt, ["terraform-vars"] = fmt, hcl = fmt },
 }
