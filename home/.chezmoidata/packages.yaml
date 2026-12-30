@@ -15,7 +15,6 @@ packages:
       - openjdk@17               # React Native / Gradle
       - php
       - composer                 # Laravel projects (Pint runs from vendor/bin)
-      - azure-cli                # `az` (+ azure-devops extension, added by the script)
       - pgcli
       - imagemagick              # snacks.image: non-PNG images in Ghostty
       - asmvik/formulae/yabai
@@ -35,6 +34,7 @@ packages:
       - spotify
       - discord
       - 1password-cli            # `op` (the app itself is the 1password cask)
+      - azure-cli                # `az` (+ azure-devops extension, added by the script); a cask since 2026-10
       - github
 
   linux:
