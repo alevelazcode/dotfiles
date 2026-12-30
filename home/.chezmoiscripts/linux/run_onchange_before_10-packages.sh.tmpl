@@ -6,15 +6,46 @@ set -euo pipefail
 
 wanted=(
 {{- range .packages.linux.apt }} {{ . }}{{ end }}
+{{- range .packages.linux.apt_repos }}{{ range .packages }} {{ . }}{{ end }}{{ end }}
 {{- if .isWSL }}{{ range .packages.linux.wsl }} {{ . }}{{ end }}{{ end }}
 )
+
+# Third-party repositories: keyring + deb822 source, written only when absent/different
+refresh=0
+add_repo() { # name key-url uri
+  local name=$1 key=$2 uri=$3 keyring="/etc/apt/keyrings/$1.gpg" src
+  src=$(printf 'Types: deb\nURIs: %s\nSuites: %s\nComponents: main\nArchitectures: %s\nSigned-By: %s\n' \
+    "$uri" "$(. /etc/os-release && echo "$VERSION_CODENAME")" "$(dpkg --print-architecture)" "$keyring")
+  if [ ! -s "$keyring" ]; then
+    command -v gpg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq gnupg; }
+    sudo install -d -m 0755 /etc/apt/keyrings
+    curl -fsSL "$key" | gpg --dearmor | sudo tee "$keyring" >/dev/null
+    sudo chmod 0644 "$keyring"
+    refresh=1
+  fi
+  if [ "$(cat "/etc/apt/sources.list.d/$name.sources" 2>/dev/null)" != "$src" ]; then
+    printf '%s\n' "$src" | sudo tee "/etc/apt/sources.list.d/$name.sources" >/dev/null
+    refresh=1
+  fi
+}
+{{ range .packages.linux.apt_repos -}}
+add_repo {{ .name | quote }} {{ .key | quote }} {{ .uri | quote }}
+{{ end -}}
+
 missing=()
 for pkg in "${wanted[@]}"; do
   dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed' || missing+=("$pkg")
 done
-if ((${#missing[@]})); then
+if ((${#missing[@]})) || ((refresh)); then
   sudo apt-get update -qq
+fi
+if ((${#missing[@]})); then
   sudo apt-get install -y -qq "${missing[@]}"
+fi
+
+# Azure DevOps commands (az repos/pipelines/boards) for the Azure DevOps projects
+if command -v az >/dev/null; then
+  az extension show --name azure-devops >/dev/null 2>&1 || az extension add --name azure-devops --only-show-errors
 fi
 
 # LANG=en_US.UTF-8 (zsh/env.zsh) needs the locale; minimal images only ship C.UTF-8

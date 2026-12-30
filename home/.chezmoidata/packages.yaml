@@ -14,7 +14,8 @@ packages:
       - tmux
       - openjdk@17               # React Native / Gradle
       - php
-      - composer                 # Laravel Pint via Mason
+      - composer                 # Laravel projects (Pint runs from vendor/bin)
+      - azure-cli                # `az` (+ azure-devops extension, added by the script)
       - pgcli
       - imagemagick              # snacks.image: non-PNG images in Ghostty
       - asmvik/formulae/yabai
@@ -55,6 +56,13 @@ packages:
       - php-mbstring
       - composer
       - openjdk-17-jdk-headless
+      - gnupg                    # dearmors the keys of apt_repos
+    # Third-party apt repositories (deb822 + keyring per repo, suite = distro codename)
+    apt_repos:
+      - name: azure-cli          # Microsoft: the supported way to install `az` on Ubuntu
+        key: https://packages.microsoft.com/keys/microsoft.asc
+        uri: https://packages.microsoft.com/repos/azure-cli/
+        packages: [azure-cli]
     wsl:
       - avahi-daemon             # *.local names (the Mac) over mirrored networking
       - libnss-mdns

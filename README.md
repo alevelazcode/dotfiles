@@ -11,6 +11,7 @@ copies on Windows.
 | System packages | Homebrew (macOS), apt (WSL), winget (Windows). One list: `home/.chezmoidata/packages.yaml` |
 | Shell | zsh + [antidote](https://antidote.sh) (fzf-tab, autosuggestions, fast-syntax-highlighting, deferred), [pure](https://github.com/sindresorhus/pure) prompt (async git) |
 | Editor | Neovim. See [`home/dot_config/nvim/README.md`](home/dot_config/nvim/README.md) |
+| Platform CLIs | gh, glab (GitLab), acli (Atlassian/Jira) via mise; Azure CLI + azure-devops extension via Homebrew (macOS) and Microsoft's apt repo (WSL) |
 | Terminal | Ghostty (macOS), Windows Terminal (Windows/WSL) |
 | macOS window management | yabai + skhd.zig + borders |
 | Windows desktop | yasb, OpenRGB, PowerShell 7 + Oh My Posh |
@@ -77,6 +78,17 @@ home/
 │   └── yasb/  terminal-icons/  oh-my-posh/  openrgb/   Windows
 ├── AppData/…/WindowsTerminal/settings.json     Windows
 └── Documents/PowerShell/…profile.ps1           Windows
+```
+
+## Accounts (one-time, per machine)
+
+Tokens live in each CLI's own store, never in this repo.
+
+```sh
+gh auth login                     # GitHub
+glab auth login                   # GitLab (babio); also answers git over https://gitlab.com
+az login && az devops configure --defaults organization=https://dev.azure.com/<org>
+acli jira auth login --web        # Jira
 ```
 
 ## Secrets

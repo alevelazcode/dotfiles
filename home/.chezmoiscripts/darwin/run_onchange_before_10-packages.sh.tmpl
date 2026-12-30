@@ -28,4 +28,7 @@ yabai --start-service 2>/dev/null || true
 skhd --install-service 2>/dev/null || true
 skhd --start-service 2>/dev/null || true
 brew services start borders 2>/dev/null || true
+
+# Azure DevOps commands (az repos/pipelines/boards)
+az extension show --name azure-devops >/dev/null 2>&1 || az extension add --name azure-devops --only-show-errors || true
 {{ end -}}

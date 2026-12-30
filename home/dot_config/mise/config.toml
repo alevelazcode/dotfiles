@@ -22,8 +22,10 @@ terraform = "latest"
 tflint = "latest"
 lazydocker = "latest"
 
-# Git
+# Git hosting and work trackers (each needs a one-time login, see README)
 gh = "latest"
+glab = "latest"                  # GitLab (babio); also git credential helper for https://gitlab.com
+"aqua:atlassian.com/acli" = "latest"   # Atlassian CLI: Jira work items, boards, sprints
 lazygit = "latest"
 delta = "latest"
 
