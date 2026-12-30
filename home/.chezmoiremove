@@ -1,0 +1,6 @@
+# Targets this repo used to manage: removed on `chezmoi apply` so no stale links remain.
+.config/ghostty/config
+.config/zsh/conf.d/60-dev.zsh
+{{ if ne .chezmoi.os "windows" -}}
+.config/oh-my-posh
+{{ end -}}

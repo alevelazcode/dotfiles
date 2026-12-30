@@ -70,7 +70,8 @@ try {
 
     # 5. User environment ----------------------------------------------------
     [Environment]::SetEnvironmentVariable('JAVA_HOME', $jdk, 'User')
-    foreach ($v in 'ANDROID_HOME', 'ANDROID_SDK_ROOT') { [Environment]::SetEnvironmentVariable($v, $sdk, 'User') }
+    [Environment]::SetEnvironmentVariable('ANDROID_HOME', $sdk, 'User')
+    [Environment]::SetEnvironmentVariable('ANDROID_SDK_ROOT', $null, 'User')   # deprecated alias
     $p = [Environment]::GetEnvironmentVariable('Path', 'User')
     foreach ($e in "$sdk\platform-tools", "$sdk\emulator", "$sdk\cmdline-tools\latest\bin") {
         if ($p -notlike "*$e*") { $p = "$e;$p" }

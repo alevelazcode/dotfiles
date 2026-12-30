@@ -17,7 +17,7 @@ export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-ran
 export FZF_ALT_C_OPTS="--preview 'eza --tree --level 2 --color=always --icons=always {}'"
 cached-init fzf --zsh && source "$REPLY"
 
-# Theming shared with Neovim (Monokai) and PowerShell (eza theme)
+# Theming shared with Neovim (Nordic) and PowerShell (eza theme)
 export EZA_CONFIG_DIR="$XDG_CONFIG_HOME/eza"
-export BAT_THEME='Monokai Extended'
+export BAT_THEME='Nord'   # bat built-in; also delta's syntax theme
 export MANPAGER='nvim +Man!'

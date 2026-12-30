@@ -48,7 +48,6 @@ yazi = "latest"
 glow = "latest"
 
 # Shell and dotfiles
-oh-my-posh = "latest"
 fastfetch = "latest"
 chezmoi = "latest"
 topgrade = "latest"

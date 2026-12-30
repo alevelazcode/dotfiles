@@ -12,6 +12,7 @@ AppData
 Documents
 .wslconfig
 .config/terminal-icons
+.config/oh-my-posh
 .config/yasb
 .config/openrgb
 {{- end }}
@@ -24,6 +25,7 @@ Documents
 .config/mise
 .config/git
 .config/lazygit
+.config/topgrade.toml
 .local
 {{- end }}
 

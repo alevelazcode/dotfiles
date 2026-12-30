@@ -3,6 +3,9 @@
 # Completion definitions (fpath only, picked up by compinit in .zshrc)
 zsh-users/zsh-completions path:src kind:fpath
 
+# Prompt (async git status; styled in conf.d/90-prompt.zsh)
+sindresorhus/pure kind:fpath
+
 # Deferred until the prompt is drawn. Order matters: fzf-tab wraps completion
 # widgets, autosuggestions and highlighting must come after it.
 romkatv/zsh-defer

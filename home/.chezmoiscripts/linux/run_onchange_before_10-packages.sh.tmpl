@@ -17,6 +17,9 @@ if ((${#missing[@]})); then
   sudo apt-get install -y -qq "${missing[@]}"
 fi
 
+# LANG=en_US.UTF-8 (zsh/env.zsh) needs the locale; minimal images only ship C.UTF-8
+locale -a 2>/dev/null | grep -qx 'en_US.utf8' || sudo locale-gen en_US.UTF-8
+
 {{ if .isWSL -}}
 # WSL: systemd (Docker Desktop integration, avahi) and the default user
 wsl_conf=$'[boot]\nsystemd=true\n\n[user]\ndefault={{ .chezmoi.username }}'

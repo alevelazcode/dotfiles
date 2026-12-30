@@ -34,9 +34,14 @@ else
 fi
 [[ -d $_jdk ]] && export JAVA_HOME=$_jdk && path=("$JAVA_HOME/bin" $path)
 unset _jdk
-export ANDROID_SDK_ROOT=$ANDROID_HOME
-[[ -d $ANDROID_HOME ]] && path+=(
-  "$ANDROID_HOME/cmdline-tools/latest/bin"
-  "$ANDROID_HOME/platform-tools"
-  "$ANDROID_HOME/emulator"
-)
+# ANDROID_SDK_ROOT is deprecated (Android/React Native docs use ANDROID_HOME only).
+# (N/) keeps only dirs that exist: WSL has no emulator dir (it runs on Windows).
+path+=( $ANDROID_HOME/{cmdline-tools/latest/bin,platform-tools,emulator}(N/) )
+
+# Runtimes (versions come from mise)
+export PNPM_HOME="$XDG_DATA_HOME/pnpm"     # pnpm 11+: `pnpm add -g` binaries in $PNPM_HOME/bin
+path+=("$PNPM_HOME/bin")
+export COREPACK_ENABLE_DOWNLOAD_PROMPT=0   # Yarn Berry via corepack never blocks a script
+export NODE_OPTIONS='--max-old-space-size=4096'
+export PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
