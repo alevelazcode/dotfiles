@@ -1,0 +1,28 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# apt packages from .chezmoidata/packages.yaml (re-runs when that list changes).
+# Only calls sudo when something is actually missing or different.
+set -euo pipefail
+
+wanted=(
+{{- range .packages.linux.apt }} {{ . }}{{ end }}
+{{- if .isWSL }}{{ range .packages.linux.wsl }} {{ . }}{{ end }}{{ end }}
+)
+missing=()
+for pkg in "${wanted[@]}"; do
+  dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed' || missing+=("$pkg")
+done
+if ((${#missing[@]})); then
+  sudo apt-get update -qq
+  sudo apt-get install -y -qq "${missing[@]}"
+fi
+
+{{ if .isWSL -}}
+# WSL: systemd (Docker Desktop integration, avahi) and the default user
+wsl_conf=$'[boot]\nsystemd=true\n\n[user]\ndefault={{ .chezmoi.username }}'
+if [ "$(cat /etc/wsl.conf 2>/dev/null)" != "$wsl_conf" ]; then
+  printf '%s\n' "$wsl_conf" | sudo tee /etc/wsl.conf >/dev/null
+fi
+systemctl is-enabled --quiet avahi-daemon || sudo systemctl enable --now avahi-daemon
+{{- end }}
+{{ end -}}

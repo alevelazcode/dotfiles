@@ -1,0 +1,37 @@
+{{- /* Per-platform targets. Everything not listed here is applied everywhere. */ -}}
+
+{{ if ne .chezmoi.os "darwin" -}}
+.config/ghostty
+.config/yabai
+.config/skhd
+.config/zsh/conf.d/80-macos.zsh
+{{- end }}
+
+{{ if ne .chezmoi.os "windows" -}}
+AppData
+Documents
+.wslconfig
+.config/terminal-icons
+.config/yasb
+.config/openrgb
+{{- end }}
+
+{{ if eq .chezmoi.os "windows" -}}
+{{- /* Windows only hosts terminal/prompt config; development happens in WSL */}}
+.zshenv
+.config/zsh
+.config/nvim
+.config/mise
+.config/git
+.config/lazygit
+.local
+{{- end }}
+
+{{ if not .isWSL -}}
+winhome
+.local/bin/adb
+.local/bin/emulator
+.local/bin/*.exe
+.config/zsh/conf.d/80-wsl.zsh
+.config/zsh/functions/android-*
+{{- end }}

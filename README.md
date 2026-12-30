@@ -1,164 +1,72 @@
-# 🔧 Dotfiles for Streamlined Dev Experience 🚀
+# dotfiles
 
-Your one-stop repository for macOS 🍎, Fedora 🎩, WSL2 Ubuntu 🐧, and Linux Ubuntu 🐧 setups.
+Personal setup for **macOS**, **WSL2 (Ubuntu)** and **Windows 11**. Managed with
+[chezmoi](https://chezmoi.io): symlink mode on Unix, so edits under `~` land in this repo;
+copies on Windows.
 
----
+| Layer | Tool |
+|---|---|
+| Dotfiles | chezmoi (`home/` is the source; templates for per-machine values) |
+| Toolchain | [mise](https://mise.jdx.dev): Node, pnpm, Go, .NET, Terraform, Neovim and the modern CLI set, all prebuilt via aqua. Python per project: uv. Rust: rustup |
+| System packages | Homebrew (macOS), apt (WSL), winget (Windows). One list: `home/.chezmoidata/packages.yaml` |
+| Shell | zsh + [antidote](https://antidote.sh) (fzf-tab, autosuggestions, fast-syntax-highlighting, deferred), Oh My Posh |
+| Editor | Neovim. See [`home/dot_config/nvim/README.md`](home/dot_config/nvim/README.md) |
+| Terminal | Ghostty (macOS), Windows Terminal (Windows/WSL) |
+| macOS window management | yabai + skhd.zig + borders |
+| Windows desktop | yasb, OpenRGB, PowerShell 7 + Oh My Posh |
 
-## 📑 Table of Contents
+Theme: **Monokai Pro** in the editor and Ghostty. **Mako** (FFVII green) for the prompt,
+Windows Terminal, fastfetch and yasb.
 
-- [🔧 Dotfiles for Streamlined Dev Experience 🚀](#-dotfiles-for-streamlined-dev-experience-)
-  - [📑 Table of Contents](#-table-of-contents)
-  - [🌟 Features](#-features)
-  - [🚀 Quick Start](#-quick-start)
-  - [📁 Project Structure](#-project-structure)
-  - [🔧 Platform-Specific Setup](#-platform-specific-setup)
-    - [macOS Setup](#macos-setup)
-    - [Fedora/RHEL Setup](#fedorarhel-setup)
-    - [Linux Ubuntu Setup](#linux-ubuntu-setup)
-    - [WSL2 Ubuntu Setup](#wsl2-ubuntu-setup)
-  - [📝 Configuration Files](#-configuration-files)
-  - [📦 Dependencies](#-dependencies)
-    - [Common Dependencies](#common-dependencies)
-    - [Platform-Specific Dependencies](#platform-specific-dependencies)
-  - [📚 Documentation](#-documentation)
+## Install
 
----
-
-## 🌟 Features
-
-- **ZSH with Oh My Zsh** - Complete shell setup with essential plugins
-- **Essential ZSH Plugins** - autosuggestions, syntax highlighting, completions
-- **Modern CLI Tools** - bat, eza, ripgrep, fd, dust, procs, and more
-- **Cross-Platform Support** - macOS, Fedora, Ubuntu, WSL2
-- **LazyVim** - Modern Neovim configuration (automatically installed)
-- **Starship Prompt** - Fast and customizable shell prompt
-- **Development Tools** - Node.js, Rust, Python with modern toolchains
-- **NVIDIA Drivers** - Latest drivers for Fedora (auto-detected)
-- **Smart Package Management** - Handles already installed packages gracefully
-
----
-
-## 🚀 Quick Start
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/dotfiles.git
-cd dotfiles
-
-# Run platform-specific setup
-./install.sh
+```sh
+# macOS / WSL
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/alevelazcode/dotfiles/main/bootstrap.sh)"
 ```
 
-## 📁 Project Structure
-
-```
-dotfiles/
-├── platforms/           # Platform-specific configurations
-│   ├── macos/          # macOS-specific setup and configs
-│   ├── linux/          # Linux Ubuntu-specific setup
-│   └── wsl/            # WSL2 Ubuntu-specific setup
-├── apps/               # Application-specific configurations
-│   ├── fastfetch/      # Fastfetch configuration
-│   └── starship/       # Starship prompt configuration
-├── shell/              # Shell configurations (shared)
-│   ├── zsh/            # ZSH configuration modules
-│   └── common/         # Common shell utilities
-├── scripts/            # Installation and utility scripts
-└── install.sh          # Main installation script
+```powershell
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/alevelazcode/dotfiles/main/bootstrap.ps1 | iex
 ```
 
-## 🔧 Platform-Specific Setup
+* **What bootstrap does.** It installs mise and chezmoi, clones this repo to `~/dotfiles` (`%USERPROFILE%\dotfiles` on Windows) and runs `chezmoi init --apply`.
+* **First-run questions.** chezmoi asks for the git emails (personal / babio / emergencias) and whether to install the Android toolchain. The answers stay in `~/.config/chezmoi/chezmoi.toml` and never reach git.
+* **Packages.** apt, brew and winget packages are installed, plus every mise tool. Neovim plugins are restored from `lazy-lock.json`.
 
-### macOS Setup
+## Daily use
 
-```bash
-./install.sh macos
+| Task | Command |
+|---|---|
+| Update everything (OS packages, mise, rustup, plugins, dotfiles) | `dev-update` (topgrade) |
+| See what would change | `chezmoi diff` |
+| Apply repo → home | `chezmoi apply` |
+| Edit a templated file | `chezmoi edit ~/.config/git/config` |
+| Machine-only shell lines | `~/.config/zsh/local.zsh` (not versioned) |
+| Machine-only git settings | `~/.config/git/local` (not versioned) |
+
+## Layout
+
+```
+home/
+├── .chezmoi.toml.tmpl        per-machine data (prompts once)
+├── .chezmoiignore            per-OS targets
+├── .chezmoidata/packages.yaml
+├── .chezmoiexternal.toml.tmpl   antidote
+├── .chezmoiscripts/          packages → mise → nvim plugins → shell (re-run when their inputs change)
+├── dot_zshenv                XDG + ZDOTDIR only
+├── dot_config/
+│   ├── zsh/                  .zshrc (orchestrator), conf.d/ (one concern each), functions/ (autoloaded)
+│   ├── nvim/  mise/  git/  lazygit/  oh-my-posh/  eza/  fastfetch/
+│   ├── ghostty/  yabai/  skhd/                 macOS
+│   └── yasb/  terminal-icons/  openrgb/        Windows
+├── AppData/…/WindowsTerminal/settings.json     Windows
+└── Documents/PowerShell/…profile.ps1           Windows
 ```
 
-**Includes:**
+## Secrets
 
-- Homebrew package installation
-- macOS-specific shell configuration
-- Development tools (Node.js, Rust, Python)
-- Modern Rust tools (bat, eza, ripgrep, fd, etc.)
-- LazyVim installation
+Nothing secret is committed:
 
-### Fedora/RHEL Setup
-
-```bash
-./install.sh fedora
-```
-
-**Includes:**
-
-- DNF package installation
-- RPM Fusion repositories setup
-- Fedora/RHEL/CentOS/Rocky Linux support
-- Development tools setup
-- Modern Rust tools (bat, eza, ripgrep, fd, etc.)
-- LazyVim installation
-
-**Supported Distributions:**
-- Fedora (all versions)
-- Red Hat Enterprise Linux (RHEL)
-- CentOS Stream
-- Rocky Linux
-- AlmaLinux
-
-### Linux Ubuntu Setup
-
-```bash
-./install.sh linux
-```
-
-**Includes:**
-
-- APT package installation
-- Ubuntu/Debian-specific shell configuration
-- Development tools setup
-- Modern Rust tools (bat, eza, ripgrep, fd, etc.)
-- LazyVim installation
-
-### WSL2 Ubuntu Setup
-
-```bash
-./install.sh wsl
-```
-
-**Includes:**
-
-- WSL2-optimized configuration
-- Ubuntu package installation
-- Development tools setup
-- Modern Rust tools (bat, eza, ripgrep, fd, etc.)
-- LazyVim installation
-
-## 📝 Configuration Files
-
-- `~/.zshrc` - Main ZSH configuration
-- `~/.config/starship.toml` - Starship prompt configuration
-- `~/.config/fastfetch/config.jsonc` - Fastfetch configuration
-- Platform-specific configurations as needed
-- `~/.config/neofetch/config.conf` - NeoFetch configuration
-
-## 📦 Dependencies
-
-### Common Dependencies
-
-- ZSH shell
-- Git
-- Starship prompt
-- Fastfetch
-
-### Platform-Specific Dependencies
-
-- **macOS**: Homebrew
-- **Linux/WSL**: APT package manager
-
----
-
-## 📚 Documentation
-
-- [Shell Configuration](./shell/README.md)
-- [Fastfetch Setup](./apps/fastfetch/README.md)
-- [Platform-Specific Notes](./platforms/README.md)
+* Git emails come from chezmoi's local config.
+* The yasb weather key is read from the Windows user environment variable `YASB_WEATHER_API_KEY` when the template renders.

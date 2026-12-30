@@ -1,0 +1,4 @@
+#!/bin/sh
+# WSL: run the Windows Android emulator (Expo/React Native call `emulator`).
+# Started from a Windows directory: emulator.exe fails with a \\wsl.localhost working dir.
+cd /mnt/c && exec '/mnt/c/Users/{{ .windowsUser }}/AppData/Local/Android/Sdk/emulator/emulator.exe' "$@"

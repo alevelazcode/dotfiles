@@ -1,0 +1,85 @@
+# System packages per platform. Developer CLIs and runtimes are NOT here: they are
+# cross-platform and live in ~/.config/mise/config.toml (one source for macOS + WSL).
+# Adding a package = adding a line; the matching run_onchange script re-runs on change.
+packages:
+  darwin:
+    taps:
+      - asmvik/formulae          # yabai (moved from koekeishiya)
+      - jackielii/tap            # skhd.zig
+      - FelixKratz/formulae      # borders
+    brews:
+      - git
+      - git-lfs
+      - zsh                      # mise itself comes from bootstrap.sh (mise.run, self-updating)
+      - tmux
+      - openjdk@17               # React Native / Gradle
+      - php
+      - composer                 # Laravel Pint via Mason
+      - pgcli
+      - imagemagick              # snacks.image: non-PNG images in Ghostty
+      - asmvik/formulae/yabai
+      - jackielii/tap/skhd-zig
+      - FelixKratz/formulae/borders
+    casks:
+      - ghostty
+      - font-monaspace-nerd-font
+      - font-symbols-only-nerd-font
+      - docker-desktop
+      - android-studio
+      - zen
+      - 1password
+      - raycast
+      - rocket
+      - slack
+      - spotify
+      - discord
+      - github
+
+  linux:
+    apt:
+      - build-essential
+      - pkg-config
+      - libssl-dev
+      - git
+      - git-lfs
+      - zsh
+      - curl
+      - wget
+      - unzip
+      - zstd
+      - tmux
+      - openssh-client
+      - php-cli
+      - php-xml
+      - php-mbstring
+      - composer
+      - openjdk-17-jdk-headless
+    wsl:
+      - avahi-daemon             # *.local names (the Mac) over mirrored networking
+      - libnss-mdns
+
+  windows:
+    winget:
+      - Microsoft.PowerShell
+      - Microsoft.WindowsTerminal
+      - Git.Git
+      - twpayne.chezmoi
+      - JanDeDobbeleer.OhMyPosh
+      - eza-community.eza
+      - Fastfetch-cli.Fastfetch
+      - junegunn.fzf
+      - BurntSushi.ripgrep.MSVC
+      - equalsraf.win32yank      # Neovim clipboard from WSL
+      - AmN.yasb
+      - OpenRGB.OpenRGB
+      - Docker.DockerDesktop
+      - Zen-Team.Zen-Browser
+      - Anthropic.ClaudeCode
+    psmodules:
+      - PSReadLine
+      - Terminal-Icons
+      - PSFzf
+      - posh-git
+      - CompletionPredictor
+    nerdfonts:
+      - Monaspace                # MonaspiceKr NFM (Windows Terminal)

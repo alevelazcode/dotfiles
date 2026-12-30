@@ -1,0 +1,19 @@
+{{ if ne .chezmoi.os "windows" -}}
+#!/bin/bash
+# Toolchain from ~/.config/mise/config.toml — hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:$PATH"
+command -v mise >/dev/null || curl -fsSL https://mise.run | MISE_QUIET=1 sh
+mise install --yes
+mise prune --yes >/dev/null 2>&1 || true
+
+# Rust toolchain stays with rustup (the official installer); components used by Neovim
+if ! command -v rustup >/dev/null && [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --profile minimal \
+    --component rust-analyzer,clippy,rustfmt
+fi
+
+# Claude Code ships its own self-updating native installer
+command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
+{{ end -}}

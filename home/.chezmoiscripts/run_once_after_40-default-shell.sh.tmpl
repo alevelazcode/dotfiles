@@ -1,0 +1,16 @@
+{{ if ne .chezmoi.os "windows" -}}
+#!/bin/bash
+# zsh as login shell; history moves to $XDG_STATE_HOME (one-time migration).
+set -euo pipefail
+
+zsh_path=$(command -v zsh)
+grep -qxF "$zsh_path" /etc/shells || echo "$zsh_path" | sudo tee -a /etc/shells >/dev/null
+current=$(getent passwd "$USER" 2>/dev/null | cut -d: -f7 || dscl . -read "/Users/$USER" UserShell | awk '{print $2}')
+[ "$current" = "$zsh_path" ] || sudo chsh -s "$zsh_path" "$USER"
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/zsh"
+mkdir -p "$state"
+if [ -f "$HOME/.zsh_history" ] && [ ! -f "$state/history" ]; then
+  mv "$HOME/.zsh_history" "$state/history"
+fi
+{{ end -}}

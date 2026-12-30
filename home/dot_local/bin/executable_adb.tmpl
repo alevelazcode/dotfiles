@@ -1,0 +1,3 @@
+#!/bin/sh
+# WSL: use Windows' adb.exe so builds in WSL share the adb server with the Windows emulator.
+exec '/mnt/c/Users/{{ .windowsUser }}/AppData/Local/Android/Sdk/platform-tools/adb.exe' "$@"

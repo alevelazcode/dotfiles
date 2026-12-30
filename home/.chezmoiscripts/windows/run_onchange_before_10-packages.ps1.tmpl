@@ -1,0 +1,30 @@
+{{ if eq .chezmoi.os "windows" -}}
+# winget packages, PowerShell modules and Nerd Fonts from .chezmoidata/packages.yaml
+# (re-runs when that list changes). Already-installed packages are skipped.
+$ErrorActionPreference = 'Continue'
+
+$packages = @(
+{{- range .packages.windows.winget }}
+    '{{ . }}'
+{{- end }}
+)
+$installed = (winget list --source winget --accept-source-agreements --disable-interactivity | Out-String)
+foreach ($id in $packages) {
+    if ($installed -match [regex]::Escape($id)) { continue }
+    Write-Host "winget: installing $id"
+    winget install --id $id --exact --source winget --silent --disable-interactivity `
+        --accept-package-agreements --accept-source-agreements | Out-Null
+}
+
+foreach ($module in @({{ range $i, $m := .packages.windows.psmodules }}{{ if $i }}, {{ end }}'{{ $m }}'{{ end }})) {
+    if (-not (Get-Module -ListAvailable -Name $module)) {
+        Install-PSResource -Name $module -Scope CurrentUser -TrustRepository -Quiet
+    }
+}
+
+if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
+{{- range .packages.windows.nerdfonts }}
+    oh-my-posh font install {{ . }} --user | Out-Null
+{{- end }}
+}
+{{ end -}}

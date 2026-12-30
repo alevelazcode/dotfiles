@@ -1,0 +1,36 @@
+{{- /* Generated into ~/.config/chezmoi/chezmoi.toml by `chezmoi init`. Answers stay local (never in git). */ -}}
+{{- $isWSL := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+{{- $windowsUser := "" -}}
+{{- if $isWSL -}}
+{{-   $windowsUser = output "cmd.exe" "/c" "echo %USERNAME%" | trim -}}
+{{- end -}}
+{{- $emailPersonal := promptStringOnce . "emailPersonal" "Personal git email" -}}
+{{- $emailBabio := promptStringOnce . "emailBabio" "Git email for ~/work/babio" -}}
+{{- $emailEmergencias := promptStringOnce . "emailEmergencias" "Git email for ~/work/emergencias" -}}
+{{- $android := promptBoolOnce . "android" "Install the Android toolchain (React Native)" -}}
+
+sourceDir = {{ .chezmoi.workingTree | quote }}
+{{- if ne .chezmoi.os "windows" }}
+# Unix: every plain file is a symlink into the repo, so edits are live and show up in `git diff`
+mode = "symlink"
+{{- end }}
+
+[data]
+    isWSL = {{ $isWSL }}
+    windowsUser = {{ $windowsUser | quote }}
+    emailPersonal = {{ $emailPersonal | quote }}
+    emailBabio = {{ $emailBabio | quote }}
+    emailEmergencias = {{ $emailEmergencias | quote }}
+    android = {{ $android }}
+
+[diff]
+    exclude = ["scripts"]
+{{- if ne .chezmoi.os "windows" }}
+    pager = "delta"
+{{- else }}
+
+# Windows copies files (symlinks would need Developer Mode); scripts run in PowerShell 7
+[interpreters.ps1]
+    command = "pwsh"
+    args = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass"]
+{{- end }}

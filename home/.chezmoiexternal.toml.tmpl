@@ -1,0 +1,9 @@
+{{ if ne .chezmoi.os "windows" -}}
+# zsh plugin manager; plugins themselves are declared in ~/.config/zsh/.zsh_plugins.txt
+[".local/share/antidote"]
+    type = "git-repo"
+    url = "https://github.com/mattmc3/antidote.git"
+    refreshPeriod = "168h"
+    clone.args = ["--depth", "1"]
+    pull.args = ["--ff-only"]
+{{- end }}

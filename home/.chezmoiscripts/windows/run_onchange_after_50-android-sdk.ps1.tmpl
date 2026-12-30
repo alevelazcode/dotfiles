@@ -1,3 +1,4 @@
+{{ if and (eq .chezmoi.os "windows") .android -}}
 # =============================================================================
 # Windows-side Android setup for WSL2 (emulator runs on Windows, builds run in WSL)
 # =============================================================================
@@ -7,9 +8,8 @@
 #   - An AVD (Pixel 9, Android 36.1) and user env vars (JAVA_HOME, ANDROID_HOME, PATH)
 # Optional, only when run elevated: Hyper-V firewall "Allow" for WSL (Expo Go on a physical phone).
 #
-# From WSL:
-#   powershell.exe -ExecutionPolicy Bypass -File "$(wslpath -w ~/dotfiles/platforms/wsl/windows-setup.ps1)"
-# Then in WSL: android-emu  (adb/emulator wrappers come from shell/zsh/modular/dev/android.zsh)
+# Run by `chezmoi apply` on Windows when android = true (idempotent; re-runs when edited).
+# Then in WSL: android-emu  (adb/emulator wrappers: ~/.local/bin, functions in ~/.config/zsh/functions)
 # =============================================================================
 
 $ErrorActionPreference = 'Stop'
@@ -39,7 +39,7 @@ try {
     Write-Ok "JDK: $((Select-String -Path "$jdk\release" -Pattern '^JAVA_VERSION=').Line)"
 
     # 2. cmdline-tools (latest) ---------------------------------------------
-    if (-not (Test-Path "$sdk\cmdline-tools\latest\bin\sdkmanager.bat")) {
+    if (-not (Test-Path "$sdk\cmdline-tools\latest\bin\android.exe")) {
         $xml = (Invoke-WebRequest 'https://dl.google.com/android/repository/repository2-3.xml' -UseBasicParsing).Content
         $zip = ([regex]::Matches($xml, 'commandlinetools-win-(\d+)_latest\.zip') |
             Sort-Object { [int]$_.Groups[1].Value } | Select-Object -Last 1).Value
@@ -49,15 +49,15 @@ try {
         New-Item -ItemType Directory "$sdk\cmdline-tools" -Force | Out-Null
         Move-Item "$work\ct\cmdline-tools" "$sdk\cmdline-tools\latest"
     }
-    $sm  = "$sdk\cmdline-tools\latest\bin\sdkmanager.bat"
-    $avd = "$sdk\cmdline-tools\latest\bin\avdmanager.bat"
+    $cli = "$sdk\cmdline-tools\latest\bin\android.exe"      # Android CLI (replaces sdkmanager)
+    $avd = "$sdk\cmdline-tools\latest\bin\avdmanager.bat"   # still needed: named AVD from a chosen image
     Write-Ok 'Android cmdline-tools ready'
 
-    # 3. SDK packages -----------------------------------------------------------
+    # 3. SDK packages (already-installed ones are skipped) ---------------------
     $ErrorActionPreference = 'Continue'
-    ("y`n" * 30) | & $sm "--sdk_root=$sdk" --licenses *> $null
     Write-Status 'Installing/updating platform-tools, emulator and system image...'
-    & $sm "--sdk_root=$sdk" --install 'platform-tools' 'emulator' $sysImage *> $null
+    & $cli sdk install "--sdk=$sdk" 'platform-tools' 'emulator' ($sysImage -replace ';', '/') *> $null
+    & $cli sdk update "--sdk=$sdk" *> $null   # every installed package
     Write-Ok 'SDK packages up to date'
 
     # 4. AVD --------------------------------------------------------------------
@@ -91,3 +91,4 @@ try {
 } finally {
     Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
 }
+{{ end -}}

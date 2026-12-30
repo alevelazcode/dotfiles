@@ -1,0 +1,30 @@
+{{ if and (eq .chezmoi.os "linux") .android -}}
+#!/bin/bash
+# Android SDK for React Native builds inside WSL/Linux (the emulator runs on Windows,
+# see .chezmoiscripts/windows/). Versions follow React Native 0.88's
+# gradle/libs.versions.toml; Gradle downloads anything else a project pins.
+set -euo pipefail
+
+sdk="$HOME/Android/Sdk"
+cli="$sdk/cmdline-tools/latest/bin/android"
+if [ ! -x "$cli" ]; then
+  zip=$(curl -fsSL https://dl.google.com/android/repository/repository2-3.xml \
+    | grep -oE 'commandlinetools-linux-[0-9]+_latest\.zip' | sort -t- -k3 -n | tail -1)
+  tmp=$(mktemp -d)
+  curl -fsSL -o "$tmp/ct.zip" "https://dl.google.com/android/repository/$zip"
+  unzip -q "$tmp/ct.zip" -d "$tmp"
+  mkdir -p "$sdk/cmdline-tools"
+  mv "$tmp/cmdline-tools" "$sdk/cmdline-tools/latest"
+  rm -rf "$tmp"
+fi
+
+# `android sdk` (Android CLI) replaces the deprecated sdkmanager; already-installed packages are skipped
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+"$cli" sdk install --sdk="$sdk" \
+  platform-tools \
+  platforms/android-37.0 \
+  build-tools/37.0.0 \
+  ndk/27.1.12297006 \
+  cmake/3.22.1
+"$cli" sdk update --sdk="$sdk"   # every installed package; versioned ones (ndk/x) stay pinned
+{{ end -}}
