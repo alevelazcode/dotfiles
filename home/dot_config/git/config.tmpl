@@ -39,9 +39,10 @@
 	autoupdate = true
 
 [fetch]
+	# Only branches are pruned. Tags share one namespace across remotes, so pruneTags
+	# (+ all) deleted/clobbered tags in repos with remotes of other projects (glab adds
+	# `glab-base` for MRs); git-fetch docs scope --prune-tags to a single remote.
 	prune = true
-	pruneTags = true
-	all = true
 [pull]
 	rebase = true
 [rebase]
