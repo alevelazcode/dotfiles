@@ -7,13 +7,13 @@ return {
   {
     "mason-org/mason.nvim",
     lazy = false,
-    opts = { ui = { border = "rounded" } },
+    opts = {},   -- borders follow 'winborder'
     config = function(_, opts)
       require("mason").setup(opts)
       local tools = require("util.mason")
-      vim.api.nvim_create_user_command("ToolsInstall", tools.install_missing, { desc = "Install missing Mason tools" })
-      vim.api.nvim_create_user_command("ToolsUpdate", tools.update_all, { desc = "Update Mason tools" })
-      vim.api.nvim_create_autocmd("User", { pattern = "VeryLazy", once = true, callback = tools.install_missing })
+      vim.api.nvim_create_user_command("ToolsInstall", function() tools.install_missing() end, { desc = "Install missing Mason tools" })
+      vim.api.nvim_create_user_command("ToolsUpdate", function() tools.update_all() end, { desc = "Update Mason tools" })
+      vim.api.nvim_create_autocmd("User", { pattern = "VeryLazy", once = true, callback = function() tools.install_missing() end })
     end,
   },
 }

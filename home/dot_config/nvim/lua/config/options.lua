@@ -67,6 +67,7 @@ o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 o.foldtext = ""
 o.foldlevel = 99
 o.foldlevelstart = 99
+o.foldcolumn = "1"   -- snacks.statuscolumn draws the fold icons only when this is set
 
 -- Sessions (persistence.nvim / :restart)
 o.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }

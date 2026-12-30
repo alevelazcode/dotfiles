@@ -54,19 +54,16 @@ return {
     },
   },
 
-  -- Auto-pairs + rainbow brackets in one (Zed: autoclosed brackets, colorize_brackets)
+  -- Auto-pairs + rainbow brackets + matchparen in one (Zed: autoclosed brackets,
+  -- colorize_brackets). v0.6+ needs blink.lib and a prebuilt native parser; the
+  -- built-in matchparen is disabled in config/lazy.lua so brackets aren't drawn twice.
   {
     "saghen/blink.pairs",
     version = "*",
+    dependencies = { "saghen/blink.lib" },
+    build = function() require("blink.pairs").download():pwait(60000) end,
     event = { "InsertEnter", "BufReadPost" },
-    opts = {
-      mappings = { enabled = true },
-      highlights = {
-        enabled = true,
-        groups = { "BlinkPairsOrange", "BlinkPairsPurple", "BlinkPairsBlue" },
-        matchparen = { enabled = true },
-      },
-    },
+    opts = {},
   },
 
   { "windwp/nvim-ts-autotag", event = { "BufReadPost", "BufNewFile" }, opts = {} },
@@ -75,7 +72,8 @@ return {
   {
     "gbprod/yanky.nvim",
     event = "VeryLazy",
-    opts = { highlight = { timer = 150 } },
+    -- Yank/put flashes come from the built-in vim.hl.hl_op() (config/autocmds.lua)
+    opts = { highlight = { on_yank = false, on_put = false } },
     keys = {
       { "y", "<Plug>(YankyYank)", mode = { "n", "x" }, desc = "Yank" },
       { "p", "<Plug>(YankyPutAfter)", mode = { "n", "x" }, desc = "Put after" },
@@ -86,13 +84,12 @@ return {
     },
   },
 
-  -- Autosave 1s after the last change (Zed autosave.after_delay); skips formatting
-  -- (plugins/format.lua) so text never jumps while typing
+  -- Autosave 1s after the last change (Zed autosave.after_delay; the plugin's default
+  -- debounce); skips formatting (plugins/format.lua) so text never jumps while typing
   {
     "okuuva/auto-save.nvim",
     event = { "InsertLeave", "TextChanged" },
     opts = {
-      debounce_delay = 1000,
       condition = function(buf)
         return vim.bo[buf].buftype == "" and vim.bo[buf].modifiable and vim.api.nvim_buf_get_name(buf) ~= ""
       end,
@@ -114,7 +111,7 @@ return {
   {
     "MagicDuck/grug-far.nvim",
     cmd = "GrugFar",
-    opts = { headerMaxWidth = 80 },
+    opts = {},
     keys = {
       { "<leader>sR", function() require("grug-far").open() end, mode = { "n", "x" }, desc = "Search & replace" },
     },
@@ -124,7 +121,13 @@ return {
   {
     "stevearc/oil.nvim",
     cmd = "Oil",
-    opts = { delete_to_trash = true, skip_confirm_for_simple_edits = true, view_options = { show_hidden = true } },
+    opts = {
+      delete_to_trash = true,
+      skip_confirm_for_simple_edits = true,
+      view_options = { show_hidden = true },
+      -- keep the global <C-h>/<C-l> window moves; no external opener (gx) from oil
+      keymaps = { ["<C-h>"] = false, ["<C-l>"] = false, ["gx"] = false },
+    },
     keys = { { "-", "<cmd>Oil<cr>", desc = "Edit parent directory" } },
   },
 

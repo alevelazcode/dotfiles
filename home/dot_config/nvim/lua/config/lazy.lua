@@ -14,14 +14,15 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   spec = { { import = "plugins" } },
   defaults = { lazy = true, version = false },
-  install = { colorscheme = { "monokai-pro" } },
+  install = { colorscheme = { "nordic" } },
   checker = { enabled = true, notify = false, frequency = 86400 },
   change_detection = { notify = false },
   rocks = { enabled = false },
   ui = { border = "rounded" },
   performance = {
     rtp = {
-      disabled_plugins = { "gzip", "netrwPlugin", "rplugin", "tarPlugin", "tohtml", "tutor", "zipPlugin" },
+      -- matchparen: blink.pairs draws the matching bracket
+      disabled_plugins = { "gzip", "matchparen", "netrwPlugin", "rplugin", "tarPlugin", "tohtml", "tutor", "zipPlugin" },
     },
   },
 })

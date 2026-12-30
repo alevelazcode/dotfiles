@@ -1,7 +1,8 @@
 # Neovim
 
 Own config for Neovim ≥ 0.13 on lazy.nvim, with Zed's keymap and features. The theme is
-Monokai Pro with italic keywords, operators, functions and comments.
+Nordic (nordic.nvim) re-tinted to the desktop's Mako palette and transparent, so the terminal
+background (and its acrylic/blur) shows through.
 
 ## Layout
 

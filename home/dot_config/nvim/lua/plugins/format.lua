@@ -12,7 +12,13 @@ return {
       vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
       vim.api.nvim_create_autocmd("User", {
         pattern = { "AutoSaveWritePre", "AutoSaveWritePost" },
-        callback = function(ev) vim.b[ev.buf].autosaving = ev.match == "AutoSaveWritePre" end,
+        -- the saved buffer travels in data (a User event's ev.buf is just the current one)
+        callback = function(ev)
+          local buf = ev.data and ev.data.saved_buffer
+          if buf and vim.api.nvim_buf_is_valid(buf) then
+            vim.b[buf].autosaving = ev.match == "AutoSaveWritePre"
+          end
+        end,
       })
     end,
     opts = function()

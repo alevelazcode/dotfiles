@@ -7,10 +7,7 @@ return {
   {
     "folke/sidekick.nvim",
     event = "VeryLazy",
-    opts = {
-      nes = { enabled = true },
-      cli = { mux = { enabled = false }, win = { layout = "right" } },
-    },
+    opts = { nes = { enabled = true } },
     keys = {
       { "<leader>ax", function() require("sidekick.cli").toggle({ name = "codex", focus = true }) end, desc = "Codex" },
       { "<leader>ap", function() require("sidekick.cli").prompt() end, mode = { "n", "x" }, desc = "Prompt library" },

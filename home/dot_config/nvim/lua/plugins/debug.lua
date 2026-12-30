@@ -9,7 +9,8 @@ return {
   {
     "mfussenegger/nvim-dap",
     dependencies = {
-      { "igorlfs/nvim-dap-view", opts = { winbar = { controls = { enabled = true } } } },
+      -- auto_toggle: opens on session start, closes when it ends
+      { "igorlfs/nvim-dap-view", opts = { auto_toggle = true, winbar = { controls = { enabled = true } } } },
     },
     config = function()
       local d = require("dap")
@@ -21,8 +22,6 @@ return {
         vim.fn.sign_define(name, { text = text, texthl = name == "DapStopped" and "DiagnosticOk" or "DiagnosticError" })
       end
       require("util.langs").each("dap", d)
-      d.listeners.before.attach.dapview = function() require("dap-view").open() end
-      d.listeners.before.launch.dapview = function() require("dap-view").open() end
     end,
     keys = {
       { "<leader>db", dap("toggle_breakpoint"), desc = "Toggle breakpoint" },

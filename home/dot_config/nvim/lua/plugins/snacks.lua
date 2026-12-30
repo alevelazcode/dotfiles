@@ -38,6 +38,9 @@ return {
             hidden = true,
             ignored = true,
             exclude = { "node_modules", ".git", ".venv", "__pycache__", "bin", "obj" },
+            -- `o` opens the file here; the default ("explorer_open") hands it to the OS,
+            -- which on WSL launches Windows Explorer
+            win = { list = { keys = { ["o"] = "confirm" } } },
           },
           files = { hidden = true },
           grep = { hidden = true },

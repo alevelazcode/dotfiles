@@ -16,7 +16,7 @@ return {
     event = "VeryLazy",
     opts = {
       options = {
-        theme = "monokai-pro",
+        theme = "nordic",
         globalstatus = true,
         component_separators = "",
         section_separators = { left = "\u{e0b4}", right = "\u{e0b6}" },

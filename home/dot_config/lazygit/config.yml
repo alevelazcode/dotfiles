@@ -1,21 +1,21 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
-# lazygit 0.69+ — only non-default values. Colours: Monokai Pro (filter "pro").
+# lazygit 0.69+ — only non-default values. Colours: Mako palette (same as Neovim's re-tinted Nordic).
 gui:
   nerdFontsVersion: "3"
   showRandomTip: false
   showDivergenceFromBaseBranch: arrowAndNumber
   theme:
-    activeBorderColor: ["#A9DC76", bold]
-    inactiveBorderColor: ["#727072"]
-    searchingActiveBorderColor: ["#78DCE8", bold]
-    optionsTextColor: ["#78DCE8"]
-    selectedLineBgColor: ["#403E41"]
-    inactiveViewSelectedLineBgColor: ["#2D2A2E"]
-    cherryPickedCommitFgColor: ["#AB9DF2"]
-    cherryPickedCommitBgColor: ["#403E41"]
-    markedBaseCommitFgColor: ["#FFD866"]
-    unstagedChangesColor: ["#FF6188"]
-    defaultFgColor: ["#FCFCFA"]
+    activeBorderColor: ["#3DFF8F", bold]
+    inactiveBorderColor: ["#28503D"]
+    searchingActiveBorderColor: ["#3DF5D8", bold]
+    optionsTextColor: ["#7FA595"]
+    selectedLineBgColor: ["#134A30"]
+    inactiveViewSelectedLineBgColor: ["#0C1E16"]
+    cherryPickedCommitFgColor: ["#C59BFF"]
+    cherryPickedCommitBgColor: ["#134A30"]
+    markedBaseCommitFgColor: ["#F2D27A"]
+    unstagedChangesColor: ["#FF7A85"]
+    defaultFgColor: ["#D4F7E2"]
 
 git:
   # Cycle with the diff-renderer key; delta reads its options from ~/.config/git/config
