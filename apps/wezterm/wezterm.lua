@@ -36,7 +36,7 @@ end
 
 config.enable_wayland = true
 -- Window chrome – hide title bar on every platform
-config.window_decorations = "NONE"
+config.window_decorations = "RESIZE"
 config.enable_tab_bar = false
 config.enable_scroll_bar = false
 config.adjust_window_size_when_changing_font_size = false
