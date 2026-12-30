@@ -11,4 +11,7 @@ return {
     svelte = web,
     htmlangular = web,
   },
+  -- Neovim detects htmlangular from control flow (@if, *ngIf, ng-template); templates
+  -- with only bindings ({{ }}, (click)) would stay `html` without the naming convention
+  filetypes = { pattern = { [".*%.component%.html"] = "htmlangular" } },
 }

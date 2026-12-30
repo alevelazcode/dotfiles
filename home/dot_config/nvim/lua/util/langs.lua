@@ -7,6 +7,7 @@
 ---@field tools? string[]                        Mason packages (servers, formatters, linters, adapters)
 ---@field formatters? table<string, conform.FiletypeFormatter>  conform formatters_by_ft
 ---@field linters? table<string, string[]>       nvim-lint linters_by_ft
+---@field lint_markers? table<string, string[]>  linter -> project files that enable it (runs only there)
 ---@field filetypes? vim.filetype.add.filetypes  extra filetype detection
 ---@field plugins? LazySpec[]                    language-specific plugins
 ---@field setup? fun()                           cheap startup hook (e.g. treesitter language aliases)
@@ -49,7 +50,7 @@ function M.list(field)
 end
 
 ---Merge a map field across all languages (later files win on conflicts).
----@param field "formatters"|"linters"|"filetypes"
+---@param field "formatters"|"linters"|"lint_markers"|"filetypes"
 function M.map(field)
   local out = {}
   for _, spec in ipairs(M.all()) do

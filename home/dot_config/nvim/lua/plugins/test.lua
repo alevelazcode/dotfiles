@@ -1,4 +1,5 @@
--- Tests: neotest with the runners used in the projects (Vitest, Jest, pytest, .NET).
+-- Tests: neotest with the runners used in the projects (Vitest, Jest, pytest, Pest, .NET).
+-- Playwright e2e suites run through their own UI/CLI (no maintained neotest adapter).
 return {
   {
     "nvim-neotest/neotest",
@@ -7,6 +8,7 @@ return {
       "marilari88/neotest-vitest",
       "nvim-neotest/neotest-jest",
       "nvim-neotest/neotest-python",
+      "V13Axel/neotest-pest",          -- Laravel (apolo-core)
       "nsidorenco/neotest-vstest",
     },
     config = function()
@@ -15,6 +17,7 @@ return {
           require("neotest-vitest"),
           require("neotest-jest"),
           require("neotest-python")({ runner = "pytest" }),
+          require("neotest-pest"),
           require("neotest-vstest"),
         },
         status = { virtual_text = true },

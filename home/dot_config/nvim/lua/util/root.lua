@@ -45,14 +45,25 @@ function M.typescript_major(root)
   return tonumber(version and version:match("(%d+)")) or 0
 end
 
----Whether a Python project opted into Astral's `ty` (ty.toml or [tool.ty]).
+---Whether a Python project opted into Astral's `ty`: ty.toml, a [tool.ty] table, or ty
+---declared as a dependency (e.g. `"ty==1.0.0"` in [dependency-groups]).
 ---@param root string
 function M.uses_ty(root)
   if vim.uv.fs_stat(vim.fs.joinpath(root, "ty.toml")) then
     return true
   end
   local ok, lines = pcall(vim.fn.readfile, vim.fs.joinpath(root, "pyproject.toml"))
-  return ok and vim.iter(lines):any(function(l) return l:match("^%[tool%.ty[%].]") ~= nil end)
+  return ok
+    and vim.iter(lines):any(function(l)
+      return l:match("^%[tool%.ty[%].]") ~= nil or l:match("^%s*[\"']ty[%s%[<>=~!;\"']") ~= nil
+    end)
+end
+
+---Nearest directory (from the buffer up) containing any of `markers`.
+---@param bufnr integer
+---@param markers string[]
+function M.has(bufnr, markers)
+  return vim.fs.root(bufnr, markers) ~= nil
 end
 
 ---Root of a Python project.
