@@ -59,7 +59,7 @@ function M.eslint_fix(bufnr)
   end
   client:request_sync("workspace/executeCommand", {
     command = "eslint.applyAllFixes",
-    arguments = { { uri = vim.uri_from_bufnr(bufnr), version = vim.lsp.util.buf_versions[bufnr] } },
+    arguments = { { uri = vim.uri.from_buf(bufnr), version = vim.b[bufnr].changedtick } },
   }, 3000, bufnr)
 end
 

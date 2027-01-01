@@ -38,7 +38,7 @@ merged registry, so they never change.
   * Claude Code through claudecode.nvim, with diffs you accept or reject.
   * Commit messages from `claude -p`.
 * **Git:** gitsigns, with inline blame that shows the commit summary. codediff for diffs, history and 3-way merges. lazygit for the full UI.
-* **Debug and tests:** nvim-dap with nvim-dap-view; neotest with Vitest, Jest, pytest and .NET.
+* **Debug and tests:** nvim-dap with nvim-dap-view; neotest with Vitest, Jest, pytest, Pest and .NET.
 
 ## Keys (leader = Space)
 

@@ -32,18 +32,6 @@ map("n", "<leader>ba", buffers.reopen, { desc = "Reopen closed buffer" })
 -- Moving lines (Zed: alt-j/k in normal, shift-j/k in visual)
 map("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move line down" })
 map("n", "<A-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move line up" })
-map(
-  "x",
-  "<A-j>",
-  ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv",
-  { desc = "Move selection down", silent = true }
-)
-map(
-  "x",
-  "<A-k>",
-  ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv",
-  { desc = "Move selection up", silent = true }
-)
 map("x", "J", ":move '>+1<cr>gv=gv", { desc = "Move selection down", silent = true })
 map("x", "K", ":move '<-2<cr>gv=gv", { desc = "Move selection up", silent = true })
 

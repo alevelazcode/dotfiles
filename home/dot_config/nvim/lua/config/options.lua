@@ -88,6 +88,29 @@ if vim.fn.has("wsl") == 1 and vim.fn.executable("win32yank.exe") == 1 then
   }
 end
 
+-- Native Windows: PowerShell 7 as 'shell' (the settings from :h shell-powershell, plus
+-- -NoProfile so :! and system() skip the prompt/fastfetch profile; the terminal still loads it).
+-- winget's PowerShell is an MSIX: its app execution alias is a reparse point that executable()
+-- and jobstart() reject, so the alias is resolved to the real (versioned) exe on each start.
+local function pwsh()
+  if vim.fn.executable("pwsh") == 1 then
+    return "pwsh"
+  end
+  local exe = vim.uv.fs_readlink(vim.fs.joinpath(vim.env.LOCALAPPDATA or "", "Microsoft/WindowsApps/pwsh.exe"))
+  return exe and vim.fn.executable(exe) == 1 and ('"%s"'):format(exe) or nil -- quoted: path has spaces
+end
+local win_shell = vim.fn.has("win32") == 1 and pwsh()
+if win_shell then
+  o.shell = win_shell
+  o.shellcmdflag = "-NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -Command "
+    .. "[Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();"
+    .. "$PSDefaultParameterValues['Out-File:Encoding']='utf8';Remove-Alias -Force -ErrorAction SilentlyContinue tee;"
+  o.shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode'
+  o.shellpipe = '2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode'
+  o.shellquote = ""
+  o.shellxquote = ""
+end
+
 -- Providers are not used by any plugin here; skip their startup checks
 for _, provider in ipairs({ "node", "perl", "python3", "ruby" }) do
   vim.g["loaded_" .. provider .. "_provider"] = 0

@@ -6,5 +6,5 @@ return {
   parsers = { "json", "json5" },
   servers = { "jsonls" },
   formatters = { json = web, jsonc = web },
-  plugins = { { "b0o/SchemaStore.nvim", version = false } },
+  plugins = { "b0o/SchemaStore.nvim" },
 }

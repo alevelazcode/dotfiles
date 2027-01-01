@@ -3,8 +3,8 @@ local function augroup(name)
 end
 local autocmd = vim.api.nvim_create_autocmd
 
--- Flash yanked text
-autocmd("TextYankPost", {
+-- Flash yanked and put text
+autocmd({ "TextYankPost", "TextPutPost" }, {
   group = augroup("yank_highlight"),
   callback = function()
     vim.hl.hl_op()
@@ -46,7 +46,7 @@ autocmd("FileType", {
   pattern = { "help", "man", "qf", "checkhealth", "grug-far", "dap-view", "neotest-output", "neotest-summary" },
   callback = function(ev)
     vim.bo[ev.buf].buflisted = false
-    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = ev.buf, silent = true, desc = "Close" })
+    vim.keymap.set("n", "q", "<cmd>close<cr>", { buf = ev.buf, silent = true, desc = "Close" })
   end,
 })
 

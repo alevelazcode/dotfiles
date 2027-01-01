@@ -23,7 +23,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
     local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
     local function map(mode, lhs, rhs, desc, nowait)
-      vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf, desc = desc, nowait = nowait })
+      vim.keymap.set(mode, lhs, rhs, { buf = ev.buf, desc = desc, nowait = nowait })
     end
     local pick = function(source)
       return function()
@@ -47,7 +47,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>lR", function()
       Snacks.rename.rename_file()
     end, "Rename file")
-    map("i", "<C-k>", vim.lsp.buf.signature_help, "Signature help")
 
     if client:supports_method("textDocument/inlayHint") then
       vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })

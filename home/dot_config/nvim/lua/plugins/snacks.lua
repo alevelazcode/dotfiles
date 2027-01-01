@@ -153,7 +153,6 @@ return {
         function()
           Snacks.words.jump(vim.v.count1)
         end,
-        mode = { "n", "t" },
         desc = "Next reference",
       },
       {
@@ -161,7 +160,6 @@ return {
         function()
           Snacks.words.jump(-vim.v.count1)
         end,
-        mode = { "n", "t" },
         desc = "Previous reference",
       },
       {

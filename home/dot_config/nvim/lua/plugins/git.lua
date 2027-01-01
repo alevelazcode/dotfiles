@@ -47,7 +47,7 @@ return {
     keys = {
       { "<leader>gd", "<cmd>CodeDiff<cr>", desc = "Diff working tree" },
       { "<leader>gh", "<cmd>CodeDiff history %<cr>", desc = "File history diff" },
-      { "<leader>gx", "<cmd>CodeDiff merge<cr>", desc = "Resolve conflicts" },
+      { "<leader>gx", "<cmd>CodeDiff merge %<cr>", desc = "Resolve conflicts" },
     },
   },
 }

@@ -26,7 +26,7 @@ require("lazy").setup({
   performance = {
     rtp = {
       -- matchparen: blink.pairs draws the matching bracket
-      disabled_plugins = { "gzip", "matchparen", "netrwPlugin", "rplugin", "tarPlugin", "tohtml", "tutor", "zipPlugin" },
+      disabled_plugins = { "gzip", "matchparen", "netrwPlugin", "rplugin", "tarPlugin", "tutor", "zip" },
     },
   },
 })

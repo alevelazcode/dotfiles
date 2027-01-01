@@ -95,8 +95,8 @@ return {
       filter_kind = false,
       -- Symbol jumps only in buffers aerial attached to; {/} stay paragraph motions elsewhere
       on_attach = function(bufnr)
-        vim.keymap.set("n", "{", "<cmd>AerialPrev<cr>", { buffer = bufnr, desc = "Previous symbol" })
-        vim.keymap.set("n", "}", "<cmd>AerialNext<cr>", { buffer = bufnr, desc = "Next symbol" })
+        vim.keymap.set("n", "{", "<cmd>AerialPrev<cr>", { buf = bufnr, desc = "Previous symbol" })
+        vim.keymap.set("n", "}", "<cmd>AerialNext<cr>", { buf = bufnr, desc = "Next symbol" })
       end,
     },
     keys = {

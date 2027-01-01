@@ -7,6 +7,13 @@ return {
     lazy = false,
     build = ":TSUpdate",
     config = function()
+      -- Native Windows has no cc: `tree-sitter build` compiles parsers with zig (winget zig.zig).
+      -- The CLI targets windows-msvc, which zig can't link without MSVC, hence the gnu target;
+      -- it also defines NDEBUG there, which scanners like tree-sitter-just refuse (-UNDEBUG).
+      if vim.fn.has("win32") == 1 and not vim.env.CC and vim.fn.executable("zig") == 1 then
+        vim.env.CC = "zig cc"
+        vim.env.CFLAGS = "-target x86_64-windows-gnu -UNDEBUG"
+      end
       local parsers = require("util.langs").list("parsers")
       require("nvim-treesitter").install(parsers)
 

@@ -7,6 +7,9 @@ return {
   dap = function(dap)
     local function python()
       local venv = vim.env.VIRTUAL_ENV or (vim.uv.fs_stat(".venv") and vim.fn.getcwd() .. "/.venv")
+      if vim.fn.has("win32") == 1 then
+        return venv and venv .. "/Scripts/python.exe" or "python"
+      end
       return venv and venv .. "/bin/python" or "python3"
     end
     dap.adapters.python = { type = "executable", command = "debugpy-adapter" }
