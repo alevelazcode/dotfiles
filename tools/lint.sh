@@ -36,9 +36,10 @@ done < <(find "$src" -name '*.tmpl' ! -name '.chezmoi.toml.tmpl' -type f)
 echo "  rendered $(find "$out"/{darwin,linux,windows} -type f ! -name '*.err' | wc -l | tr -d ' ') files"
 
 section "shell (shellcheck)"
-shells=("$repo/bootstrap.sh" "$src"/dot_config/yabai/*.sh "$src"/dot_config/yabai/executable_*)
+shells=("$repo/bootstrap.sh" "$repo"/tools/*.sh "$src"/dot_config/yabai/*.sh "$src"/dot_config/yabai/executable_*)
 while IFS= read -r f; do
-  head -1 "$f" | grep -qE '^#!(/bin/(ba)?sh|/usr/bin/env (ba)?sh)' && shells+=("$f")
+  read -r shebang <"$f" || true
+  [[ $shebang =~ ^\#!(/bin/(ba)?sh|/usr/bin/env\ (ba)?sh) ]] && shells+=("$f")
 done < <(find "$out"/{darwin,linux} -type f ! -name '*.err' -size +0)
 shellcheck -S warning "${shells[@]}" || fail "shellcheck"
 echo "  ${#shells[@]} files"
@@ -77,7 +78,12 @@ if command -v pwsh >/dev/null; then
   ps1=("$src"/Documents/PowerShell/*.ps1 "$repo/bootstrap.ps1")
   while IFS= read -r f; do ps1+=("$f"); done < <(find "$out/windows" -name '*.ps1' -size +0)
   for f in "${ps1[@]}"; do
-    pwsh -NoProfile -Command '$e=$null; [void][System.Management.Automation.Language.Parser]::ParseFile($args[0],[ref]$null,[ref]$e); if ($e) { $e | % { $_.ToString() }; exit 1 }' "$f" || fail "ps1 $f"
+    # the path goes through the environment: with -Command, extra arguments are appended to
+    # the script text instead of reaching $args. Single quotes keep PowerShell's $ from bash.
+    # shellcheck disable=SC2016
+    PS1_FILE=$f pwsh -NoProfile -NonInteractive -Command '$e = $null
+      [void][System.Management.Automation.Language.Parser]::ParseFile($env:PS1_FILE, [ref]$null, [ref]$e)
+      if ($e) { $e | ForEach-Object { $_.ToString() }; exit 1 }' || fail "ps1 $f"
   done
   echo "  ${#ps1[@]} files"
 fi
