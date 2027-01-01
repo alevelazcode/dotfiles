@@ -28,8 +28,18 @@ return {
         lualine_c = { { "filename", path = 1 }, "diagnostics" },
         lualine_x = {
           {
-            function() return "\u{f085} " .. table.concat(vim.tbl_map(function(c) return c.name end, vim.lsp.get_clients({ bufnr = 0 })), " ") end,
-            cond = function() return #vim.lsp.get_clients({ bufnr = 0 }) > 0 end,
+            function()
+              return "\u{f085} "
+                .. table.concat(
+                  vim.tbl_map(function(c)
+                    return c.name
+                  end, vim.lsp.get_clients({ bufnr = 0 })),
+                  " "
+                )
+            end,
+            cond = function()
+              return #vim.lsp.get_clients({ bufnr = 0 }) > 0
+            end,
           },
           "filetype",
         },

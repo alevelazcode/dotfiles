@@ -9,7 +9,9 @@ local cache = {} ---@type table<string, string|false>
 ---@return string?     install dir, or nil (with a warning) when the tool is missing
 function M.where(tool)
   if cache[tool] == nil then
-    local ok, res = pcall(function() return vim.system({ "mise", "where", tool }, { text = true }):wait() end)
+    local ok, res = pcall(function()
+      return vim.system({ "mise", "where", tool }, { text = true }):wait()
+    end)
     local dir = ok and res.code == 0 and vim.trim(res.stdout) or ""
     cache[tool] = dir ~= "" and dir or false
     if not cache[tool] then

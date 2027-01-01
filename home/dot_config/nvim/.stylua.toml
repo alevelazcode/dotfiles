@@ -1,0 +1,7 @@
+# Lua style for this config; conform runs stylua with it on save (langs/lua.lua)
+column_width = 120
+line_endings = "Unix"
+indent_type = "Spaces"
+indent_width = 2
+quote_style = "AutoPreferDouble"
+call_parentheses = "Always"

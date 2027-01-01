@@ -13,10 +13,38 @@ return {
     event = "VeryLazy",
     opts = { modes = { search = { enabled = false } } },
     keys = {
-      { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
-      { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash treesitter" },
-      { "r", mode = "o", function() require("flash").remote() end, desc = "Remote flash" },
-      { "R", mode = { "o", "x" }, function() require("flash").treesitter_search() end, desc = "Treesitter search" },
+      {
+        "s",
+        mode = { "n", "x", "o" },
+        function()
+          require("flash").jump()
+        end,
+        desc = "Flash",
+      },
+      {
+        "S",
+        mode = { "n", "x", "o" },
+        function()
+          require("flash").treesitter()
+        end,
+        desc = "Flash treesitter",
+      },
+      {
+        "r",
+        mode = "o",
+        function()
+          require("flash").remote()
+        end,
+        desc = "Remote flash",
+      },
+      {
+        "R",
+        mode = { "o", "x" },
+        function()
+          require("flash").treesitter_search()
+        end,
+        desc = "Treesitter search",
+      },
     },
   },
 
@@ -48,8 +76,13 @@ return {
     keys = { { "gs", mode = { "n", "x" } } },
     opts = {
       mappings = {
-        add = "gsa", delete = "gsd", find = "gsf", find_left = "gsF",
-        highlight = "gsh", replace = "gsr", update_n_lines = "gsn",
+        add = "gsa",
+        delete = "gsd",
+        find = "gsf",
+        find_left = "gsF",
+        highlight = "gsh",
+        replace = "gsr",
+        update_n_lines = "gsn",
       },
     },
   },
@@ -61,7 +94,9 @@ return {
     "saghen/blink.pairs",
     version = "*",
     dependencies = { "saghen/blink.lib" },
-    build = function() require("blink.pairs").download():pwait(60000) end,
+    build = function()
+      require("blink.pairs").download():pwait(60000)
+    end,
     event = { "InsertEnter", "BufReadPost" },
     opts = {},
   },
@@ -101,9 +136,27 @@ return {
     event = { "BufReadPost", "BufNewFile" },
     opts = {},
     keys = {
-      { "]t", function() require("todo-comments").jump_next() end, desc = "Next TODO" },
-      { "[t", function() require("todo-comments").jump_prev() end, desc = "Previous TODO" },
-      { "<leader>sT", function() Snacks.picker.todo_comments() end, desc = "TODOs" },
+      {
+        "]t",
+        function()
+          require("todo-comments").jump_next()
+        end,
+        desc = "Next TODO",
+      },
+      {
+        "[t",
+        function()
+          require("todo-comments").jump_prev()
+        end,
+        desc = "Previous TODO",
+      },
+      {
+        "<leader>sT",
+        function()
+          Snacks.picker.todo_comments()
+        end,
+        desc = "TODOs",
+      },
     },
   },
 
@@ -113,7 +166,14 @@ return {
     cmd = "GrugFar",
     opts = {},
     keys = {
-      { "<leader>sR", function() require("grug-far").open() end, mode = { "n", "x" }, desc = "Search & replace" },
+      {
+        "<leader>sR",
+        function()
+          require("grug-far").open()
+        end,
+        mode = { "n", "x" },
+        desc = "Search & replace",
+      },
     },
   },
 
@@ -149,8 +209,20 @@ return {
     event = "BufReadPre",
     opts = {},
     keys = {
-      { "<leader>qs", function() require("persistence").load() end, desc = "Restore session" },
-      { "<leader>ql", function() require("persistence").load({ last = true }) end, desc = "Restore last session" },
+      {
+        "<leader>qs",
+        function()
+          require("persistence").load()
+        end,
+        desc = "Restore session",
+      },
+      {
+        "<leader>ql",
+        function()
+          require("persistence").load({ last = true })
+        end,
+        desc = "Restore last session",
+      },
     },
   },
 }

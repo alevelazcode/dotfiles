@@ -18,7 +18,7 @@ return {
         list = { selection = { preselect = false, auto_insert = false } },
         menu = { border = "rounded", draw = { treesitter = { "lsp" } } },
         documentation = { auto_show = true, auto_show_delay_ms = 200, window = { border = "rounded" } },
-        ghost_text = { enabled = true },  -- preview of the selected item
+        ghost_text = { enabled = true }, -- preview of the selected item
       },
       signature = { enabled = true, window = { border = "rounded" } },
       sources = {

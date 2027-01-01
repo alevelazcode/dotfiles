@@ -32,8 +32,20 @@ return {
     end
     local configs = {
       { type = "pwa-node", request = "launch", name = "Launch file", program = "${file}", cwd = "${workspaceFolder}" },
-      { type = "pwa-node", request = "attach", name = "Attach to process", processId = require("dap.utils").pick_process, cwd = "${workspaceFolder}" },
-      { type = "pwa-chrome", request = "launch", name = "Launch Chrome (localhost:3000)", url = "http://localhost:3000", webRoot = "${workspaceFolder}" },
+      {
+        type = "pwa-node",
+        request = "attach",
+        name = "Attach to process",
+        processId = require("dap.utils").pick_process,
+        cwd = "${workspaceFolder}",
+      },
+      {
+        type = "pwa-chrome",
+        request = "launch",
+        name = "Launch Chrome (localhost:3000)",
+        url = "http://localhost:3000",
+        webRoot = "${workspaceFolder}",
+      },
     }
     for _, ft in ipairs({ "javascript", "typescript", "javascriptreact", "typescriptreact" }) do
       dap.configurations[ft] = configs

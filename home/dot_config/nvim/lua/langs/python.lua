@@ -13,10 +13,21 @@ return {
     dap.configurations.python = {
       { type = "python", request = "launch", name = "Launch file", program = "${file}", pythonPath = python },
       {
-        type = "python", request = "launch", name = "FastAPI (uvicorn app.main:app)",
-        module = "uvicorn", args = { "app.main:app", "--reload" }, pythonPath = python,
+        type = "python",
+        request = "launch",
+        name = "FastAPI (uvicorn app.main:app)",
+        module = "uvicorn",
+        args = { "app.main:app", "--reload" },
+        pythonPath = python,
       },
-      { type = "python", request = "launch", name = "pytest current file", module = "pytest", args = { "${file}" }, pythonPath = python },
+      {
+        type = "python",
+        request = "launch",
+        name = "pytest current file",
+        module = "pytest",
+        args = { "${file}" },
+        pythonPath = python,
+      },
     }
   end,
 }

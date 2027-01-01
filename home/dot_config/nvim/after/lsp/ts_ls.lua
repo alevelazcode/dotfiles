@@ -18,7 +18,11 @@ return {
     local vue = tools.where("npm:@vue/language-server")
     if vue then
       params.initializationOptions.plugins = {
-        { name = "@vue/typescript-plugin", location = vue .. "/node_modules/@vue/language-server", languages = { "vue" } },
+        {
+          name = "@vue/typescript-plugin",
+          location = vue .. "/node_modules/@vue/language-server",
+          languages = { "vue" },
+        },
       }
     end
   end,

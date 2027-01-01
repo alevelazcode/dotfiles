@@ -6,7 +6,9 @@ local autocmd = vim.api.nvim_create_autocmd
 -- Flash yanked text
 autocmd("TextYankPost", {
   group = augroup("yank_highlight"),
-  callback = function() vim.hl.hl_op() end,
+  callback = function()
+    vim.hl.hl_op()
+  end,
 })
 
 -- Reload files changed outside Neovim (e.g. by Claude Code / Codex)
@@ -22,7 +24,9 @@ autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 -- Keep splits equal when the terminal is resized
 autocmd("VimResized", {
   group = augroup("resize_splits"),
-  callback = function() vim.cmd("tabdo wincmd =") end,
+  callback = function()
+    vim.cmd("tabdo wincmd =")
+  end,
 })
 
 -- Restore the last cursor position
@@ -39,7 +43,7 @@ autocmd("BufReadPost", {
 -- Close helper windows with q
 autocmd("FileType", {
   group = augroup("close_with_q"),
-  pattern = { "help", "man", "qf", "checkhealth","grug-far", "dap-view", "neotest-output", "neotest-summary" },
+  pattern = { "help", "man", "qf", "checkhealth", "grug-far", "dap-view", "neotest-output", "neotest-summary" },
   callback = function(ev)
     vim.bo[ev.buf].buflisted = false
     vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = ev.buf, silent = true, desc = "Close" })

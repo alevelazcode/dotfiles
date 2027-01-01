@@ -4,10 +4,9 @@ local M = {}
 local closed = {} ---@type string[] stack of recently closed file paths
 
 local function listed()
-  return vim.tbl_map(
-    function(b) return b.bufnr end,
-    vim.fn.getbufinfo({ buflisted = 1 })
-  )
+  return vim.tbl_map(function(b)
+    return b.bufnr
+  end, vim.fn.getbufinfo({ buflisted = 1 }))
 end
 
 local function delete(buf)
@@ -37,9 +36,21 @@ local function close_where(pred)
   end
 end
 
-function M.close_left() close_where(function(i, idx) return i < idx end) end
-function M.close_right() close_where(function(i, idx) return i > idx end) end
-function M.close_others() close_where(function(_, _, buf) return buf ~= vim.api.nvim_get_current_buf() end) end
+function M.close_left()
+  close_where(function(i, idx)
+    return i < idx
+  end)
+end
+function M.close_right()
+  close_where(function(i, idx)
+    return i > idx
+  end)
+end
+function M.close_others()
+  close_where(function(_, _, buf)
+    return buf ~= vim.api.nvim_get_current_buf()
+  end)
+end
 
 function M.close()
   delete(vim.api.nvim_get_current_buf())

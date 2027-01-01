@@ -1,7 +1,9 @@
 -- snacks.nvim: picker, explorer (right dock like Zed), dashboard, terminal, lazygit,
 -- notifications, indent guides, statuscolumn, toggles. One plugin instead of ~10.
 local function pick(source, opts)
-  return function() Snacks.picker[source](opts) end
+  return function()
+    Snacks.picker[source](opts)
+  end
 end
 
 return {
@@ -68,13 +70,45 @@ return {
     keys = {
       -- Zed: space f / space e / space r / space t / space c / space q
       { "<leader>f", pick("smart"), desc = "Find file" },
-      { "<leader>e", function() Snacks.explorer() end, desc = "Explorer" },
+      {
+        "<leader>e",
+        function()
+          Snacks.explorer()
+        end,
+        desc = "Explorer",
+      },
       { "<leader>r", pick("commands"), desc = "Command palette" },
-      { "<leader>t", function() Snacks.terminal() end, desc = "Terminal" },
+      {
+        "<leader>t",
+        function()
+          Snacks.terminal()
+        end,
+        desc = "Terminal",
+      },
       -- From inside the terminal (<leader> would be typed text there); WT sends <C-/> as <C-_>
-      { "<C-/>", function() Snacks.terminal() end, mode = { "n", "t" }, desc = "Toggle terminal" },
-      { "<C-_>", function() Snacks.terminal() end, mode = { "n", "t" }, desc = "which_key_ignore" },
-      { "<leader>c", function() require("util.buffers").close() end, desc = "Close buffer" },
+      {
+        "<C-/>",
+        function()
+          Snacks.terminal()
+        end,
+        mode = { "n", "t" },
+        desc = "Toggle terminal",
+      },
+      {
+        "<C-_>",
+        function()
+          Snacks.terminal()
+        end,
+        mode = { "n", "t" },
+        desc = "which_key_ignore",
+      },
+      {
+        "<leader>c",
+        function()
+          require("util.buffers").close()
+        end,
+        desc = "Close buffer",
+      },
       { "<leader><space>", pick("buffers"), desc = "Buffers" },
       { "<leader>op", pick("projects"), desc = "Open recent project" },
       -- Search
@@ -84,20 +118,59 @@ return {
       { "<leader>sh", pick("help"), desc = "Help" },
       { "<leader>sk", pick("keymaps"), desc = "Keymaps" },
       { "<leader>sd", pick("diagnostics"), desc = "Diagnostics" },
-      { "<leader>sn", function() Snacks.notifier.show_history() end, desc = "Notifications" },
+      {
+        "<leader>sn",
+        function()
+          Snacks.notifier.show_history()
+        end,
+        desc = "Notifications",
+      },
       { "<leader>sr", pick("resume"), desc = "Resume last search" },
       { "<leader>sy", pick("registers"), desc = "Registers" },
       -- Git
-      { "<leader>gg", function() Snacks.lazygit() end, desc = "Git panel (lazygit)" },
+      {
+        "<leader>gg",
+        function()
+          Snacks.lazygit()
+        end,
+        desc = "Git panel (lazygit)",
+      },
       { "<leader>gb", pick("git_branches"), desc = "Branches" },
       { "<leader>gl", pick("git_log"), desc = "Log" },
       { "<leader>gf", pick("git_log_file"), desc = "File history" },
       { "<leader>gs", pick("git_status"), desc = "Status" },
-      { "<leader>go", function() Snacks.gitbrowse() end, mode = { "n", "x" }, desc = "Open in browser" },
+      {
+        "<leader>go",
+        function()
+          Snacks.gitbrowse()
+        end,
+        mode = { "n", "x" },
+        desc = "Open in browser",
+      },
       -- References under cursor (snacks.words)
-      { "]]", function() Snacks.words.jump(vim.v.count1) end, mode = { "n", "t" }, desc = "Next reference" },
-      { "[[", function() Snacks.words.jump(-vim.v.count1) end, mode = { "n", "t" }, desc = "Previous reference" },
-      { "<leader>z", function() Snacks.zen() end, desc = "Zen mode" },
+      {
+        "]]",
+        function()
+          Snacks.words.jump(vim.v.count1)
+        end,
+        mode = { "n", "t" },
+        desc = "Next reference",
+      },
+      {
+        "[[",
+        function()
+          Snacks.words.jump(-vim.v.count1)
+        end,
+        mode = { "n", "t" },
+        desc = "Previous reference",
+      },
+      {
+        "<leader>z",
+        function()
+          Snacks.zen()
+        end,
+        desc = "Zen mode",
+      },
     },
     config = function(_, opts)
       require("snacks").setup(opts)
@@ -112,8 +185,12 @@ return {
       Snacks.toggle.treesitter():map("<leader>uT")
       Snacks.toggle({
         name = "Format on save",
-        get = function() return vim.g.autoformat end,
-        set = function(state) vim.g.autoformat = state end,
+        get = function()
+          return vim.g.autoformat
+        end,
+        set = function(state)
+          vim.g.autoformat = state
+        end,
       }):map("<leader>uf")
     end,
   },

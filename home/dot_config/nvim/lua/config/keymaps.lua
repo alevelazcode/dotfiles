@@ -20,7 +20,9 @@ map("n", "<leader>vs", "<cmd>vsplit<cr>", { desc = "Split right" })
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
 map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })
 for i = 1, 8 do
-  map("n", "<leader>" .. i, function() buffers.go_to(i) end, { desc = "Buffer " .. i })
+  map("n", "<leader>" .. i, function()
+    buffers.go_to(i)
+  end, { desc = "Buffer " .. i })
 end
 map("n", "<leader>bh", buffers.close_left, { desc = "Close buffers to the left" })
 map("n", "<leader>bl", buffers.close_right, { desc = "Close buffers to the right" })
@@ -30,8 +32,18 @@ map("n", "<leader>ba", buffers.reopen, { desc = "Reopen closed buffer" })
 -- Moving lines (Zed: alt-j/k in normal, shift-j/k in visual)
 map("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move line down" })
 map("n", "<A-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move line up" })
-map("x", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move selection down", silent = true })
-map("x", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move selection up", silent = true })
+map(
+  "x",
+  "<A-j>",
+  ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv",
+  { desc = "Move selection down", silent = true }
+)
+map(
+  "x",
+  "<A-k>",
+  ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv",
+  { desc = "Move selection up", silent = true }
+)
 map("x", "J", ":move '>+1<cr>gv=gv", { desc = "Move selection down", silent = true })
 map("x", "K", ":move '<-2<cr>gv=gv", { desc = "Move selection up", silent = true })
 
@@ -66,12 +78,18 @@ map("n", "<leader>yp", function()
 end, { desc = "Copy file path" })
 
 -- Diagnostics (]d [d are built in)
-map("n", "<leader>lj", function() vim.diagnostic.jump({ count = 1, float = true }) end, { desc = "Next diagnostic" })
-map("n", "<leader>lk", function() vim.diagnostic.jump({ count = -1, float = true }) end, { desc = "Previous diagnostic" })
+map("n", "<leader>lj", function()
+  vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Next diagnostic" })
+map("n", "<leader>lk", function()
+  vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Previous diagnostic" })
 map("n", "<leader>le", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
 -- AI commit message from the staged diff (Zed: space g m)
-map("n", "<leader>gm", function() require("util.ai").commit_message() end, { desc = "AI commit message" })
+map("n", "<leader>gm", function()
+  require("util.ai").commit_message()
+end, { desc = "AI commit message" })
 
 -- Built-in plugins loaded on demand
 map("n", "<leader>su", function()

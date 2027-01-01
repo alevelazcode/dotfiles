@@ -2,7 +2,7 @@
 -- the desktop's "Mako" palette (deep green neutrals, mint accents) and transparent,
 -- so the terminal's own background/acrylic shows through, as before.
 local mako = {
-  bg = "#06120D",        -- terminal background (Windows Terminal / Ghostty scheme)
+  bg = "#06120D", -- terminal background (Windows Terminal / Ghostty scheme)
   selection = "#134A30",
   cursorline = "#0C1E16",
 }
@@ -14,7 +14,7 @@ return {
     priority = 1000,
     opts = {
       transparent = { bg = true, float = true },
-      bright_border = true,          -- floats have no bg: the border carries the edge
+      bright_border = true, -- floats have no bg: the border carries the edge
       reduced_blue = true,
       italic_comments = true,
       cursorline = { bold_number = true },
@@ -22,9 +22,9 @@ return {
         -- Neutrals: Nord's blue-grey ramp -> Mako's green-black ramp
         p.black0, p.black1, p.black2 = "#08160F", "#0C1C15", "#10231A"
         p.gray0, p.gray1, p.gray2, p.gray3 = mako.bg, "#163024", "#1D3B2D", "#28503D"
-        p.gray4 = "#5E8270"            -- comments: readable, still recessive (moss)
+        p.gray4 = "#5E8270" -- comments: readable, still recessive (moss)
         p.gray5 = "#7FA595"
-        p.white0 = "#CFE9DA"           -- default fg (nordic derives it before on_palette)
+        p.white0 = "#CFE9DA" -- default fg (nordic derives it before on_palette)
         p.white1, p.white2, p.white3 = "#D4F7E2", "#E2FAEC", "#EEFDF4"
         -- Accents: mint/teal instead of Nord frost; softened Mako neons for long reading
         p.green = { base = "#7EDFA6", bright = "#9BE9BB", dim = "#62D18F" }
@@ -50,7 +50,7 @@ return {
       end,
       on_highlight = function(hl, c)
         hl.LineNr = { fg = c.gray3 }
-        hl.CursorLineNr = { fg = "#3DFF8F", bold = true }   -- Mako glow on the current line
+        hl.CursorLineNr = { fg = "#3DFF8F", bold = true } -- Mako glow on the current line
         hl.WinSeparator = { fg = c.gray2 }
         hl.FloatBorder = { fg = c.gray5 }
         -- menus stay opaque: a transparent completion popup over code is hard to read
@@ -69,7 +69,7 @@ return {
     },
     config = function(_, opts)
       require("nordic").setup(opts)
-      vim.cmd.colorscheme("nordic")   -- fires ColorScheme (lualine, plugins re-link)
+      vim.cmd.colorscheme("nordic") -- fires ColorScheme (lualine, plugins re-link)
     end,
   },
 }

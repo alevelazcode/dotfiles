@@ -3,7 +3,9 @@
 -- lazygit (<leader>gg, plugins/snacks.lua).
 local function gs(method, ...)
   local args = { ... }
-  return function() require("gitsigns")[method](unpack(args)) end
+  return function()
+    require("gitsigns")[method](unpack(args))
+  end
 end
 
 return {
@@ -12,8 +14,12 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     opts = {
       signs = {
-        add = { text = "▎" }, change = { text = "▎" }, delete = { text = "▁" },
-        topdelete = { text = "▔" }, changedelete = { text = "▎" }, untracked = { text = "▎" },
+        add = { text = "▎" },
+        change = { text = "▎" },
+        delete = { text = "▁" },
+        topdelete = { text = "▔" },
+        changedelete = { text = "▎" },
+        untracked = { text = "▎" },
       },
       current_line_blame = true,
       current_line_blame_opts = { delay = 300, virt_text_pos = "eol" },

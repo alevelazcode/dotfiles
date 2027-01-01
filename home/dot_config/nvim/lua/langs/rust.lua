@@ -12,7 +12,10 @@ return {
     }
     dap.configurations.rust = {
       {
-        type = "codelldb", request = "launch", name = "Launch", cwd = "${workspaceFolder}",
+        type = "codelldb",
+        request = "launch",
+        name = "Launch",
+        cwd = "${workspaceFolder}",
         program = function()
           return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/target/debug/", "file")
         end,

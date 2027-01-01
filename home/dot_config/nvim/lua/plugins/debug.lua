@@ -2,7 +2,9 @@
 -- (`dap` field); adapter binaries are mise tools (mise/conf.d/editor.toml).
 local function dap(method, ...)
   local args = { ... }
-  return function() require("dap")[method](unpack(args)) end
+  return function()
+    require("dap")[method](unpack(args))
+  end
 end
 
 return {
@@ -15,8 +17,11 @@ return {
     config = function()
       local d = require("dap")
       local signs = {
-        DapBreakpoint = "●", DapBreakpointCondition = "◆", DapLogPoint = "◉",
-        DapStopped = "▶", DapBreakpointRejected = "○",
+        DapBreakpoint = "●",
+        DapBreakpointCondition = "◆",
+        DapLogPoint = "◉",
+        DapStopped = "▶",
+        DapBreakpointRejected = "○",
       }
       for name, text in pairs(signs) do
         vim.fn.sign_define(name, { text = text, texthl = name == "DapStopped" and "DiagnosticOk" or "DiagnosticError" })
@@ -25,7 +30,13 @@ return {
     end,
     keys = {
       { "<leader>db", dap("toggle_breakpoint"), desc = "Toggle breakpoint" },
-      { "<leader>dB", function() require("dap").set_breakpoint(vim.fn.input("Condition: ")) end, desc = "Conditional breakpoint" },
+      {
+        "<leader>dB",
+        function()
+          require("dap").set_breakpoint(vim.fn.input("Condition: "))
+        end,
+        desc = "Conditional breakpoint",
+      },
       { "<leader>dc", dap("continue"), desc = "Continue / start" },
       { "<leader>di", dap("step_into"), desc = "Step into" },
       { "<leader>do", dap("step_over"), desc = "Step over" },

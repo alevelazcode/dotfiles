@@ -6,18 +6,38 @@ return {
   {
     "folke/sidekick.nvim",
     event = "VeryLazy",
-    opts = { nes = { enabled = false } },   -- NES needs a Copilot subscription
+    opts = { nes = { enabled = false } }, -- NES needs a Copilot subscription
     keys = {
-      { "<leader>ax", function() require("sidekick.cli").toggle({ name = "codex", focus = true }) end, desc = "Codex" },
-      { "<leader>ap", function() require("sidekick.cli").prompt() end, mode = { "n", "x" }, desc = "Prompt library" },
+      {
+        "<leader>ax",
+        function()
+          require("sidekick.cli").toggle({ name = "codex", focus = true })
+        end,
+        desc = "Codex",
+      },
+      {
+        "<leader>ap",
+        function()
+          require("sidekick.cli").prompt()
+        end,
+        mode = { "n", "x" },
+        desc = "Prompt library",
+      },
     },
   },
 
   {
     "coder/claudecode.nvim",
     cmd = {
-      "ClaudeCode", "ClaudeCodeFocus", "ClaudeCodeSelectModel", "ClaudeCodeAdd", "ClaudeCodeSend",
-      "ClaudeCodeTreeAdd", "ClaudeCodeStatus", "ClaudeCodeDiffAccept", "ClaudeCodeDiffDeny",
+      "ClaudeCode",
+      "ClaudeCodeFocus",
+      "ClaudeCodeSelectModel",
+      "ClaudeCodeAdd",
+      "ClaudeCodeSend",
+      "ClaudeCodeTreeAdd",
+      "ClaudeCodeStatus",
+      "ClaudeCodeDiffAccept",
+      "ClaudeCodeDiffDeny",
     },
     opts = {
       terminal = { provider = "snacks", split_side = "right", split_width_percentage = 0.35 },

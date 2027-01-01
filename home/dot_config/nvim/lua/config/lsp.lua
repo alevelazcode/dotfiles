@@ -25,7 +25,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local function map(mode, lhs, rhs, desc, nowait)
       vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf, desc = desc, nowait = nowait })
     end
-    local pick = function(source) return function() Snacks.picker[source]() end end
+    local pick = function(source)
+      return function()
+        Snacks.picker[source]()
+      end
+    end
 
     -- Navigation (Zed: g d / g shift-d / g i / g r / g t; K hover is built in).
     -- `gr` is nowait so it doesn't stall on the built-in grn/gra/grr prefix
@@ -40,7 +44,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>lS", pick("lsp_symbols"), "Document symbols")
     map("n", "<leader>lr", vim.lsp.buf.rename, "Rename symbol")
     map({ "n", "x" }, "<leader>la", vim.lsp.buf.code_action, "Code action")
-    map("n", "<leader>lR", function() Snacks.rename.rename_file() end, "Rename file")
+    map("n", "<leader>lR", function()
+      Snacks.rename.rename_file()
+    end, "Rename file")
     map("i", "<C-k>", vim.lsp.buf.signature_help, "Signature help")
 
     if client:supports_method("textDocument/inlayHint") then

@@ -6,7 +6,14 @@ return {
     event = "BufWritePre",
     cmd = "ConformInfo",
     keys = {
-      { "<leader>lf", function() require("conform").format({ async = true }) end, mode = { "n", "x" }, desc = "Format" },
+      {
+        "<leader>lf",
+        function()
+          require("conform").format({ async = true })
+        end,
+        mode = { "n", "x" },
+        desc = "Format",
+      },
     },
     init = function()
       vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
