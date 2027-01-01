@@ -65,22 +65,37 @@ irm https://raw.githubusercontent.com/alevelazcode/dotfiles/main/bootstrap.ps1 |
 ## Layout
 
 ```
-home/
-├── .chezmoi.toml.tmpl        per-machine data (prompts once)
-├── .chezmoiignore            per-OS targets
-├── .chezmoidata/packages.yaml
-├── .chezmoiexternal.toml.tmpl   antidote
-├── .chezmoiremove            targets no longer managed (deleted on apply)
-├── .chezmoiscripts/          packages → mise → nvim plugins → shell (re-run when their inputs change)
-├── dot_zshenv                XDG + ZDOTDIR only
-├── dot_config/
-│   ├── zsh/                  .zshrc (orchestrator), conf.d/ (one concern each), functions/ (autoloaded)
-│   ├── nvim/  mise/  git/  lazygit/  eza/  fastfetch/  topgrade.toml
-│   ├── ghostty/  yabai/  skhd/                 macOS
-│   └── yasb/  terminal-icons/  oh-my-posh/  openrgb/   Windows
-├── AppData/…/WindowsTerminal/settings.json     Windows
-└── Documents/PowerShell/…profile.ps1           Windows
+.
+├── bootstrap.sh / .ps1       first run: mise → chezmoi → clone → apply
+├── mise.toml                 repo tooling; `mise run lint` = what CI runs
+├── tools/                    repo-only helpers, never deployed (lint.sh, fastfetch logo generator)
+├── .github/workflows/ci.yml  renders every template for macOS/Linux/Windows and lints the result
+└── home/                     chezmoi source (.chezmoiroot): everything below maps to ~
+    ├── .chezmoi.toml.tmpl        per-machine data (prompted once, stays local)
+    ├── .chezmoidata/             what to install: packages.yaml (per OS), clis.yaml (CLI list: brew/mise)
+    ├── .chezmoitemplates/        shared fragments (agents.md → CLAUDE.md + AGENTS.md)
+    ├── .chezmoiexternal.toml.tmpl   antidote
+    ├── .chezmoiignore            per-OS targets      .chezmoiremove   retired targets (deleted on apply)
+    ├── .chezmoiscripts/          one concern each, ordered by number; re-run when their inputs change
+    │   ├── {darwin,linux,windows}/  10 packages · 15 system (window manager / locale+WSL) · 50 Android SDK
+    │   └── (unix)                   20 mise · 25 CLI plugins · 30 nvim plugins · 40 login shell · 60 agent hooks
+    ├── dot_zshenv                XDG + ZDOTDIR only
+    ├── dot_config/
+    │   ├── zsh/                  .zshrc (orchestrator), env.zsh, conf.d/ (one concern each), functions/ (autoloaded)
+    │   ├── nvim/                 config/ (core), plugins/ (by area), langs/ (one per language), util/, after/lsp/
+    │   ├── mise/                 config.toml (runtimes), conf.d/ (editor, platforms, cli ← clis.yaml)
+    │   ├── git/  lazygit/  eza/  fastfetch/  topgrade.toml
+    │   ├── ghostty/  yabai/  skhd/                 macOS (yabai/skhd: one module per concern)
+    │   └── yasb/  terminal-icons/  oh-my-posh/  openrgb/   Windows
+    ├── dot_claude/  dot_codex/   agent instructions (one shared template)
+    ├── dot_local/bin/            WSL wrappers and links to Windows tools
+    ├── AppData/…/WindowsTerminal/settings.json     Windows
+    └── Documents/PowerShell/…profile.ps1           Windows
 ```
+
+Adding things: a package → `.chezmoidata/packages.yaml`; a CLI → `.chezmoidata/clis.yaml`; a runtime or
+language server → `dot_config/mise/`; a shell concern → a new `zsh/conf.d/NN-name.zsh`; a language in
+Neovim → a new `nvim/lua/langs/<lang>.lua`; an app's desktop → `yabai/workspaces.sh`. Run `mise run lint`.
 
 ## Accounts (one-time, per machine)
 

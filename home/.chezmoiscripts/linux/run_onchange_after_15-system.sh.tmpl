@@ -1,0 +1,16 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# System settings the shell and WSL depend on (re-runs when this file changes).
+set -euo pipefail
+
+# LANG=en_US.UTF-8 (zsh/env.zsh) needs the locale; minimal images only ship C.UTF-8
+grep -qx 'en_US.utf8' < <(locale -a 2>/dev/null) || sudo locale-gen en_US.UTF-8
+{{ if .isWSL }}
+# WSL: systemd (Docker Desktop integration, avahi) and the default user
+wsl_conf=$'[boot]\nsystemd=true\n\n[user]\ndefault={{ .chezmoi.username }}'
+if [ "$(cat /etc/wsl.conf 2>/dev/null)" != "$wsl_conf" ]; then
+  printf '%s\n' "$wsl_conf" | sudo tee /etc/wsl.conf >/dev/null
+fi
+systemctl is-enabled --quiet avahi-daemon || sudo systemctl enable --now avahi-daemon
+{{- end }}
+{{ end -}}

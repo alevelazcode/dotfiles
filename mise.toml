@@ -1,0 +1,11 @@
+# Tooling to work on this repo (the machines' toolchain is home/dot_config/mise).
+#   mise run lint    everything CI checks (.github/workflows/ci.yml)
+
+[tools]
+chezmoi = "latest"
+shellcheck = "latest"
+stylua = "latest"
+
+[tasks.lint]
+description = "Render every template for macOS, Linux and Windows, then lint and parse the results"
+run = "tools/lint.sh"

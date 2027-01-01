@@ -1,0 +1,12 @@
+{{ if ne .chezmoi.os "windows" -}}
+#!/bin/bash
+# Plugins of installed CLIs (re-runs when this file changes). Each one is skipped when its
+# CLI is absent, so a partial install never fails the apply.
+set -euo pipefail
+export PATH="/opt/homebrew/bin:$PATH"   # az: Homebrew cask on macOS, Microsoft's apt repo on WSL
+
+# Azure DevOps commands: az repos / pipelines / boards
+if command -v az >/dev/null; then
+  az extension show --name azure-devops >/dev/null 2>&1 || az extension add --name azure-devops --only-show-errors
+fi
+{{ end -}}

@@ -1,0 +1,18 @@
+# Renders every template for macOS, Linux and Windows and lints the result (tools/lint.sh).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5   # chezmoi, shellcheck, stylua from mise.toml
+      - run: sudo apt-get install -y -qq zsh python3-yaml
+      - run: mise run lint

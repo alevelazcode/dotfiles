@@ -1,7 +1,10 @@
 {{ if ne .chezmoi.os "windows" -}}
 #!/bin/bash
-# mise toolchain: re-runs when any of its files (or the clis.yaml list) changes.
-# hash: {{ list (include "dot_config/mise/config.toml") (include "dot_config/mise/conf.d/editor.toml") (include "dot_config/mise/conf.d/platforms.toml") (.clis | toJson) | join "" | sha256sum }}
+# mise toolchain: re-runs when config.toml, any conf.d/*.toml or the clis.yaml list changes
+# (conf.d/cli.toml is rendered from clis.yaml, so the list itself is hashed).
+{{- $inputs := .clis | toJson }}
+{{- range list "config.toml" "conf.d/*.toml" }}{{ range glob (joinPath $.chezmoi.sourceDir "dot_config/mise" .) }}{{ $inputs = print $inputs (include .) }}{{ end }}{{ end }}
+# hash: {{ $inputs | sha256sum }}
 set -euo pipefail
 
 export PATH="$HOME/.local/bin:$PATH"

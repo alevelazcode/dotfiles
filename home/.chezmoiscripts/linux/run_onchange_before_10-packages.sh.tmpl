@@ -36,7 +36,7 @@ add_repo {{ .name | quote }} {{ .key | quote }} {{ .uri | quote }}{{ if hasKey .
 
 missing=()
 for pkg in "${wanted[@]}"; do
-  dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed' || missing+=("$pkg")
+  [ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null)" = "install ok installed" ] || missing+=("$pkg")
 done
 if ((${#missing[@]})) || ((refresh)); then
   sudo apt-get update -qq
@@ -44,21 +44,4 @@ fi
 if ((${#missing[@]})); then
   sudo apt-get install -y -qq "${missing[@]}"
 fi
-
-# Azure DevOps commands (az repos/pipelines/boards) for the Azure DevOps projects
-if command -v az >/dev/null; then
-  az extension show --name azure-devops >/dev/null 2>&1 || az extension add --name azure-devops --only-show-errors
-fi
-
-# LANG=en_US.UTF-8 (zsh/env.zsh) needs the locale; minimal images only ship C.UTF-8
-locale -a 2>/dev/null | grep -qx 'en_US.utf8' || sudo locale-gen en_US.UTF-8
-
-{{ if .isWSL -}}
-# WSL: systemd (Docker Desktop integration, avahi) and the default user
-wsl_conf=$'[boot]\nsystemd=true\n\n[user]\ndefault={{ .chezmoi.username }}'
-if [ "$(cat /etc/wsl.conf 2>/dev/null)" != "$wsl_conf" ]; then
-  printf '%s\n' "$wsl_conf" | sudo tee /etc/wsl.conf >/dev/null
-fi
-systemctl is-enabled --quiet avahi-daemon || sudo systemctl enable --now avahi-daemon
-{{- end }}
 {{ end -}}

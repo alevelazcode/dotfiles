@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# lint.sh — render every chezmoi template for each OS and check the results.
+#   shell  shellcheck (rendered scripts + plain shell files)   lua    stylua --check
+#   zsh    zsh -n                                               data   YAML / TOML / JSON parse
+#   ps1    PowerShell parser (when pwsh is available)
+# Uses placeholder data and an empty config, so it never reads this machine's chezmoi.toml.
+set -euo pipefail
+
+repo=$(cd "$(dirname "$0")/.." && pwd)
+src="$repo/home"
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+: >"$out/chezmoi.toml"
+failures=0
+
+fail() { printf '  FAIL %s\n' "$*"; failures=$((failures + 1)); }
+section() { printf '\n== %s\n' "$1"; }
+
+data() { # os isWSL
+  printf '{"chezmoi":{"os":"%s"},"isWSL":%s,"android":true,"windowsUser":"user",' "$1" "$2"
+  printf '"emailPersonal":"me@example.com","emailBabio":"me@example.com","emailEmergencias":"me@example.com"}'
+}
+
+section "render templates"
+while IFS= read -r tmpl; do
+  rel=${tmpl#"$src"/}
+  for target in darwin:false linux:true windows:false; do
+    os=${target%%:*}
+    dest="$out/$os/${rel%.tmpl}"
+    mkdir -p "$(dirname "$dest")"
+    chezmoi --config "$out/chezmoi.toml" --source "$repo" execute-template \
+      --override-data "$(data "$os" "${target##*:}")" <"$tmpl" >"$dest" 2>"$dest.err" ||
+      fail "$os $rel: $(head -1 "$dest.err")"
+  done
+done < <(find "$src" -name '*.tmpl' ! -name '.chezmoi.toml.tmpl' -type f)
+echo "  rendered $(find "$out"/{darwin,linux,windows} -type f ! -name '*.err' | wc -l | tr -d ' ') files"
+
+section "shell (shellcheck)"
+shells=("$repo/bootstrap.sh" "$src"/dot_config/yabai/*.sh "$src"/dot_config/yabai/executable_*)
+while IFS= read -r f; do
+  head -1 "$f" | grep -qE '^#!(/bin/(ba)?sh|/usr/bin/env (ba)?sh)' && shells+=("$f")
+done < <(find "$out"/{darwin,linux} -type f ! -name '*.err' -size +0)
+shellcheck -S warning "${shells[@]}" || fail "shellcheck"
+echo "  ${#shells[@]} files"
+
+section "lua (stylua)"
+stylua --check "$src/dot_config/nvim" >/dev/null || fail "stylua (run: stylua home/dot_config/nvim)"
+
+section "zsh (syntax)"
+zsh_files=("$src"/dot_zshenv "$src"/dot_config/zsh/{dot_zshrc,dot_zprofile,env.zsh} "$src"/dot_config/zsh/conf.d/*.zsh
+  "$src"/dot_config/zsh/functions/* "$out"/linux/dot_config/zsh/conf.d/*.zsh)
+for f in "${zsh_files[@]}"; do zsh -n "$f" || fail "zsh $f"; done
+echo "  ${#zsh_files[@]} files"
+
+section "data (YAML / TOML / JSON)"
+python3 - "$src" "$out" <<'PY' || fail "data files"
+import json, pathlib, sys, tomllib
+import yaml
+src, out = map(pathlib.Path, sys.argv[1:])
+rendered = [p for p in out.rglob("*") if p.is_file() and p.suffix in {".yaml", ".yml", ".toml", ".json"}]
+files = [p for p in src.rglob("*") if p.is_file() and p.suffix in {".yaml", ".yml", ".toml", ".json"}] + rendered
+loaders = {".yaml": yaml.safe_load, ".yml": yaml.safe_load, ".toml": lambda t: tomllib.loads(t), ".json": json.loads}
+bad = 0
+for p in files:
+    try:
+        loaders[p.suffix](p.read_text())
+    except Exception as e:  # report every broken file, not just the first
+        bad += 1
+        print(f"  FAIL {p}: {e}".splitlines()[0])
+print(f"  {len(files)} files")
+sys.exit(1 if bad else 0)
+PY
+
+if command -v pwsh >/dev/null; then
+  section "powershell (parser)"
+  ps1=("$src"/Documents/PowerShell/*.ps1 "$repo/bootstrap.ps1")
+  while IFS= read -r f; do ps1+=("$f"); done < <(find "$out/windows" -name '*.ps1' -size +0)
+  for f in "${ps1[@]}"; do
+    pwsh -NoProfile -Command '$e=$null; [void][System.Management.Automation.Language.Parser]::ParseFile($args[0],[ref]$null,[ref]$e); if ($e) { $e | % { $_.ToString() }; exit 1 }' "$f" || fail "ps1 $f"
+  done
+  echo "  ${#ps1[@]} files"
+fi
+
+printf '\n%s\n' "$([ "$failures" -eq 0 ] && echo "lint: all checks passed" || echo "lint: $failures failure(s)")"
+exit $((failures > 0))

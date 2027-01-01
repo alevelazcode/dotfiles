@@ -1,6 +1,7 @@
 {{ if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
-# macOS settings the window-manager setup depends on (re-runs when this file changes).
+# Window manager: the macOS settings yabai/skhd depend on, then their services
+# (re-runs when this file changes; services are idempotent to start).
 set -euo pipefail
 
 # Desktops keep their order (ctrl+N and yabai's labels map to fixed positions), each display
@@ -27,4 +28,10 @@ desktop_hotkey 123 54 22   # 6
 # Apply without logging out
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
 killall Dock 2>/dev/null || true
+
+# yabai runs without the scripting addition (SIP stays on); skhd.zig registers a login item
+yabai --start-service 2>/dev/null || true
+skhd --install-service 2>/dev/null || true
+skhd --start-service 2>/dev/null || true
+brew services start borders 2>/dev/null || true
 {{ end -}}
