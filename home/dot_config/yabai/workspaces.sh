@@ -10,7 +10,7 @@ route() { # route <label> <app>...
   yabai -m rule --add label="route_${space}" app="^($(join "$@"))$" space="^${space}"
 }
 
-route term   "Ghostty"
+route term   "[Gg]hostty"      # Ghostty reports its process name, lowercase
 route web    "Zen" "Safari" "Firefox" "Google Chrome" "Microsoft Edge"
 route code   "Zed" "Code" "Cursor" "Xcode" "Android Studio" "Docker Desktop" \
              "Postman" "Insomnia" "MongoDB Compass" "Sourcetree" "Figma" "Orca"

@@ -110,11 +110,19 @@ def connect(timeout: float = 120) -> OpenRGBClient:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) < 2:
+    cmd, arg = (argv[1:] + [None, None])[:2]
+    if cmd not in ("list", "off", "color", "theme"):
         print(__doc__)
         return 1
-    cmd = argv[1]
-    client = connect()
+    if cmd == "color":
+        try:
+            c = hex2rgb(arg or "")
+        except ValueError:
+            raise SystemExit("usage: rgb color RRGGBB")
+    if cmd == "theme" and arg not in THEMES:
+        raise SystemExit(f"usage: rgb theme {{{'|'.join(THEMES)}}}")
+    # the logon task waits for the service to finish detecting devices; by hand, fail fast
+    client = connect(timeout=120 if cmd == "theme" else 10)
 
     if cmd == "list":
         for i, d in enumerate(client.devices):
@@ -133,12 +141,11 @@ def main(argv: list[str]) -> int:
             paint(d, lambda z, n: [black] * n)
         print(lianli_static(black))
     elif cmd == "color":
-        c = hex2rgb(argv[2])
         for d in client.devices:
             paint(d, lambda z, n: [c] * n)
         print(lianli_static(c))
-    elif cmd == "theme":
-        t = THEMES[argv[2]]
+    else:  # theme
+        t = THEMES[arg]
         main_c, deep, stream = (hex2rgb(t[k]) for k in ("main", "deep", "stream"))
         for d in client.devices:
             kind = d.type.name
@@ -147,9 +154,6 @@ def main(argv: list[str]) -> int:
             else:
                 paint(d, lambda z, n: [main_c] * n)
         print(lianli_static(main_c))
-    else:
-        print(__doc__)
-        return 1
     print("ok")
     return 0
 

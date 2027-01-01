@@ -4,12 +4,12 @@
 # move the pointer to the window that gets focus
 yabai -m config mouse_follows_focus on
 
-# hold ctrl to drag windows
-yabai -m config mouse_modifier ctrl
+# hold alt to drag windows (ctrl+click is macOS' right-click)
+yabai -m config mouse_modifier alt
 
-# ctrl + left-click drag  -> move window
+# alt + left-click drag  -> move window
 yabai -m config mouse_action1 move
-# ctrl + right-click drag -> resize window
+# alt + right-click drag -> resize window
 yabai -m config mouse_action2 resize
 
 # drop a window onto another -> swap them

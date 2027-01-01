@@ -167,35 +167,6 @@
 .wallpapers-widget {
     padding: 0 6px 0 6px;
 }
-.wallpapers-gallery-window {
-    background-color: rgba(85, 42, 240, 0.01);
-    border: 0;
-    margin: 0;
-}
-.wallpapers-gallery-buttons {
-    background-color:rgba(255, 255, 255, 0);
-    color:var(--text);
-    border: none;
-    font-size: 14px;
-    padding: 8px 0;
-    border-radius: 8px;
-    margin:0 8px 8px 8px;
-    width: 600px;
-}
-.wallpapers-gallery-buttons:hover {
-    background-color:rgba(255, 255, 255, 0.1)
-}
-.wallpapers-gallery-image {
-    border: 4px solid transparent;
-    border-radius: 10px;
- 
-}
-.wallpapers-gallery-image:hover {
-    border: 4px solid var(--sapphire);
-}
-.wallpapers-gallery-image.focused {
-    border: 4px solid var(--sapphire);
-}
 
 .update-check-widget {
     padding: 0 0px 0 0px;
@@ -203,8 +174,7 @@
 .update-check-widget .icon {
     font-size: 14px;
 }
-.update-check-widget .widget-container.winget,
-.update-check-widget .widget-container.windows {
+.update-check-widget .widget-container.winget {
     background: var(--maroon);
     margin: 7px 2px 7px 2px;
     border-radius: 9px;

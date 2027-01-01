@@ -1,0 +1,11 @@
+#!/bin/bash
+# JankyBorders: outline on the focused window, Mako palette (same as Ghostty / Windows Terminal).
+# Read when the service starts; the window-manager script restarts it when this file changes.
+options=(
+  style=round
+  width=5.0
+  hidpi=off
+  active_color=0xff3dff8f     # mako
+  inactive_color=0x00000000   # none: only the focused window is outlined
+)
+borders "${options[@]}"

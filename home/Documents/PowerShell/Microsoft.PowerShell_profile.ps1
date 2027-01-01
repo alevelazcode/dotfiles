@@ -1,61 +1,55 @@
 # PowerShell 7 profile
 # Base: https://www.heyuan110.com/posts/ai/2026-09-17-modern-windows-shell-terminal-guide/
 
+# PSReadLine y PSFzf solo en una consola interactiva: con la salida redirigida (pwsh -Command ... | x)
+# fallan -PredictionSource y -PredictionViewStyle.
+$interactive = $Host.Name -eq 'ConsoleHost' -and -not [Console]::IsOutputRedirected
+
 # --- PSReadLine: modo Vim ---
 # Va primero: -EditMode reinicia los atajos, y PSFzf (mas abajo) debe registrarse despues.
 # Esc = modo normal, i/a = insercion. El cursor indica el modo: bloque (normal), linea (insercion).
-Set-PSReadLineOption -EditMode Vi -ViModeIndicator Script -ViModeChangeHandler {
-    param($mode)
-    $cursorShape = if ($mode -eq 'Command') { 1 } else { 5 }
-    Write-Host -NoNewline "`e[$cursorShape q"
-}
+if ($interactive) {
+    Set-PSReadLineOption -EditMode Vi -ViModeIndicator Script -ViModeChangeHandler {
+        param($mode)
+        $cursorShape = if ($mode -eq 'Command') { 1 } else { 5 }
+        Write-Host -NoNewline "`e[$cursorShape q"
+    }
 
-# --- PSReadLine: predicciones (historial + plugin) y autocompletado ---
-Import-Module CompletionPredictor
-Set-PSReadLineOption -PredictionSource HistoryAndPlugin
-Set-PSReadLineOption -PredictionViewStyle ListView
-Set-PSReadLineKeyHandler -Key Tab -Function Complete
-# Colores de PSReadLine con la paleta Mako (misma que Windows Terminal / Oh My Posh).
-# Cada tipo de token lleva un tono distinto para que el resaltado se note al escribir:
-# comandos (cd, git...) en verde mako negrita, parametros cian, cadenas dorado, palabras clave rojo.
-Set-PSReadLineOption -Colors @{
-    Default                = "`e[38;2;232;236;234m"     # blanco neutro: comandos y tokens destacan sobre el texto normal
-    Command                = "`e[1;38;2;61;255;143m"    # mako negrita
-    Parameter              = "`e[38;2;61;245;216m"      # lifestream
-    String                 = "`e[38;2;242;210;122m"     # gold
-    Number                 = "`e[38;2;220;194;255m"     # materia claro
-    Variable               = "`e[38;2;197;155;255m"     # materia
-    Keyword                = "`e[1;38;2;255;163;170m"   # ifrit claro negrita (if, foreach...)
-    Type                   = "`e[38;2;140;255;190m"     # glow
-    Member                 = "`e[38;2;140;250;232m"     # lifestream claro
-    Operator               = "`e[38;2;154;168;161m"     # gris atenuado (| ; = ..), como fish/zsh-syntax-highlighting
-    Comment                = "`e[3;38;2;127;165;149m"   # moss cursiva
-    Emphasis               = "`e[1;38;2;242;210;122m"   # coincidencias de busqueda
-    Error                  = "`e[38;2;255;122;133m"     # ifrit
-    InlinePrediction       = "`e[3;38;2;111;143;127m"   # brightBlack cursiva
-    ListPrediction         = "`e[38;2;61;255;143m"
-    ListPredictionSelected = "`e[48;2;19;74;48m"
-    Selection              = "`e[48;2;19;74;48m"
-}
+    # --- PSReadLine: predicciones (historial + plugin) y autocompletado ---
+    Import-Module CompletionPredictor
+    Set-PSReadLineOption -PredictionSource HistoryAndPlugin
+    Set-PSReadLineOption -PredictionViewStyle ListView
+    Set-PSReadLineKeyHandler -Key Tab -Function Complete
+    # Colores de PSReadLine con la paleta Mako (misma que Windows Terminal / Oh My Posh).
+    # Cada tipo de token lleva un tono distinto para que el resaltado se note al escribir:
+    # comandos (cd, git...) en verde mako negrita, parametros cian, cadenas dorado, palabras clave rojo.
+    Set-PSReadLineOption -Colors @{
+        Default                = "`e[38;2;232;236;234m"     # blanco neutro: comandos y tokens destacan sobre el texto normal
+        Command                = "`e[1;38;2;61;255;143m"    # mako negrita
+        Parameter              = "`e[38;2;61;245;216m"      # lifestream
+        String                 = "`e[38;2;242;210;122m"     # gold
+        Number                 = "`e[38;2;220;194;255m"     # materia claro
+        Variable               = "`e[38;2;197;155;255m"     # materia
+        Keyword                = "`e[1;38;2;255;163;170m"   # ifrit claro negrita (if, foreach...)
+        Type                   = "`e[38;2;140;255;190m"     # glow
+        Member                 = "`e[38;2;140;250;232m"     # lifestream claro
+        Operator               = "`e[38;2;154;168;161m"     # gris atenuado (| ; = ..), como fish/zsh-syntax-highlighting
+        Comment                = "`e[3;38;2;127;165;149m"   # moss cursiva
+        Emphasis               = "`e[1;38;2;242;210;122m"   # coincidencias de busqueda
+        Error                  = "`e[38;2;255;122;133m"     # ifrit
+        InlinePrediction       = "`e[3;38;2;111;143;127m"   # brightBlack cursiva
+        ListPrediction         = "`e[38;2;61;255;143m"
+        ListPredictionSelected = "`e[48;2;19;74;48m"
+        Selection              = "`e[48;2;19;74;48m"
+    }
 
-# --- fzf: Ctrl+T elige archivos, Ctrl+R busca en el historial ---
-$env:FZF_DEFAULT_OPTS = '--color=fg:#D4F7E2,bg:-1,hl:#3DFF8F,fg+:#EEFFF5,bg+:#134A30,hl+:#8CFFBE,' +
-    'info:#7FA595,prompt:#3DFF8F,pointer:#3DFF8F,marker:#C59BFF,spinner:#3DF5D8,header:#7FA595,border:#3E5A4C ' +
-    '--pointer=▶ --marker=◆ --border=rounded'
-Import-Module PSFzf
-Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
-
-# --- Iconos en listados y autocompletado de git ---
-Import-Module Terminal-Icons
-# El tema Mako vive en el repo; en una maquina nueva se registra una vez (Terminal-Icons lo persiste)
-if (-not (Get-TerminalIconsColorTheme).ContainsKey('mako')) {
-    Add-TerminalIconsColorTheme -Path (Join-Path $HOME '.config\terminal-icons\mako.psd1')
+    # --- fzf: Alt+T elige archivos, Ctrl+R busca en el historial (Ctrl+T abre pestana en Windows Terminal) ---
+    $env:FZF_DEFAULT_OPTS = '--color=fg:#D4F7E2,bg:-1,hl:#3DFF8F,fg+:#EEFFF5,bg+:#134A30,hl+:#8CFFBE,' +
+        'info:#7FA595,prompt:#3DFF8F,pointer:#3DFF8F,marker:#C59BFF,spinner:#3DF5D8,header:#7FA595,border:#3E5A4C ' +
+        '--pointer=▶ --marker=◆ --border=rounded'
+    Import-Module PSFzf
+    Set-PsFzfOption -PSReadlineChordProvider 'Alt+t' -PSReadlineChordReverseHistory 'Ctrl+r'
 }
-Set-TerminalIconsTheme -ColorTheme mako
-# Terminal-Icons 0.11 pinta las carpetas normales con el color base del terminal y su tema
-# no permite cambiarlo; se fija aqui el verde brillo #8CFFBE (paleta Mako).
-& (Get-Module Terminal-Icons) { $script:colorSequences['mako'].Types.Directories[''] = "`e[38;2;140;255;190m" }
-Import-Module posh-git
 
 # --- Prompt: va al final porque reemplaza la funcion prompt ---
 $ompConfig = Join-Path $HOME '.config\oh-my-posh\mako.omp.json'
@@ -127,8 +121,8 @@ function mac { ssh mac @args }
 
 # --- fastfetch (tema Mako en ~/.config/fastfetch/config.jsonc) ---
 # Se muestra una vez al abrir una pestana de Windows Terminal, no en shells anidadas ni redirigidas.
-if ($env:WT_SESSION -and -not $env:MAKO_FETCH_SHOWN -and -not [Console]::IsOutputRedirected -and
+if ($env:WT_SESSION -and -not $env:FASTFETCH_SHOWN -and $interactive -and
     (Get-Command fastfetch -CommandType Application -ErrorAction SilentlyContinue)) {
-    $env:MAKO_FETCH_SHOWN = '1'
+    $env:FASTFETCH_SHOWN = '1'
     fastfetch
 }

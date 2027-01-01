@@ -1,12 +1,13 @@
 # skhdrc — entrypoint. Loads binding modules (SRP: orchestration only).
 # Each module owns one concern; edit the module, not this file.
 #
-#   alt   + h/j/k/l     focus window          alt   + n/p     next/prev in a stack
+#   alt   + h/j/k/l     focus window          alt (+shift) + tab   next/prev in a stack
 #   ctrl  + 1..6        switch desktop (macOS Mission Control shortcuts, see yabai/spaces.sh)
-#   hyper + 1..6        move window to desktop and follow (1 term 2 web 3 code 4 chat 5 media 6 office)
+#   hyper + 1..6 / p/n  move window to desktop (or prev/next) and follow (1 term 2 web 3 code 4 chat 5 media 6 office)
 #   hyper + h/j/k/l     swap window           ctrl+alt + h/j/k/l   warp (re-split)
 #   hyper + e/r/x/y     balance / rotate / mirror      hyper + s   toggle bsp <-> stack
-#   hyper + m / t       zoom / float centered          cmd + return   Ghostty
+#   hyper + m / t       zoom / float centered          cmd + return   Ghostty (except apps that use it)
+#   ctrl+alt + q/w/r    stop / start / restart yabai
 # hyper = cmd + alt + ctrl + shift. Commands run through $SHELL (zsh reads ~/.zshenv for PATH).
 
 .load "bindings/focus.skhd"     # focus windows

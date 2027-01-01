@@ -1,5 +1,5 @@
-# eza theme "Mako" (Final Fantasy VII). Same palette as Windows Terminal "Mako", Oh My Posh,
-# fastfetch and Terminal-Icons. EZA_CONFIG_DIR points here (zsh: conf.d/40-tools.zsh, PowerShell: $PROFILE).
+# eza theme "Mako" (Final Fantasy VII). Same palette as Windows Terminal "Mako", Oh My Posh
+# and fastfetch. EZA_CONFIG_DIR points here (zsh: conf.d/40-tools.zsh, PowerShell: $PROFILE).
 # Each kind of entry gets its own hue so folders stand out from files:
 #   folders = bold mako green, code = lifestream cyan, executables = gold,
 #   media = materia violet, archives = ifrit red, build/config = glow, temp/compiled = dim moss.

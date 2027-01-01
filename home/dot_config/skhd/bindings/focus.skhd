@@ -7,6 +7,7 @@ alt - j : yabai -m window --focus south
 alt - k : yabai -m window --focus north
 alt - l : yabai -m window --focus east
 
-# cycle a stack (the chat desktop, or any space toggled to stack with hyper+s); wraps around
-alt - n : yabai -m window --focus stack.next || yabai -m window --focus stack.first
-alt - p : yabai -m window --focus stack.prev || yabai -m window --focus stack.last
+# cycle a stack (the chat desktop, or any space toggled to stack with hyper+s); wraps around.
+# Not alt+n/p: on the ABC layout those type ñ (Option+N dead key) and π.
+alt - tab : yabai -m window --focus stack.next || yabai -m window --focus stack.first
+shift + alt - tab : yabai -m window --focus stack.prev || yabai -m window --focus stack.last

@@ -8,7 +8,7 @@ join() { local IFS='|'; echo "$*"; }
 floating_apps=(
   "System Settings" "System Information" "Activity Monitor" "Calculator" "Archive Utility"
   "App Store" "Software Update" "Installer" "Font Book" "Digital Color Meter" "Screenshot"
-  "Raycast" "1Password" "Password Manager by F-Secure" "Rocket" "Pika" "SF Symbols"
+  "Raycast" "Password Manager by F-Secure" "Rocket" "Pika" "SF Symbols"
   "NordVPN" "Tailscale" "Norton" "CleanMyMac X" "iStat Menus" "Speedtest" "Mouse Jiggler"
   "Elgato Control Center" "Elgato Stream Deck" "Hue Sync" "Wootility" "Clipboard Remote"
   "flipclock" "Dusklight" "Ollama" "Hammerspoon" "skhd"

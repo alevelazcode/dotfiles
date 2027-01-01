@@ -86,7 +86,7 @@ widgets:
       buttons:
         shutdown: ["\uf011", "Shut Down"]
         restart: ["\uead2", "Restart"]
-        signout: ["\udb80\udf43", "Sign out"]
+        signout: ["\U000F0343", "Sign out"]
         hibernate: ["\uf28e", "Hibernate"]
         sleep: ["\u23fe", "Sleep"]
         cancel: ["", "Cancel"]
@@ -123,15 +123,15 @@ widgets:
   ai:
     type: "yasb.custom.CustomWidget"
     options:
-      label: "<span>\udb81\ude74</span>"
-      label_alt: "\udb81\ude74"
+      label: "<span>\U000F0674</span>"
+      label_alt: "\U000F0674"
       class_name: "ai-widget"
       callbacks:
         on_left: "exec cmd.exe /c start https://claude.ai"
   wallpapers:
     type: "yasb.wallpapers.WallpapersWidget"
     options:
-      label: "<span>\udb83\ude09</span>"
+      label: "<span>\U000F0E09</span>"
       image_path: "{{ joinPath .chezmoi.homeDir "Pictures" "Wallpapers" | replace "\\" "\\\\" }}"
       change_automatically: false
       update_interval: 60
