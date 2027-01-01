@@ -41,9 +41,11 @@
 "go:golang.org/x/tools/cmd/goimports" = "latest"
 "aqua:mvdan/gofumpt" = "latest"
 "go:github.com/go-delve/delve/cmd/dlv" = "latest"
+"aqua:golangci/golangci-lint" = "latest"        # nvim-lint, only where .golangci.* exists
 
-# --- Rust (rust-analyzer/rustfmt come from rustup)
+# --- Rust (rust-analyzer/rustfmt/clippy come from rustup)
 "github:vadimcn/vscode-lldb" = { version = "latest", bin_path = "extension/adapter" }   # codelldb (VSIX)
+"aqua:nextest-rs/nextest/cargo-nextest" = "latest"   # neotest-rust runner
 
 # --- C# / .NET
 "dotnet:roslyn-language-server" = { version = "latest", prerelease = true }

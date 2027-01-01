@@ -1,23 +1,26 @@
 {{ if ne .chezmoi.os "windows" -}}
 #!/bin/bash
-# mise toolchain: re-runs when config.toml, any conf.d/*.toml or the clis.yaml list changes
-# (conf.d/cli.toml is rendered from clis.yaml, so the list itself is hashed).
-{{- $inputs := .clis | toJson }}
+# mise toolchain: re-runs when config.toml, any conf.d/*.toml or (outside macOS) the clis.yaml
+# list changes (conf.d/cli.toml is rendered from clis.yaml, so the list itself is hashed).
+{{- $inputs := "" }}
+{{- if ne .chezmoi.os "darwin" }}{{ $inputs = .clis | toJson }}{{ end }}
 {{- range list "config.toml" "conf.d/*.toml" }}{{ range glob (joinPath $.chezmoi.sourceDir "dot_config/mise" .) }}{{ $inputs = print $inputs (include .) }}{{ end }}{{ end }}
 # hash: {{ $inputs | sha256sum }}
 set -euo pipefail
 
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"
+
+# Rust toolchain stays with rustup (the official installer). Installed before mise, whose
+# cargo: tools need cargo. Components used by Neovim are added even to an existing toolchain.
+if ! command -v rustup >/dev/null; then
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --profile minimal
+fi
+rustup component add rust-analyzer clippy rustfmt >/dev/null
+
 command -v mise >/dev/null || curl -fsSL https://mise.run | MISE_QUIET=1 sh
 mise install --yes
 mise upgrade --yes              # "latest" entries move to the newest release when the lists change
 mise prune --yes >/dev/null 2>&1 || true
-
-# Rust toolchain stays with rustup (the official installer); components used by Neovim
-if ! command -v rustup >/dev/null && [ ! -x "$HOME/.cargo/bin/rustup" ]; then
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --profile minimal \
-    --component rust-analyzer,clippy,rustfmt
-fi
 
 # Claude Code ships its own self-updating native installer
 command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
