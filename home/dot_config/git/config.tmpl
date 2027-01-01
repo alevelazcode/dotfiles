@@ -68,15 +68,15 @@
 	required = true
 
 [alias]
-	st = status -sb
-	co = checkout
-	sw = switch
-	br = branch
-	ci = commit
 	amend = commit --amend --no-edit
 	undo = reset --soft HEAD~1
 	lg = log --graph --date=relative --pretty=format:'%C(red)%h%C(reset) %C(green)(%cd)%C(reset) %C(blue)%an%C(reset) %s%C(yellow)%d%C(reset)'
 	unmerged = diff --name-only --diff-filter=U
+
+# GitLab over https (babio): glab hands git the token from `glab auth login`
+[credential "https://gitlab.com"]
+	helper =
+	helper = !glab auth git-credential
 
 # This machine only (optional, not versioned)
 [include]

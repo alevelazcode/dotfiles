@@ -1,9 +1,4 @@
-# ~/.zshenv — read by EVERY zsh (interactive, login, scripts, `zsh -c`).
-# Only XDG locations and ZDOTDIR here; everything else lives in ~/.config/zsh.
-export XDG_CONFIG_HOME="$HOME/.config"
-export XDG_DATA_HOME="$HOME/.local/share"
-export XDG_STATE_HOME="$HOME/.local/state"
-export XDG_CACHE_HOME="$HOME/.cache"
-export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
-
-source "$ZDOTDIR/env.zsh"
+# ~/.zshenv — only points zsh at ~/.config/zsh; the real file is $ZDOTDIR/.zshenv.
+# (A zsh that inherits ZDOTDIR skips this file, which is why nothing else lives here.)
+export ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+source "$ZDOTDIR/.zshenv"

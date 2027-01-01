@@ -51,6 +51,7 @@ clis:
   - { mise: "aqua:aws/aws-cli", brew: awscli, note: "AWS CLI v2 (IHSA: serverless, S3, Lambda, logs)" }
   - { mise: "aqua:digitalocean/doctl", brew: doctl, note: "DigitalOcean: droplets, apps, k8s, registry" }
   - { mise: "github:mongodb-js/mongosh", brew: mongosh, note: "MongoDB shell (apolo-core, helios)" }
+  - { mise: "pipx:pgcli", brew: pgcli, note: "PostgreSQL client with completion" }
   - { mise: "npm:eas-cli", brew: eas-cli, note: "Expo Application Services: build/submit/update" }
   - { mise: "aqua:gitleaks/gitleaks", brew: gitleaks, note: "secret scanner (projects' pre-commit / CI)" }
   - { mise: "aqua:aquasecurity/trivy", brew: trivy, note: "vulnerability scanner (projects' CI)" }

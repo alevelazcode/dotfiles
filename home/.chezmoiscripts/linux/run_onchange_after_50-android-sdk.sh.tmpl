@@ -19,7 +19,8 @@ if [ ! -x "$cli" ]; then
 fi
 
 # `android sdk` (Android CLI) replaces the deprecated sdkmanager; already-installed packages are skipped
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+JAVA_HOME=/usr/lib/jvm/java-17-openjdk-$(dpkg --print-architecture)
+export JAVA_HOME
 "$cli" sdk install --sdk="$sdk" \
   platform-tools \
   platforms/android-37.0 \

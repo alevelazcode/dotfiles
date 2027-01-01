@@ -1,4 +1,4 @@
-# extract <archive>: unpack by extension.
+# extract <archive>: unpack by extension; unar (packages.yaml) handles zip/7z/rar and the rest.
 [[ -f $1 ]] || { print -u2 "extract: '$1' is not a file"; return 1 }
 case $1 in
   *.tar.bz2|*.tbz2) tar xjf "$1" ;;
@@ -6,9 +6,7 @@ case $1 in
   *.tar.xz|*.txz)   tar xJf "$1" ;;
   *.tar.zst)        tar --zstd -xf "$1" ;;
   *.tar)            tar xf "$1" ;;
-  *.bz2)            bunzip2 "$1" ;;
-  *.gz)             gunzip "$1" ;;
-  *.zip)            unzip "$1" ;;
-  *.7z)             7z x "$1" ;;
-  *)                print -u2 "extract: unsupported '$1'"; return 1 ;;
+  *.bz2)            bunzip2 -k "$1" ;;
+  *.gz)             gunzip -k "$1" ;;
+  *)                unar -q "$1" ;;
 esac

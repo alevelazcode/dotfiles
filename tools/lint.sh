@@ -49,7 +49,7 @@ stylua --config-path "$src/dot_config/nvim/dot_stylua.toml" --check "$src/dot_co
   fail "stylua (run: stylua --config-path home/dot_config/nvim/dot_stylua.toml home/dot_config/nvim)"
 
 section "zsh (syntax)"
-zsh_files=("$src"/dot_zshenv "$src"/dot_config/zsh/{dot_zshrc,dot_zprofile,env.zsh} "$src"/dot_config/zsh/conf.d/*.zsh
+zsh_files=("$src"/dot_zshenv "$src"/dot_config/zsh/{dot_zshenv,dot_zshrc,dot_zprofile,env.zsh} "$src"/dot_config/zsh/conf.d/*.zsh
   "$src"/dot_config/zsh/functions/* "$out"/linux/dot_config/zsh/conf.d/*.zsh)
 for f in "${zsh_files[@]}"; do zsh -n "$f" || fail "zsh $f"; done
 echo "  ${#zsh_files[@]} files"

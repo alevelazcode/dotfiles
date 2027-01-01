@@ -29,7 +29,7 @@ if [[ $OSTYPE == darwin* ]]; then
   _jdk="${HOMEBREW_PREFIX:-/opt/homebrew}/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
   export ANDROID_HOME="$HOME/Library/Android/sdk"
 else
-  _jdk=/usr/lib/jvm/java-17-openjdk-amd64
+  _jdk=(/usr/lib/jvm/java-17-openjdk-*(N/[1]))   # -amd64 / -arm64
   export ANDROID_HOME="$HOME/Android/Sdk"
 fi
 [[ -d $_jdk ]] && export JAVA_HOME=$_jdk && path=("$JAVA_HOME/bin" $path)

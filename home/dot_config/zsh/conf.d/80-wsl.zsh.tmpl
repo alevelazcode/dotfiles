@@ -3,8 +3,6 @@
 export WIN_HOME='/mnt/c/Users/{{ .windowsUser }}'
 export BROWSER=explorer.exe   # URLs open in the Windows default browser
 
-alias explorer=explorer.exe
-
 # open <url|path>: like macOS `open`, through Windows
 open() {
   local target=${1:-.}
@@ -14,9 +12,6 @@ open() {
 
 # Windows clipboard -> stdout, named like macOS (keeps coreutils `paste` intact)
 pbpaste() { win32yank.exe -o --lf }
-
-# Open Windows Explorer here (or at $1)
-explore() { explorer.exe "$(wslpath -w "${1:-.}")" }
 
 # Fastfetch once per Windows Terminal tab, like the PowerShell profile
 if [[ -n $WT_SESSION && -z $FASTFETCH_SHOWN ]] && whence -p fastfetch &>/dev/null; then

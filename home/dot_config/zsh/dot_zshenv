@@ -1,0 +1,13 @@
+# $ZDOTDIR/.zshenv — read by EVERY zsh (interactive, login, scripts, `zsh -c`).
+# zsh reads this file directly when ZDOTDIR is inherited (tmux, :terminal, IDEs, scripts), and
+# through ~/.zshenv otherwise; either way exactly once. Only XDG locations here, then env.zsh.
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_STATE_HOME="$HOME/.local/state"
+export XDG_CACHE_HOME="$HOME/.cache"
+export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+
+# Debian/Ubuntu /etc/zsh/zshrc would run a second, uncached compinit (.zshrc runs its own)
+skip_global_compinit=1
+
+source "$ZDOTDIR/env.zsh"

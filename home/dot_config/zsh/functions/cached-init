@@ -3,8 +3,8 @@
 # in global scope. Only for STATIC output (zoxide, fzf): never for inits that embed
 # PATH or session ids (mise activate, oh-my-posh init) — those are eval'd live.
 # Regenerated when the tool is newer than the cache. Returns 1 if the tool is missing.
-# The binary is found by walking $path in order instead of $commands, which would hash
-# every PATH dir (slow on WSL: Windows dirs are on /mnt/c over 9P).
+# The binary is found by walking $path in order (first match, like the shell) without
+# forcing a full command-hash rebuild through $commands.
 local dir bin stamp
 for dir in $path; do
   [[ -x $dir/$1 ]] && { bin=$dir/$1; break }

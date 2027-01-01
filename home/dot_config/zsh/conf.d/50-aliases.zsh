@@ -23,7 +23,7 @@ alias gco='git checkout'
 alias gsw='git switch'
 alias gp='git push'
 alias gpl='git pull'
-alias gl='git log --oneline --graph --decorate'
+alias gl='git lg'   # format defined once, in git/config
 alias lg=lazygit
 
 # Docker

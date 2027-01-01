@@ -3,9 +3,9 @@
 .config/zsh/conf.d/60-dev.zsh
 .config/mise/conf.d/agents.toml            # its tools moved to .chezmoidata/clis.yaml
 .config/fastfetch/mklogo.py                # a repo tool now: tools/fastfetch/
-{{ if ne .chezmoi.os "windows" -}}
-.config/oh-my-posh
-{{ else -}}
+.config/zsh/functions/ng                   # Angular CLI runs per project (pnpm ng)
+.config/zsh/functions/zsh-bench            # renamed zsh-startup
+{{ if eq .chezmoi.os "windows" -}}
 .config/oh-my-posh/pure.omp.json           # unused themes (the prompt is mako)
 .config/oh-my-posh/icecrown.omp.json
 .config/terminal-icons/icecrown.psd1

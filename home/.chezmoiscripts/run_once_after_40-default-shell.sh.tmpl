@@ -3,7 +3,8 @@
 # zsh as login shell; history moves to $XDG_STATE_HOME (one-time migration).
 set -euo pipefail
 
-zsh_path=$(command -v zsh)
+# macOS: Homebrew's zsh (packages.yaml) even when brew isn't on PATH yet (fresh bootstrap)
+if [ -x /opt/homebrew/bin/zsh ]; then zsh_path=/opt/homebrew/bin/zsh; else zsh_path=$(command -v zsh); fi
 grep -qxF "$zsh_path" /etc/shells || echo "$zsh_path" | sudo tee -a /etc/shells >/dev/null
 current=$(getent passwd "$USER" 2>/dev/null | cut -d: -f7 || dscl . -read "/Users/$USER" UserShell | awk '{print $2}')
 [ "$current" = "$zsh_path" ] || sudo chsh -s "$zsh_path" "$USER"
