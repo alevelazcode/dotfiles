@@ -8,10 +8,8 @@ bars:
     class_name: "yasb-bar"
     alignment:
       position: "top"
-      center: false
     blur_effect:
       enabled: true
-      acrylic: false
       dark_mode: true
       round_corners: true
       border_color: None
@@ -69,12 +67,11 @@ widgets:
     options:
       label: "<span>{icon}</span> {level}"
       label_alt: "{volume}"
-      volume_icons:
-        - "\ueee8"
-        - "\uf026"
-        - "\uf027"
-        - "\uf027"
-        - "\uf028"
+      icons:                  # muted, then "up to N %"
+        muted: "\ueee8"
+        "10": "\uf026"
+        "60": "\uf027"
+        "100": "\uf028"
       callbacks:
         on_right: "exec cmd.exe /c start ms-settings:sound"
   power_menu:
@@ -139,15 +136,6 @@ widgets:
       change_automatically: false
       update_interval: 60
       gallery:
-        enabled: true
-        blur: true
         image_width: 296
-        image_per_page: 6
-        show_buttons: false
         orientation: "portrait"
-        image_spacing: 10
-        lazy_load: true
-        lazy_load_delay: 10
-        lazy_load_fadein: 200
         image_corner_radius: 20
-        enable_cache: true

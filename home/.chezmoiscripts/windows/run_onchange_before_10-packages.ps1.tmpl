@@ -24,7 +24,7 @@ foreach ($module in @({{ range $i, $m := .packages.windows.psmodules }}{{ if $i 
 
 if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
 {{- range .packages.windows.nerdfonts }}
-    oh-my-posh font install {{ . }} --user | Out-Null
+    oh-my-posh font install {{ . }} | Out-Null   # per-user without admin
 {{- end }}
 }
 {{ end -}}
