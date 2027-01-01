@@ -1,5 +1,5 @@
 # Environment for every zsh, including non-interactive ones (Gradle, Expo, AI agents).
-# Cheap exports only — no subprocesses. Sourced by ~/.zshenv and again by .zprofile,
+# Cheap exports only — no subprocesses. Sourced by $ZDOTDIR/.zshenv and, on macOS, again by .zprofile,
 # because macOS' /etc/zprofile (path_helper) reorders PATH for login shells.
 
 typeset -U path PATH

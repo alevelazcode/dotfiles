@@ -1,2 +1,5 @@
-# Restart the (Windows-side) adb server and list devices.
+# Restart the (Windows-side) adb server and list devices. Also re-points the SDK's adb at the
+# Windows wrapper, in case an `android sdk update` restored the Linux binary (see 50-android-sdk).
+local sdk_adb="$HOME/Android/Sdk/platform-tools/adb"
+[[ -e $sdk_adb && ! -L $sdk_adb ]] && ln -sfn "$HOME/.local/bin/adb" "$sdk_adb"
 adb kill-server 2>/dev/null; adb start-server && adb devices -l

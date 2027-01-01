@@ -6,15 +6,16 @@ export BROWSER=explorer.exe   # URLs open in the Windows default browser
 # open <url|path>: like macOS `open`, through Windows
 open() {
   local target=${1:-.}
-  [[ $target == *://* ]] || target=$(wslpath -w "$target")
+  [[ $target == *://* ]] || target=$(wslpath -w "$target") || return   # explorer.exe "" would open Documents
   explorer.exe "$target"
 }
 
 # Windows clipboard -> stdout, named like macOS (keeps coreutils `paste` intact)
 pbpaste() { win32yank.exe -o --lf }
 
-# Fastfetch once per Windows Terminal tab, like the PowerShell profile
-if [[ -n $WT_SESSION && -z $FASTFETCH_SHOWN ]] && whence -p fastfetch &>/dev/null; then
+# Fastfetch once per Windows Terminal tab, like the PowerShell profile (the tab's login shell;
+# not `zsh -ic` run by tools, whose output is captured)
+if [[ -n $WT_SESSION && -z $FASTFETCH_SHOWN && -o login && -t 1 ]] && whence -p fastfetch &>/dev/null; then
   export FASTFETCH_SHOWN=1
   fastfetch
 fi

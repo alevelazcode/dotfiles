@@ -1,2 +1,2 @@
-# Login shells: restore PATH order after macOS' path_helper (no-op elsewhere).
-source "$ZDOTDIR/env.zsh"
+# Login shells on macOS: /etc/zprofile runs path_helper, which reorders PATH; restore ours.
+[[ $OSTYPE == darwin* ]] && source "$ZDOTDIR/env.zsh"

@@ -16,7 +16,8 @@ autoload -Uz compinit
 _zcompdump="$XDG_CACHE_HOME/zsh/zcompdump"
 _stale=("$_zcompdump"(N.mh+24))
 if [[ ! -f $_zcompdump ]] || (( $#_stale )); then
-  mkdir -p "${_zcompdump:h}" && compinit -d "$_zcompdump"
+  # touch: compinit only rewrites the dump when the completion files change
+  mkdir -p "${_zcompdump:h}" && compinit -d "$_zcompdump" && touch "$_zcompdump"
 else
   compinit -C -d "$_zcompdump"
 fi

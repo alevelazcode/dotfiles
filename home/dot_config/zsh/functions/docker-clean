@@ -1,2 +1,3 @@
-# Remove stopped containers, dangling images, unused networks and volumes.
+# Remove stopped containers, dangling images, unused networks and anonymous volumes
+# (named volumes hold data: remove those explicitly).
 docker system prune -f && docker volume prune -f
