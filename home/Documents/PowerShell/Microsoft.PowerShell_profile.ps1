@@ -19,7 +19,7 @@ Set-PSReadLineKeyHandler -Key Tab -Function Complete
 # Cada tipo de token lleva un tono distinto para que el resaltado se note al escribir:
 # comandos (cd, git...) en verde mako negrita, parametros cian, cadenas dorado, palabras clave rojo.
 Set-PSReadLineOption -Colors @{
-    Default                = "`e[38;2;212;247;226m"     # mist (texto normal)
+    Default                = "`e[38;2;232;236;234m"     # blanco neutro: comandos y tokens destacan sobre el texto normal
     Command                = "`e[1;38;2;61;255;143m"    # mako negrita
     Parameter              = "`e[38;2;61;245;216m"      # lifestream
     String                 = "`e[38;2;242;210;122m"     # gold
@@ -28,7 +28,7 @@ Set-PSReadLineOption -Colors @{
     Keyword                = "`e[1;38;2;255;163;170m"   # ifrit claro negrita (if, foreach...)
     Type                   = "`e[38;2;140;255;190m"     # glow
     Member                 = "`e[38;2;140;250;232m"     # lifestream claro
-    Operator               = "`e[38;2;181;211;195m"
+    Operator               = "`e[38;2;154;168;161m"     # gris atenuado (| ; = ..), como fish/zsh-syntax-highlighting
     Comment                = "`e[3;38;2;127;165;149m"   # moss cursiva
     Emphasis               = "`e[1;38;2;242;210;122m"   # coincidencias de busqueda
     Error                  = "`e[38;2;255;122;133m"     # ifrit

@@ -4,7 +4,7 @@
 $ErrorActionPreference = 'Continue'
 
 $packages = @(
-{{- range .packages.windows.winget }}
+{{- range concat .packages.windows.winget (ternary .packages.windows.android_winget (list) .android) }}
     '{{ . }}'
 {{- end }}
 )

@@ -15,7 +15,6 @@ packages:
       - openjdk@17               # React Native / Gradle
       - php
       - composer                 # Laravel projects (Pint runs from vendor/bin)
-      - pgcli
       - imagemagick              # snacks.image: non-PNG images in Ghostty
       - unar                     # rar/zip/7z/... extractor (replaces the deprecated rar cask)
       - asmvik/formulae/yabai
@@ -26,7 +25,6 @@ packages:
       - font-jetbrains-mono-nerd-font
       - font-symbols-only-nerd-font
       - docker-desktop
-      - android-studio
       - zen
       - 1password
       - raycast
@@ -37,6 +35,8 @@ packages:
       - 1password-cli            # `op` (the app itself is the 1password cask)
       - azure-cli                # `az` (+ azure-devops extension, added by the script); a cask since 2026-10
       - github
+    android_casks:               # only when the `android` prompt is true
+      - android-studio
 
   linux:
     apt:
@@ -51,6 +51,7 @@ packages:
       - wget
       - unzip
       - unar                     # rar/7z/... extractor (same as macOS)
+      - libpq5                   # PostgreSQL client library (pgcli from clis.yaml loads it)
       - zstd
       - tmux
       - openssh-client
@@ -88,15 +89,19 @@ packages:
       - junegunn.fzf
       - BurntSushi.ripgrep.MSVC
       - equalsraf.win32yank      # Neovim clipboard from WSL
+      - Neovim.Neovim            # also native on Windows (same ~/.config/nvim, XDG_CONFIG_HOME)
+      - sharkdp.fd               # snacks picker file search
+      - tree-sitter.tree-sitter-cli  # nvim-treesitter main builds parsers with it
+      - zig.zig                  # ...and zig as the C compiler (no MSVC on this machine)
       - AmN.yasb
       - OpenRGB.OpenRGB
       - Docker.DockerDesktop
-      - Google.AndroidStudio     # SDK + emulator live on Windows; WSL wraps adb/emulator (React Native, Maestro)
       - Zen-Team.Zen-Browser
       - Anthropic.ClaudeCode
-      - astral-sh.uv              # rgb (OpenRGB script) and its logon task run through uv
+      - astral-sh.uv             # rgb (OpenRGB script) and its logon task run through uv
+    android_winget:              # only when the `android` prompt is true
+      - Google.AndroidStudio     # the IDE; SDK + emulator come from the android script (WSL wraps adb/emulator)
     psmodules:
-      - PSReadLine
       - Terminal-Icons
       - PSFzf
       - posh-git

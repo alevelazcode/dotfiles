@@ -1,0 +1,9 @@
+{{ if eq .chezmoi.os "windows" -}}
+# Neovim plugins pinned by lazy-lock.json - hash: {{ include "dot_config/nvim/lazy-lock.json" | sha256sum }}
+# Parsers build themselves on first start (tree-sitter CLI + zig). No language servers on
+# Windows: development happens in WSL.
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+$env:XDG_CONFIG_HOME = Join-Path $HOME '.config'
+if (-not (Get-Command nvim -ErrorAction SilentlyContinue)) { exit 0 }
+nvim --headless '+Lazy! restore' +qa
+{{ end -}}

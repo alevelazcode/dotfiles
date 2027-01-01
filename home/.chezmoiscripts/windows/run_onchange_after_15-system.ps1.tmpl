@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.os "windows" -}}
+# User environment. XDG_CONFIG_HOME = ~/.config makes native Neovim read ~/.config/nvim (the
+# same config as macOS/WSL) instead of %LOCALAPPDATA%\nvim. Tools here already use ~/.config.
+$ErrorActionPreference = 'Stop'
+$xdg = Join-Path $HOME '.config'
+if ([Environment]::GetEnvironmentVariable('XDG_CONFIG_HOME', 'User') -ne $xdg) {
+    [Environment]::SetEnvironmentVariable('XDG_CONFIG_HOME', $xdg, 'User')
+}
+$env:XDG_CONFIG_HOME = $xdg
+{{ end -}}

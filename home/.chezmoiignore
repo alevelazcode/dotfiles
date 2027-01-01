@@ -23,10 +23,9 @@ Documents
 {{- end }}
 
 {{ if eq .chezmoi.os "windows" -}}
-{{- /* Windows only hosts terminal/prompt config; development happens in WSL */}}
+{{- /* Windows hosts terminal/prompt config and Neovim; development happens in WSL */}}
 .zshenv
 .config/zsh
-.config/nvim
 .config/mise
 .config/git
 .config/lazygit

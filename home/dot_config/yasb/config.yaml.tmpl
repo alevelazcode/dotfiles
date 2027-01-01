@@ -29,7 +29,7 @@ bars:
     widgets:
       left: ["active_window"]
       center: ["clock","apps"]
-      right: ["update","ai","wallpapers","github","taskbar","weather","volume","power_menu"]
+      right: ["update","ai","wallpapers","taskbar","volume","power_menu"]
 widgets:
   update:
     type: "yasb.update_check.UpdateCheckWidget"
@@ -64,28 +64,6 @@ widgets:
       calendar: 
         alignment: "center"
         offset_top: 6
-  weather:
-    type: "yasb.weather.WeatherWidget"
-    options:
-      label: "<span>{icon}</span> {temp}"
-      label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
-      api_key: env            # yasb reads YASB_WEATHER_API_KEY at runtime
-      update_interval: 600
-      hide_decimal: true
-      location: "USA Los Angeles 90006"
-      callbacks:
-        on_left: "toggle_label"
-      icons:
-        sunnyDay: "\udb81\udd99"
-        clearNight: "\udb81\udd99"
-        cloudyDay: "\udb81\udd99"
-        cloudyNight: "\udb81\udd99"
-        rainyDay: "\udb81\udd99"
-        rainyNight: "\udb81\udd99"
-        snowyDay: "\udb81\udd99"
-        snowyNight: "\udb81\udd99"
-        blizzardDay: "\udb81\udd99"
-        default: "\udb81\udd99"
   volume:
     type: "yasb.volume.VolumeWidget"
     options:
@@ -135,16 +113,6 @@ widgets:
         - { icon: "{{ index . 0 }}", launch: "{{ index . 1 | replace "\\" "\\\\" }}{{ index . 2 }}" }
 {{-   end }}
 {{- end }}
-  github:
-    type: "yasb.github.GithubWidget"
-    options:
-      label: "<span>\ueba1</span>"
-      label_alt: "Notifications {data}"
-      token: env
-      max_notification: 30
-      only_unread: false
-      max_field_size: 54
-      update_interval: 60
   taskbar:
     type: "yasb.taskbar.TaskbarWidget"
     options:

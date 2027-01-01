@@ -1,0 +1,22 @@
+{{ if eq .chezmoi.os "windows" -}}
+# OpenRGB "Mako" theme at logon: a per-user scheduled task running ~/.config/openrgb/rgb.py
+# through uv (openrgb-python on demand, no global Python). Re-registered only when it changed.
+$ErrorActionPreference = 'Stop'
+
+$uvw = (Get-Command uvw.exe -ErrorAction SilentlyContinue).Source
+if (-not $uvw) { Write-Host "openrgb: uv not installed yet, skipping the logon task"; return }
+
+$name   = 'OpenRGB Mako'
+$script = Join-Path $HOME '.config\openrgb\rgb.py'
+$args_  = "run -q --no-project --with openrgb-python pythonw -I `"$script`" theme mako"
+
+$current = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+if ($current -and $current.Actions[0].Execute -eq $uvw -and $current.Actions[0].Arguments -eq $args_) { return }
+
+Register-ScheduledTask -TaskName $name -Force `
+  -Action (New-ScheduledTaskAction -Execute $uvw -Argument $args_) `
+  -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) `
+  -Principal (New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited) `
+  -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 5)) | Out-Null
+Write-Host "openrgb: logon task '$name' registered"
+{{ end -}}

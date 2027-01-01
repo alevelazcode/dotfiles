@@ -27,6 +27,9 @@ brew {{ . | quote }}
 {{ range .packages.darwin.casks -}}
 cask {{ . | quote }}
 {{ end -}}
+{{ if .android }}{{ range .packages.darwin.android_casks -}}
+cask {{ . | quote }}
+{{ end }}{{ end -}}
 {{ range .clis -}}
 {{ if hasKey . "brew" }}brew {{ .brew | quote }}{{ else }}cask {{ .cask | quote }}{{ end }}
 {{ end -}}

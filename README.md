@@ -11,9 +11,9 @@ copies on Windows.
 | CLIs | One list, `home/.chezmoidata/clis.yaml` (Neovim, ripgrep, fd, bat, eza, lazygit, gh, glab, AWS CLI, doctl, mongosh, eas-cli, gitleaks, trivy, codex, rtk, ast-grep...): **Homebrew on macOS** (the platform standard), mise on Linux/WSL (prebuilt, current; apt lags). CLIs only in vendor taps stay in mise on both (`mise/conf.d/platforms.toml`: acli, stripe, sentry-cli, maestro) |
 | System packages | Homebrew (macOS), apt (WSL), winget (Windows). One list: `home/.chezmoidata/packages.yaml` |
 | Shell | zsh + [antidote](https://antidote.sh) (fzf-tab, autosuggestions, fast-syntax-highlighting, deferred), [pure](https://github.com/sindresorhus/pure) prompt (async git) |
-| Editor | Neovim. See [`home/dot_config/nvim/README.md`](home/dot_config/nvim/README.md) |
+| Editor | Neovim, same config on macOS, WSL and native Windows (`XDG_CONFIG_HOME=~/.config`; parsers built with tree-sitter CLI + zig; language servers only on macOS/WSL). See [`home/dot_config/nvim/README.md`](home/dot_config/nvim/README.md) |
 | AI agents | codex, rtk (compresses shell output for Claude Code and Codex via hooks), ast-grep, from the CLI list. One instruction file, `.chezmoitemplates/agents.md`, becomes `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. Vendor channels (packages.yaml): Azure CLI + azure-devops, 1Password CLI |
-| Android | Android Studio + SDK + emulator on Windows (winget) or macOS (cask); WSL wraps `adb`/`emulator` |
+| Android | Emulator on Windows (Android Studio + SDK via winget and the android script) or macOS (cask); WSL builds with its own SDK (`~/Android/Sdk`, whose `adb` is the Windows `adb.exe` wrapper). All opt-in: the `android` prompt |
 | Terminal | Ghostty (macOS), Windows Terminal (Windows/WSL) |
 | macOS window management | yabai + skhd.zig + borders, SIP enabled. Six labelled desktops with apps routed to them: 1 term (Ghostty), 2 web (Zen, Safari...), 3 code (Zed, Xcode, Android Studio, Postman, Compass...), 4 chat (Slack, Teams, Discord, Telegram, WhatsApp; stack layout), 5 media (Spotify), 6 office (Word, Excel, ChatGPT, Claude). `ctrl+1..6` switches desktop (macOS shortcut, set by a defaults script), `hyper+1..6` moves the window there and follows. Global hotkeys live in skhd (versioned), not Raycast: `cmd+return` opens Ghostty. Cheat sheet: `skhd/skhdrc` |
 | Windows desktop | yasb, OpenRGB, PowerShell 7 + Oh My Posh |
@@ -47,7 +47,7 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/alevelazcode/dotfiles/main
 irm https://raw.githubusercontent.com/alevelazcode/dotfiles/main/bootstrap.ps1 | iex
 ```
 
-* **What bootstrap does.** It installs mise and chezmoi, clones this repo to `~/dotfiles` (`%USERPROFILE%\dotfiles` on Windows) and runs `chezmoi init --apply`.
+* **What bootstrap does.** On macOS/WSL it installs mise and chezmoi; on Windows PowerShell 7, Git and chezmoi (no mise: Windows only hosts the terminal side). Then it clones this repo to `~/dotfiles` (`%USERPROFILE%\dotfiles` on Windows) and runs `chezmoi init --apply`.
 * **First-run questions.** chezmoi asks for the git emails (personal / babio / emergencias) and whether to install the Android toolchain. The answers stay in `~/.config/chezmoi/chezmoi.toml` and never reach git.
 * **Packages.** apt, brew and winget packages are installed, plus the CLI list (brew on macOS, mise on Linux) and every mise tool. Neovim plugins are restored from `lazy-lock.json`.
 
@@ -79,9 +79,9 @@ irm https://raw.githubusercontent.com/alevelazcode/dotfiles/main/bootstrap.ps1 |
     ├── .chezmoiscripts/          one concern each, ordered by number; re-run when their inputs change
     │   ├── {darwin,linux,windows}/  10 packages · 15 system (window manager / locale+WSL) · 50 Android SDK
     │   └── (unix)                   20 mise · 25 CLI plugins · 30 nvim plugins · 40 login shell · 60 agent hooks
-    ├── dot_zshenv                XDG + ZDOTDIR only
+    ├── dot_zshenv                points zsh at ~/.config/zsh (the real .zshenv lives there)
     ├── dot_config/
-    │   ├── zsh/                  .zshrc (orchestrator), env.zsh, conf.d/ (one concern each), functions/ (autoloaded)
+    │   ├── zsh/                  .zshenv (XDG), .zshrc (orchestrator), env.zsh, conf.d/ (one concern each), functions/ (autoloaded)
     │   ├── nvim/                 config/ (core), plugins/ (by area), langs/ (one per language), util/, after/lsp/
     │   ├── mise/                 config.toml (runtimes), conf.d/ (editor, platforms, cli ← clis.yaml)
     │   ├── git/  lazygit/  eza/  fastfetch/  topgrade.toml
@@ -118,4 +118,4 @@ codex login                       # Codex; Claude Code: `claude` then /login
 Nothing secret is committed:
 
 * Git emails come from chezmoi's local config.
-* The yasb weather key is read by yasb at runtime from the Windows user environment variable `YASB_WEATHER_API_KEY` (`api_key: env`); it is never written to disk.
+* No service tokens or API keys are needed by any config: each CLI keeps its own login (see Accounts).
