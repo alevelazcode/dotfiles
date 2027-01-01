@@ -4,9 +4,8 @@ return {
     gopls = {
       staticcheck = true,
       usePlaceholders = true,
-      completeUnimported = true,
       semanticTokens = true,
-      analyses = { unusedparams = true, unusedwrite = true, useany = true },
+      analyses = { unusedparams = true, unusedwrite = true },
       hints = {
         assignVariableTypes = true,
         compositeLiteralFields = true,

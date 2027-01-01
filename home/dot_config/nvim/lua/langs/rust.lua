@@ -1,9 +1,19 @@
--- Rust: rust-analyzer and rustfmt come from rustup (`rustup component add rust-analyzer`).
+-- Rust: rust-analyzer (clippy on save), rustfmt and clippy come from rustup (components
+-- ensured by .chezmoiscripts/run_onchange_after_20-mise.sh); codelldb for debugging,
+-- neotest-rust (cargo-nextest) for tests, crates.nvim for Cargo.toml versions/features.
 ---@type LangSpec
 return {
   parsers = { "rust" },
   servers = { "rust_analyzer" },
   formatters = { rust = { "rustfmt" } },
+  plugins = {
+    {
+      "saecki/crates.nvim",
+      event = "BufRead Cargo.toml",
+      -- in-process LSP: completion (blink), hover and code actions on Cargo.toml
+      opts = { lsp = { enabled = true, completion = true, actions = true, hover = true } },
+    },
+  },
   dap = function(dap)
     dap.adapters.codelldb = {
       type = "server",

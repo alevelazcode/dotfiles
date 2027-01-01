@@ -2,6 +2,13 @@
 -- Also hosts @vue/typescript-plugin so vue_ls can forward TypeScript requests (hybrid mode).
 local root = require("util.root")
 
+-- tsserver reads typescript.* for TS and javascript.* for JS/JSX
+local inlay_hints = {
+  includeInlayParameterNameHints = "literals",
+  includeInlayFunctionLikeReturnTypeHints = true,
+  includeInlayEnumMemberValueHints = true,
+}
+
 ---@type vim.lsp.Config
 return {
   init_options = { hostInfo = "neovim" },
@@ -27,18 +34,12 @@ return {
     end
   end,
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
-  settings = {
-    typescript = {
-      inlayHints = {
-        includeInlayParameterNameHints = "literals",
-        includeInlayFunctionLikeReturnTypeHints = true,
-        includeInlayEnumMemberValueHints = true,
-      },
-    },
-  },
+  settings = { typescript = { inlayHints = inlay_hints }, javascript = { inlayHints = inlay_hints } },
+  -- TypeScript 7 projects go to tsc.lua, once node_modules/.bin/tsc exists; until `install`
+  -- runs, ts_ls (with the fallback tsserver) keeps the project served
   root_dir = function(bufnr, on_dir)
     local dir = root.js(bufnr)
-    if root.typescript_major(dir) < 7 then
+    if root.typescript_major(dir) < 7 or not vim.uv.fs_stat(vim.fs.joinpath(dir, "node_modules/.bin/tsc")) then
       on_dir(dir)
     end
   end,

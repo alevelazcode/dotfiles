@@ -32,13 +32,14 @@ merged registry, so they never change.
 * **LSP:** native `vim.lsp.config` / `vim.lsp.enable`.
   * Per-project server choice: `ts_ls` for TypeScript ≤ 6 and `tsc --lsp` for TypeScript ≥ 7; `ty` where it is configured, otherwise basedpyright.
   * Formatting: conform. Linting: nvim-lint.
-  * Servers, formatters, linters and debug adapters are mise tools (`~/.config/mise/conf.d/editor.toml`), found on PATH; Neovim installs nothing.
+  * Servers, formatters, linters and debug adapters are mise tools (`~/.config/mise/conf.d/editor.toml`), found on PATH (no Mason). Only tree-sitter parsers (compiled locally) and blink's prebuilt fuzzy matcher are fetched by plugins.
 * **AI**
   * Codex CLI through sidekick.nvim.
   * Claude Code through claudecode.nvim, with diffs you accept or reject.
   * Commit messages from `claude -p`.
 * **Git:** gitsigns, with inline blame that shows the commit summary. codediff for diffs, history and 3-way merges. lazygit for the full UI.
-* **Debug and tests:** nvim-dap with nvim-dap-view; neotest with Vitest, Jest, pytest, Pest and .NET.
+* **Debug and tests:** nvim-dap with nvim-dap-view (delve, codelldb, debugpy, js-debug, netcoredbg); neotest with Vitest, Jest, pytest, Pest, .NET, Go (`go test`) and Rust (cargo-nextest).
+* **Go / Rust:** gopls (staticcheck), goimports + gofumpt, golangci-lint where `.golangci.*` exists; rust-analyzer with clippy on save, rustfmt, crates.nvim on `Cargo.toml`. rust-analyzer, rustfmt and clippy are rustup components.
 
 ## Keys (leader = Space)
 
@@ -58,7 +59,7 @@ merged registry, so they never change.
 | `<C-a>` / `<C-s>` (visual) | Expand / shrink selection by syntax node |
 | `+` / `<C-x>` | Increment / decrement number (`<C-a>` is taken by selection) |
 | `{` `}`, `[x` | Previous/next symbol (LSP buffers), jump to enclosing context |
-| `<A-j>` `<A-k>` | Move line or selection |
+| `<A-j>` `<A-k>`, `J` `K` (visual) | Move line / move selection |
 | `<leader>/` | Toggle comment |
 | `s` / `S` | Flash jump / treesitter jump |
 | `<leader>gg` `gb` `gm` `gd` `gh` | lazygit, branches, AI commit message, diff, file history |

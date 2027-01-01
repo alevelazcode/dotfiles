@@ -3,7 +3,9 @@ return {
   {
     "saghen/blink.cmp",
     version = "1.*",
-    event = { "InsertEnter", "CmdlineEnter" },
+    -- not lazy: its plugin/ file registers the completion capabilities with
+    -- vim.lsp.config("*") and must run before the first server starts (it lazy-loads itself)
+    lazy = false,
     opts = {
       keymap = {
         preset = "enter",

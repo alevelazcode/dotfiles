@@ -25,7 +25,9 @@ autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 autocmd("VimResized", {
   group = augroup("resize_splits"),
   callback = function()
+    local tab = vim.fn.tabpagenr()
     vim.cmd("tabdo wincmd =")
+    vim.cmd.tabnext(tab) -- :tabdo ends on the last tab
   end,
 })
 

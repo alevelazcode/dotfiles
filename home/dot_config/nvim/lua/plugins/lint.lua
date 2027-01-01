@@ -24,13 +24,22 @@ return {
         return names
       end
 
-      vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
+      ---@param buf integer
+      local function run(buf)
+        local names = linters_for(buf)
+        if #names > 0 then
+          vim.api.nvim_buf_call(buf, function()
+            lint.try_lint(names)
+          end)
+        end
+      end
+
+      -- FileType, not BufReadPost: the BufReadPost that lazy-loads this plugin runs before
+      -- filetype detection, so the first buffer would have no filetype (and no linters) yet
+      vim.api.nvim_create_autocmd({ "FileType", "BufWritePost", "InsertLeave" }, {
         group = vim.api.nvim_create_augroup("user_lint", { clear = true }),
         callback = function(ev)
-          local names = linters_for(ev.buf)
-          if #names > 0 then
-            lint.try_lint(names)
-          end
+          run(ev.buf)
         end,
       })
     end,
