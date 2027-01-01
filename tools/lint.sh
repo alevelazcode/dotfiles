@@ -16,31 +16,33 @@ failures=0
 fail() { printf '  FAIL %s\n' "$*"; failures=$((failures + 1)); }
 section() { printf '\n== %s\n' "$1"; }
 
-data() { # os isWSL
-  printf '{"chezmoi":{"os":"%s"},"isWSL":%s,"android":true,"windowsUser":"user",' "$1" "$2"
+data() { # os isWSL android
+  printf '{"chezmoi":{"os":"%s"},"isWSL":%s,"android":%s,"windowsUser":"user",' "$1" "$2" "$3"
   printf '"emailPersonal":"me@example.com","emailBabio":"me@example.com","emailEmergencias":"me@example.com"}'
 }
 
 section "render templates"
 while IFS= read -r tmpl; do
   rel=${tmpl#"$src"/}
-  for target in darwin:false linux:true windows:false; do
-    os=${target%%:*}
-    dest="$out/$os/${rel%.tmpl}"
+  # name:os:isWSL:android (linux = WSL; linux-plain = a Linux box without WSL or Android)
+  for target in darwin:darwin:false:true linux:linux:true:true linux-plain:linux:false:false \
+    windows:windows:false:true windows-noandroid:windows:false:false; do
+    IFS=: read -r name os wsl android <<<"$target"
+    dest="$out/$name/${rel%.tmpl}"
     mkdir -p "$(dirname "$dest")"
     chezmoi --config "$out/chezmoi.toml" --source "$repo" execute-template \
-      --override-data "$(data "$os" "${target##*:}")" <"$tmpl" >"$dest" 2>"$dest.err" ||
-      fail "$os $rel: $(head -1 "$dest.err")"
+      --override-data "$(data "$os" "$wsl" "$android")" <"$tmpl" >"$dest" 2>"$dest.err" ||
+      fail "$name $rel: $(head -1 "$dest.err")"
   done
 done < <(find "$src" -name '*.tmpl' ! -name '.chezmoi.toml.tmpl' -type f)
-echo "  rendered $(find "$out"/{darwin,linux,windows} -type f ! -name '*.err' | wc -l | tr -d ' ') files"
+echo "  rendered $(find "$out" -mindepth 2 -type f ! -name '*.err' | wc -l | tr -d ' ') files"
 
 section "shell (shellcheck)"
 shells=("$repo/bootstrap.sh" "$repo"/tools/*.sh "$src"/dot_config/yabai/*.sh "$src"/dot_config/yabai/executable_*)
 while IFS= read -r f; do
   read -r shebang <"$f" || true
   [[ $shebang =~ ^\#!(/bin/(ba)?sh|/usr/bin/env\ (ba)?sh) ]] && shells+=("$f")
-done < <(find "$out"/{darwin,linux} -type f ! -name '*.err' -size +0)
+done < <(find "$out"/{darwin,linux,linux-plain} -type f ! -name '*.err' -size +0)
 shellcheck -S warning "${shells[@]}" || fail "shellcheck"
 echo "  ${#shells[@]} files"
 
@@ -55,28 +57,30 @@ for f in "${zsh_files[@]}"; do zsh -n "$f" || fail "zsh $f"; done
 echo "  ${#zsh_files[@]} files"
 
 section "data (YAML / TOML / JSON)"
+# yq (mise.toml) parses YAML; TOML and JSON need only the Python standard library
+yaml_files=()
+while IFS= read -r f; do yaml_files+=("$f"); done < <(find "$src" "$out" -type f \( -name '*.yaml' -o -name '*.yml' \))
+for f in "${yaml_files[@]}"; do yq '.' "$f" >/dev/null 2>"$out/yq.err" || fail "yaml $f: $(head -1 "$out/yq.err")"; done
+echo "  ${#yaml_files[@]} YAML files"
 python3 - "$src" "$out" <<'PY' || fail "data files"
 import json, pathlib, sys, tomllib
-import yaml
-src, out = map(pathlib.Path, sys.argv[1:])
-rendered = [p for p in out.rglob("*") if p.is_file() and p.suffix in {".yaml", ".yml", ".toml", ".json"}]
-files = [p for p in src.rglob("*") if p.is_file() and p.suffix in {".yaml", ".yml", ".toml", ".json"}] + rendered
-loaders = {".yaml": yaml.safe_load, ".yml": yaml.safe_load, ".toml": lambda t: tomllib.loads(t), ".json": json.loads}
+files = [p for d in sys.argv[1:] for p in pathlib.Path(d).rglob("*")
+         if p.is_file() and p.suffix in {".toml", ".json"} and p.name != "chezmoi.toml"]
 bad = 0
 for p in files:
     try:
-        loaders[p.suffix](p.read_text())
+        (tomllib.loads if p.suffix == ".toml" else json.loads)(p.read_text())
     except Exception as e:  # report every broken file, not just the first
         bad += 1
         print(f"  FAIL {p}: {e}".splitlines()[0])
-print(f"  {len(files)} files")
+print(f"  {len(files)} TOML/JSON files")
 sys.exit(1 if bad else 0)
 PY
 
 if command -v pwsh >/dev/null; then
   section "powershell (parser)"
   ps1=("$src"/Documents/PowerShell/*.ps1 "$repo/bootstrap.ps1")
-  while IFS= read -r f; do ps1+=("$f"); done < <(find "$out/windows" -name '*.ps1' -size +0)
+  while IFS= read -r f; do ps1+=("$f"); done < <(find "$out"/windows{,-noandroid} -name '*.ps1' -size +0)
   for f in "${ps1[@]}"; do
     # the path goes through the environment: with -Command, extra arguments are appended to
     # the script text instead of reaching $args. Single quotes keep PowerShell's $ from bash.

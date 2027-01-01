@@ -26,15 +26,13 @@ packages:
       - font-symbols-only-nerd-font
       - docker-desktop
       - zen
-      - 1password
       - raycast
       - rocket
       - slack
       - spotify
       - discord
-      - 1password-cli            # `op` (the app itself is the 1password cask)
+      - 1password-cli            # `op` (secrets in scripts: op run / op read)
       - azure-cli                # `az` (+ azure-devops extension, added by the script); a cask since 2026-10
-      - github
     android_casks:               # only when the `android` prompt is true
       - android-studio
 
@@ -102,9 +100,7 @@ packages:
     android_winget:              # only when the `android` prompt is true
       - Google.AndroidStudio     # the IDE; SDK + emulator come from the android script (WSL wraps adb/emulator)
     psmodules:
-      - Terminal-Icons
       - PSFzf
-      - posh-git
       - CompletionPredictor
     nerdfonts:
       - JetBrainsMono            # JetBrainsMono NFM/NFP (Windows Terminal, YASB)

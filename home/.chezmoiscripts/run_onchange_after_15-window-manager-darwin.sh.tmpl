@@ -1,8 +1,13 @@
 {{ if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
-# Window manager: the macOS settings yabai/skhd depend on, then their services
-# (re-runs when this file changes; services are idempotent to start).
+# Window manager: the macOS settings yabai/skhd depend on, then their services.
+# Re-runs when this file or the yabai/borders config changes (yabai and borders read their
+# config only at start; skhd reloads its own).
+{{- range concat (glob (joinPath .chezmoi.sourceDir "dot_config/yabai/*")) (glob (joinPath .chezmoi.sourceDir "dot_config/borders/*")) }}
+# {{ base . }}: {{ include . | sha256sum }}
+{{- end }}
 set -euo pipefail
+eval "$(/opt/homebrew/bin/brew shellenv)"   # a fresh bootstrap has no brew on PATH
 
 # Desktops keep their order (ctrl+N and yabai's labels map to fixed positions), each display
 # has its own desktops (required by yabai), and activating an app switches to its desktop
@@ -29,9 +34,9 @@ desktop_hotkey 123 54 22   # 6
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
 killall Dock 2>/dev/null || true
 
-# yabai runs without the scripting addition (SIP stays on); skhd.zig registers a login item
-yabai --start-service 2>/dev/null || true
-skhd --install-service 2>/dev/null || true
-skhd --start-service 2>/dev/null || true
-brew services start borders 2>/dev/null || true
+# yabai runs without the scripting addition (SIP stays on); skhd.zig registers a login item.
+# restart = start when not running, reload when it is (picks up the config hashed above)
+yabai --restart-service 2>/dev/null || yabai --start-service
+skhd --start-service
+brew services restart borders
 {{ end -}}

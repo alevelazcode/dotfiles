@@ -1,7 +1,8 @@
 # Global agent instructions (Claude Code + Codex; source: ~/dotfiles/home/.chezmoitemplates/agents.md)
 
 ## Environment
-- WSL2 Ubuntu or macOS. Every tool is on PATH through mise; a repo's mise.toml/.nvmrc pins its runtimes.
+- WSL2 Ubuntu or macOS. Tools are on PATH (CLIs: Homebrew on macOS, mise on Linux; runtimes: mise);
+  a repo's mise.toml/.nvmrc pins its runtimes.
 - Use the repo's package manager (lockfile), its `just` recipes and its own AGENTS.md/CLAUDE.md first.
 - Don't install dependencies that need private registry tokens (.npmrc) without asking.
 

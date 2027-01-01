@@ -4,6 +4,7 @@
 .config/ghostty
 .config/yabai
 .config/skhd
+.config/borders
 .config/zsh/conf.d/80-macos.zsh
 {{- end }}
 
@@ -16,7 +17,6 @@
 AppData
 Documents
 .wslconfig
-.config/terminal-icons
 .config/oh-my-posh
 .config/yasb
 .config/openrgb
@@ -37,9 +37,13 @@ Documents
 
 {{ if not .isWSL -}}
 winhome
-.local/bin/adb
-.local/bin/emulator
 .local/bin/*.exe
 .config/zsh/conf.d/80-wsl.zsh
+{{- end }}
+
+{{ if not (and .isWSL .android) -}}
+{{- /* WSL wrappers around the Windows emulator/adb */}}
+.local/bin/adb
+.local/bin/emulator
 .config/zsh/functions/android-*
 {{- end }}

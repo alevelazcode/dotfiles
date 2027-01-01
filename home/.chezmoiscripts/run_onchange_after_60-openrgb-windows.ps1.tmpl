@@ -2,9 +2,10 @@
 # OpenRGB "Mako" theme at logon: a per-user scheduled task running ~/.config/openrgb/rgb.py
 # through uv (openrgb-python on demand, no global Python). Re-registered only when it changed.
 $ErrorActionPreference = 'Stop'
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')   # uv may have just been installed
 
 $uvw = (Get-Command uvw.exe -ErrorAction SilentlyContinue).Source
-if (-not $uvw) { Write-Host "openrgb: uv not installed yet, skipping the logon task"; return }
+if (-not $uvw) { Write-Error 'openrgb: uvw.exe not found (astral-sh.uv in packages.yaml)'; exit 1 }   # fail: retried next apply
 
 $name   = 'OpenRGB Mako'
 $script = Join-Path $HOME '.config\openrgb\rgb.py'

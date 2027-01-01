@@ -11,7 +11,9 @@ if [ ! -x /opt/homebrew/bin/brew ]; then
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# Homebrew 7 refuses formulae from third-party taps until they are trusted
+# Homebrew 7 refuses formulae from third-party taps until they are trusted. The trust list lives in
+# $XDG_CONFIG_HOME/homebrew (~/.homebrew when unset): pin it so this script and zsh share one file.
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 {{ range .packages.darwin.taps -}}
 brew trust --quiet --tap {{ . | quote }}
 {{ end -}}

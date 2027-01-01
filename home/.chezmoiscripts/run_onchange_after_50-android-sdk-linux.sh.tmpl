@@ -1,7 +1,7 @@
 {{ if and (eq .chezmoi.os "linux") .android -}}
 #!/bin/bash
 # Android SDK for React Native builds inside WSL/Linux (the emulator runs on Windows,
-# see .chezmoiscripts/windows/). Versions follow React Native 0.88's
+# see run_onchange_after_50-android-sdk-windows). Versions follow React Native 0.88's
 # gradle/libs.versions.toml; Gradle downloads anything else a project pins.
 set -euo pipefail
 
@@ -33,7 +33,7 @@ export JAVA_HOME
 # Expo CLI, Gradle and React Native run $ANDROID_HOME/platform-tools/adb, not the one on PATH.
 # Point it at the Windows adb.exe wrapper: one adb server (Windows owns the emulator and USB
 # devices), no Linux/Windows client version mismatch, and no WSL<->Windows TCP involved.
-# After this, `android sdk update` may restore the Linux binary; this script re-links it.
+# An `android sdk update` run by hand restores the Linux binary: `android-adb-restart` re-links it.
 ln -sfn "$HOME/.local/bin/adb" "$sdk/platform-tools/adb"
 {{- end }}
 {{ end -}}

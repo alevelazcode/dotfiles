@@ -15,6 +15,8 @@ foreach ($id in $packages) {
     winget install --id $id --exact --source winget --silent --disable-interactivity `
         --accept-package-agreements --accept-source-agreements | Out-Null
 }
+# winget only updates the registry: pick up what it just installed (oh-my-posh below)
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 
 foreach ($module in @({{ range $i, $m := .packages.windows.psmodules }}{{ if $i }}, {{ end }}'{{ $m }}'{{ end }})) {
     if (-not (Get-Module -ListAvailable -Name $module)) {
