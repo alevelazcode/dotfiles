@@ -8,7 +8,7 @@ copies on Windows.
 |---|---|
 | Dotfiles | chezmoi (`home/` is the source; templates for per-machine values) |
 | Toolchain | [mise](https://mise.jdx.dev) on both systems: Node, pnpm, Go, .NET, Terraform and the Neovim servers/formatters (`mise/conf.d/editor.toml`). Python per project: uv. Rust: rustup |
-| CLIs | One list, `home/.chezmoidata/clis.yaml` (Neovim, ripgrep, fd, bat, eza, lazygit, gh, glab, AWS CLI, doctl, mongosh, eas-cli, gitleaks, trivy, codex, rtk, ast-grep...): **Homebrew on macOS** (the platform standard), mise on Linux/WSL (prebuilt, current; apt lags). CLIs only in vendor taps stay in mise on both (`mise/conf.d/platforms.toml`: acli, stripe, sentry-cli, maestro) |
+| CLIs | One list, `home/.chezmoidata/clis.yaml` (Neovim, ripgrep, fd, bat, eza, lazygit, gh, glab, AWS CLI, doctl, mongosh, eas-cli, slack-cli, gitleaks, trivy, codex, rtk, ast-grep...): **Homebrew on macOS** (the platform standard), mise on Linux/WSL (prebuilt, current; apt lags). CLIs only in vendor taps stay in mise on both (`mise/conf.d/platforms.toml`: acli, stripe, sentry-cli, maestro) |
 | System packages | Homebrew (macOS), apt (WSL), winget (Windows). One list: `home/.chezmoidata/packages.yaml` |
 | Shell | zsh + [antidote](https://antidote.sh) (fzf-tab, autosuggestions, fast-syntax-highlighting, deferred), [pure](https://github.com/sindresorhus/pure) prompt (async git) |
 | Editor | Neovim, same config on macOS, WSL and native Windows (`XDG_CONFIG_HOME=~/.config`; parsers built with tree-sitter CLI + zig; language servers only on macOS/WSL). See [`home/dot_config/nvim/README.md`](home/dot_config/nvim/README.md) |
@@ -112,6 +112,7 @@ aws configure sso                 # AWS (IHSA); then `aws sso login --profile <p
 doctl auth init                   # DigitalOcean (API token)
 op signin                         # 1Password CLI
 stripe login                      # Stripe
+slack login                       # Slack CLI (one login per workspace)
 codex login                       # Codex; Claude Code: `claude` then /login
 ```
 

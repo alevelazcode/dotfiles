@@ -53,6 +53,7 @@ clis:
   - { mise: "github:mongodb-js/mongosh", brew: mongosh, note: "MongoDB shell (apolo-core, helios)" }
   - { mise: "pipx:pgcli", brew: pgcli, note: "PostgreSQL client with completion" }
   - { mise: "npm:eas-cli", brew: eas-cli, note: "Expo Application Services: build/submit/update" }
+  - { mise: "aqua:slackapi/slack-cli", cask: slack-cli, note: "Slack CLI (`slack`): create, run and deploy Slack apps" }
   - { mise: "aqua:gitleaks/gitleaks", brew: gitleaks, note: "secret scanner (projects' pre-commit / CI)" }
   - { mise: "aqua:aquasecurity/trivy", brew: trivy, note: "vulnerability scanner (projects' CI)" }
 

@@ -16,7 +16,7 @@
 - AWS (IHSA): always `--query ... --output text|json`; never dump whole resources.
 - Secrets: `op run`/`op read op://...`; never print, log or commit secret values.
 - DigitalOcean `doctl`: `doctl apps list -o json`, `doctl compute droplet list --format Name,PublicIPv4`.
-- Also available: stripe, sentry-cli, mongosh, eas, gitleaks, trivy, terraform, docker.
+- Also available: stripe, sentry-cli, mongosh, eas, slack (Slack apps), gitleaks, trivy, terraform, docker.
 
 ## Reading code cheaply
 - Search with `rg` / `fd`; structural search and codemods with `ast-grep` (not `sg`: Linux has /usr/bin/sg).
