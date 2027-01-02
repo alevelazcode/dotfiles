@@ -1,6 +1,8 @@
 # PowerShell 7 profile
 # Base: https://www.heyuan110.com/posts/ai/2026-09-17-modern-windows-shell-terminal-guide/
 
+using namespace Microsoft.PowerShell
+
 # PSReadLine y PSFzf solo en una consola interactiva: con la salida redirigida (pwsh -Command ... | x)
 # fallan -PredictionSource y -PredictionViewStyle.
 $interactive = $Host.Name -eq 'ConsoleHost' -and -not [Console]::IsOutputRedirected
@@ -18,8 +20,61 @@ if ($interactive) {
     # --- PSReadLine: predicciones (historial + plugin) y autocompletado ---
     Import-Module CompletionPredictor
     Set-PSReadLineOption -PredictionSource HistoryAndPlugin
-    Set-PSReadLineOption -PredictionViewStyle ListView
+    # InlineView: sugerencia en gris sobre la misma linea, como zsh-autosuggestions (F2 alterna con la lista).
+    # En insercion, flecha derecha la acepta entera y Ctrl+flecha derecha palabra a palabra.
+    Set-PSReadLineOption -PredictionViewStyle InlineView
     Set-PSReadLineKeyHandler -Key Tab -Function Complete
+    Set-PSReadLineKeyHandler -Key Ctrl+RightArrow -ViMode Insert -Function ForwardWord
+
+    # En modo normal, al final de la linea: l, L, $ y flecha derecha aceptan la sugerencia entera; w y e, una
+    # palabra. En medio de la linea conservan su movimiento de Vim.
+    # PSReadLine apaga las predicciones en modo normal: se vuelve a insercion y se inserta y borra un
+    # espacio para forzar que la recalcule.
+    Set-PSReadLineKeyHandler -Key l, L, RightArrow, '$', w, e -ViMode Command -BriefDescription AcceptSuggestionOrMove -ScriptBlock {
+        param($key, $arg)
+        $line = $null
+        $cursor = 0
+        [PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+        if ($line -and $cursor -ge $line.Length - 1) {
+            [PSConsoleReadLine]::ViInsertWithAppend()
+            [PSConsoleReadLine]::Insert(' ')
+            [PSConsoleReadLine]::BackwardDeleteChar()
+            if ($key.KeyChar -in 'w', 'e') {
+                [PSConsoleReadLine]::AcceptNextSuggestionWord()
+            } else {
+                [PSConsoleReadLine]::AcceptSuggestion()
+            }
+            [PSConsoleReadLine]::ViCommandMode()
+            return
+        }
+        switch ($key.KeyChar) {
+            '$' { [PSConsoleReadLine]::MoveToEndOfLine($key, $arg) }
+            'w' { [PSConsoleReadLine]::ViNextWord($key, $arg) }
+            'e' { [PSConsoleReadLine]::NextWordEnd($key, $arg) }
+            default { [PSConsoleReadLine]::ViForwardChar($key, $arg) }
+        }
+    }
+
+    # Edicion de linea estilo Emacs en insercion: mismos atajos que zsh (conf.d/20-keybindings.zsh).
+    # Ctrl+W no esta: Windows Terminal lo usa para cerrar la pestana.
+    @{
+        'Ctrl+a'        = 'BeginningOfLine'
+        'Ctrl+e'        = 'EndOfLine'
+        'Ctrl+k'        = 'KillLine'
+        'Ctrl+u'        = 'BackwardKillInput'
+        'Ctrl+y'        = 'Yank'
+        'UpArrow'       = 'HistorySearchBackward'   # busca por el prefijo escrito
+        'DownArrow'     = 'HistorySearchForward'
+        'Alt+b'         = 'BackwardWord'
+        'Alt+f'         = 'ForwardWord'
+        'Ctrl+x,Ctrl+e' = 'ViEditVisually'          # edita la linea en $env:VISUAL
+    }.GetEnumerator() | ForEach-Object { Set-PSReadLineKeyHandler -Key $_.Key -ViMode Insert -Function $_.Value }
+    Set-PSReadLineKeyHandler -Key 'Ctrl+x,Ctrl+c' -ViMode Insert -BriefDescription CopyCommandLine -ScriptBlock {
+        $line = $null
+        $cursor = 0
+        [PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+        if ($line) { Set-Clipboard -Value $line }
+    }
     # Colores de PSReadLine con la paleta Mako (misma que Windows Terminal / Oh My Posh).
     # Cada tipo de token lleva un tono distinto para que el resaltado se note al escribir:
     # comandos (cd, git...) en verde mako negrita, parametros cian, cadenas dorado, palabras clave rojo.
@@ -72,9 +127,61 @@ if (Get-Command eza -CommandType Application -ErrorAction SilentlyContinue) {
     Set-Alias -Name ll -Value Get-ChildItem
 }
 
-# --- Alias ---
-Set-Alias -Name g -Value git
+# --- Editor ---
+$env:EDITOR = $env:VISUAL = 'nvim'
 
+# --- Alias: los mismos que en zsh (conf.d/50-aliases.zsh y functions/) ---
+# Un alias de PowerShell no admite argumentos: los que llevan subcomando son funciones.
+'v', 'vi', 'vim' | ForEach-Object { Set-Alias -Name $_ -Value nvim }
+Set-Alias -Name c -Value Clear-Host
+Set-Alias -Name g -Value git
+Set-Alias -Name lg -Value lazygit
+Set-Alias -Name d -Value docker
+Set-Alias -Name lzd -Value lazydocker
+Set-Alias -Name pn -Value pnpm
+
+# Git
+function ga { git add @args }
+function gs { git status -s @args }
+function gd { git diff @args }
+function gb { git branch @args }
+function gco { git checkout @args }
+function gsw { git switch @args }
+function gpl { git pull @args }
+function gcp {
+    param([Parameter(Mandatory)][string]$Branch)
+    git switch $Branch && git pull
+}
+
+# Docker
+function dc { docker compose @args }
+function dcu { docker compose up -d @args }
+function dcd { docker compose down @args }
+function dcdv { docker compose down -v @args }
+function dcr { docker compose restart @args }
+function dcl { docker compose logs -f @args }
+function dps { docker ps @args }
+function docker-clean { docker system prune -f && docker volume prune -f }
+
+# Node
+function pni { pnpm install @args }
+function pnd { pnpm dev @args }
+function pnb { pnpm build @args }
+function nrd { npm run dev @args }
+function nrb { npm run build @args }
+
+# Estos nombres ya son alias de PowerShell (Get-Content, Get-Location, Get-ItemProperty). Solo se
+# sustituyen en una consola interactiva, para no cambiar lo que hace un script.
+if ($interactive) {
+    Remove-Item Alias:gc, Alias:gl, Alias:gp -Force -ErrorAction SilentlyContinue
+    function gc { git commit -m "$args" }
+    function gl { git lg @args }   # formato definido una vez, en git/config
+    function gp { git push @args }
+    if (Get-Command bat -CommandType Application -ErrorAction Ignore) {
+        Remove-Item Alias:cat -Force -ErrorAction SilentlyContinue
+        function cat { $input | bat --paging=never --style=plain @args }
+    }
+}
 # --- Navegacion ---
 function .. { Set-Location .. }
 function ... { Set-Location ..\.. }
@@ -113,6 +220,16 @@ function Get-PortProcess {
 }
 Set-Alias -Name portof -Value Get-PortProcess
 
+function killport {
+    param([Parameter(Mandatory)][int]$Port)
+    # Solo quien escucha, no los clientes conectados al puerto.
+    $ids = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
+        Select-Object -ExpandProperty OwningProcess -Unique
+    if (-not $ids) { "Nada escucha en el puerto $Port"; return }
+    Stop-Process -Id $ids -Force -PassThru | ForEach-Object { "Terminado $($_.ProcessName) ($($_.Id)) en el puerto $Port" }
+}
+
+function myip { Invoke-RestMethod https://ipinfo.io/ip }
 # --- RGB: OpenRGB (servicio) + paleta Mako. Uso: rgb list | rgb theme mako | rgb color 00FF66 | rgb off ---
 function rgb { uv run -q --no-project --with openrgb-python python -I (Join-Path $HOME '.config\openrgb\rgb.py') @args }
 
